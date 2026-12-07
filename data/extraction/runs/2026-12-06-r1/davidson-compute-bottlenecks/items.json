@@ -1,0 +1,818 @@
+[
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 0,
+  "claim": "Davidson argues that automating AI R&D might trigger a software intelligence explosion in which AI improving AI algorithms accelerates progress without additional hardware.",
+  "quote": "Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware.",
+  "locator": "Abstract",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   757,
+   920
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'might lead to a software intelligence explosion' and 'accelerating progress without any additional hardware' match the claim's 'might trigger' and 'accelerates progress without additional hardware'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Cite Citations PDF Contact 4th April 2025Last update: 18th May 2025 Will Compute Bottlenecks Prevent a Software Intelligence Explosion? Abstract Intro The compute bottleneck objection Intuitive version Economist version Counterarguments to the compute bottleneck objection Taking stock This is a rough research note - we're sharing it for feedback and to spark discussion. We're less confident in its methods and conclusions. Abstract [[Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware.]] One of the strongest objections to a software intelligence explosion is that AI progress could get bottlenecked by compute: making progress requires compute-heavy experiments, and perhaps beyond a certain point it won't be possible to accelerate any more without increasing the amount of compute available. In this post, I set out the reasons I don't ultimately find this objection convincing, and conclude that there's a good chance that compute bo",
+  "quote_in_source": "Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 1,
+  "claim": "Davidson gives a tentative 10-40% chance that a software intelligence explosion (at least 5 OOMs of effective training compute in under a year without more hardware) happens despite compute bottlenecks, which he says is well above what naive economic estimates imply.",
+  "quote": "I'd say there's a 10-40% chance that an SIE happens despite compute bottlenecks.",
+  "locator": "Taking stock",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   21559,
+   21639
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's '10-40% chance that an SIE happens despite compute bottlenecks' matches, and the claim's SIE definition and 'well above' comparison (quote context: 'significantly higher than what a naive application of economic estimates would suggest') come from the author's own surrounding text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "n SIE could go before reaching effective physical limits). Again, this is all very complicated and tricky stuff! I could imagine changing my mind on this on the basis of further research. It's hard to know if I actually disagree with Epoch on the bottom line here. Let me try and put (very tentative) numbers on it! I'll define an \"SIE\" as \"we can get >=5 OOMs of increase in effective training compute in <1 years without needing more hardware\". [[I'd say there's a 10-40% chance that an SIE happens despite compute bottlenecks.]] This is significantly higher than what a naive application of economic estimates would suggest. Citations Search Search for articles...",
+  "quote_in_source": "I'd say there's a 10-40% chance that an SIE happens despite compute bottlenecks.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 2,
+  "claim": "The strongest objection is that AI progress requires compute-heavy experiments, so beyond some point faster progress may be impossible without more compute.",
+  "quote": "making progress requires compute-heavy experiments",
+  "locator": "Abstract",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1045,
+   1095
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift",
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim says 'The strongest objection' where the context says 'One of the strongest objections', and adds 'so beyond some point faster progress may be impossible without more compute', which the quote 'making progress requires compute-heavy experiments' does not state.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ing stock This is a rough research note - we're sharing it for feedback and to spark discussion. We're less confident in its methods and conclusions. Abstract Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware. One of the strongest objections to a software intelligence explosion is that AI progress could get bottlenecked by compute: [[making progress requires compute-heavy experiments]] , and perhaps beyond a certain point it won't be possible to accelerate any more without increasing the amount of compute available. In this post, I set out the reasons I don't ultimately find this objection convincing, and conclude that there's a good chance that compute bottlenecks don't slow down a software intelligence explosion until its late stages. Intro I recently copublished a report arguing that there might be a software intelligence",
+  "quote_in_source": "making progress requires compute-heavy experiments",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 3,
+  "claim": "Under the CES model with rho=-0.4 (Epoch's estimate drawn from manufacturing), the maximum speed of AI software progress with compute held fixed is only about 6 times today's pace.",
+  "quote": "the max speed of AI software progress is 6X faster than today",
+  "locator": "Economist version",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "model",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7915,
+   7976
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'Under the CES model' drops the conditions in the context, 'If the CES model describes AI R&D' and 'continuing to assume α=0.5', that qualify the quote's '6X faster than today'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ue in the case of AI R&D. Just as one example, Oberfield and Raval (2014) estimate that the elasticity of substitution between labor and capital in the US manufacturing sector is 0.7 [which corresponds to ρ=-0.4\\rho=-0.4ρ=-0.4], and this is already strong enough for any \"software-only singularity\" to fizzle out after less than an order of magnitude of improvement in efficiency. If the CES model describes AI R&D, and ρ=-0.4\\rho=-0.4ρ=-0.4, then [[the max speed of AI software progress is 6X faster than today]] (continuing to assume α=0.5\\alpha=0.5α=0.5). So an SIE could never become that fast to begin with. And once we do approach the max speed, diminishing returns will cause progress to slow down. (I'm not sure where they get their \"less than an order of magnitude\" claim from, but this is my attempt to reconstruct the argument.) Epoch used ρ=-0.4\\rho=-0.4ρ=-0.4. What about other estimates of ρ\\rhoρ ? I'm told that economic estimates of ρ\\rhoρ range",
+  "quote_in_source": "the max speed of AI software progress is 6X faster than today",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 4,
+  "claim": "Epoch, citing an elasticity-of-substitution estimate for US manufacturing, argues that a software-only singularity would fizzle out after less than an order of magnitude of efficiency improvement.",
+  "quote": "to fizzle out after less than an order of magnitude of improvement in efficiency",
+  "locator": "Economist version",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7765,
+   7845
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "attribution_error"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim says 'Epoch, citing' the US manufacturing elasticity, but the context presents that estimate as the author's own 'just one example' and the fizzle-out sentence as 'my attempt to reconstruct the argument' of an argument whose source the author says he is 'not sure' of.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ever, in other parts of the economy it's common to have nontrivial complementarities, and this should inform our assessment of what is likely to be true in the case of AI R&D. Just as one example, Oberfield and Raval (2014) estimate that the elasticity of substitution between labor and capital in the US manufacturing sector is 0.7 [which corresponds to ρ=-0.4\\rho=-0.4ρ=-0.4], and this is already strong enough for any \"software-only singularity\" [[to fizzle out after less than an order of magnitude of improvement in efficiency]] . If the CES model describes AI R&D, and ρ=-0.4\\rho=-0.4ρ=-0.4, then the max speed of AI software progress is 6X faster than today (continuing to assume α=0.5\\alpha=0.5α=0.5). So an SIE could never become that fast to begin with. And once we do approach the max speed, diminishing returns will cause progress to slow down. (I'm not sure where they get their \"less than an order of magnitude\" claim from, but this is my attempt to reconstruct the arg",
+  "quote_in_source": "to fizzle out after less than an order of magnitude of improvement in efficiency",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 5,
+  "claim": "Davidson judges that a maximum speed of AI software progress below 10 times today's is implausible, so most economic estimates of the substitutability parameter imply implausibly low ceilings.",
+  "quote": "I think a max speed below 10 is implausible",
+  "locator": "Counterarguments to the compute bottleneck objection",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   16253,
+   16296
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'most economic estimates' weakens the context's 'pretty much all economic estimates of ρ have implausible implications about the max speed'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ρ\\rhoρ is implausibly low. An estimate of ρ\\rhoρ for AI R&D can be translated into an estimate for the maximum speed AI software could progress at, if compute holds constant but cognitive labour inputs tend to infinity. I.e. \"how much faster would algorithms improve if we today dropped in trillions of maximally superintelligent AI researchers today\". The economic estimates of ρ\\rhoρ vary from -1.2 to -0.15, implying max speeds between 2 and 100. [[I think a max speed below 10 is implausible]] , which corresponds to ρ<-0.3\\rho < -0.3ρ<-0.3. Below 30 also seems kinda implausible, corresponding to ρ<-0.2\\rho < -0.2ρ<-0.2. In other words, pretty much all economic estimates of ρ\\rhoρ have implausible implications about the max speed. Wait, where are my claims about max speed coming from? Reasoning about the max speed could be its own post. But my views here are informed by thinking through, and talking to AI researchers about, the specifi",
+  "quote_in_source": "I think a max speed below 10 is implausible",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 6,
+  "claim": "Davidson says economic estimates of the substitutability parameter rest on a narrow range of labour-to-capital ratios, so applying them to an intelligence explosion requires extreme extrapolation.",
+  "quote": "Such extrapolation is truly heroic.",
+  "locator": "Counterarguments to the compute bottleneck objection",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   12236,
+   12271
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'economic estimates ... rest on a narrow range' drops 'often' from the context's 'Estimates of ρ are often conducted in a setting where L/K only varies by ∼2×'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "e ρ<0\\rho < 0ρ<0 is flawed in the absolute limit. Cognitive labour can in principle fully substitute for compute! Takeaway: take values of ρ\\rhoρ right next to 0 as seriously as ones in the estimated range. Extrapolating very very far. Estimates of ρ\\rhoρ are often conducted in a setting where L/KL/KL/K only varies by ∼2×\\sim 2 \\times∼2×. But to make predictions about an SIE, we must extrapolate from this range by multiple orders of magnitude. [[Such extrapolation is truly heroic.]] The CES function wasn't designed to cover that range and it's never been tested in that range! (In addition, as far as I know, the specific functional form of CES isn't well justified empirically - rather, it's used because it has nice theoretical properties.) Takeaway: be very wary of using these estimates in the context of an SIE! Image The SIE involves inputs of cognitive labour rising by multiple orders of magnitude. But empirical measure",
+  "quote_in_source": "Such extrapolation is truly heroic.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 7,
+  "claim": "A survey of 8 AI researchers by Lifland and Kokotajlo gave a median guess that moving from median-employee to top-employee quality researchers would raise the pace of AI progress by a factor of 6.",
+  "quote": "would increase the pace of AI progress by a factor of 6 (median estimate)",
+  "locator": "Counterarguments to the compute bottleneck objection",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   13572,
+   13645
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'would increase the pace of AI progress by a factor of 6 (median estimate)' and the context's '8 AI researchers' and Lifland and Kokotajlo survey match the claim exactly.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "itively loaded - smarts help a lot. And the core dynamic of the SIE is that AI is becoming smarter over time (though I expect getting more parallel copies to also play an important role). Economic estimates of ρ\\rhoρ don't speak to that dynamic at all. A post from Eli Lifland and Daniel Kokotajlo surveys 8 AI researchers, who guess that moving from \"all researchers as good as the median employee\" to \"all researchers as good as the top employee\" [[would increase the pace of AI progress by a factor of 6 (median estimate)]] , suggesting that \"smarter researchers\" is a very big effect within the range of top human experts. Similarly, the economic estimates don't speak to the effects of AI thinking speed increasing during an SIE. Takeaway: raise our estimate of ρ\\rhoρ. I'd expect the gains from \"more, smarter, faster workers\" to be less bottlenecked than the benefits from just \"more workers\". The bottleneck is not compute but 'number of experiments', and experiment",
+  "quote_in_source": "would increase the pace of AI progress by a factor of 6 (median estimate)",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 8,
+  "claim": "Applying Jones' hypothesis, Davidson says that with an influx of AGIs, AI progress might not speed up much at first, before R&D is reconfigured to use the abundant cognitive labour.",
+  "quote": "then initially the pace of AI progress wouldn’t speed up that much (and the compute bottleneck objection would hold)",
+  "locator": "Counterarguments to the compute bottleneck objection",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   10966,
+   11082
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'with an influx of AGIs' drops 'millions of' from the quote's context 'an influx of millions of AGIs', and 'might not speed up much' softens the quote's 'wouldn't speed up that much'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "sis to explain this. Jones' hypothesis is that in the short run we can't effectively use an influx of labour without getting bottlenecked by limited physical capital, so ρ\\rhoρ is low. But in the longer run we invent new production processes that use our new balance of inputs more effectively, and so ρ\\rhoρ is higher. We can apply Jones' hypothesis to the context of AI R&D. In this context, it means that if we had an influx of millions of AGIs, [[then initially the pace of AI progress wouldn't speed up that much (and the compute bottleneck objection would hold)]] ; but once we'd found a way to reconfigure AI R&D to make good use of that abundant cognitive labour, there wouldn't be a hard bottleneck ρ=0\\rho = 0ρ=0 and we'd get an SIE. Importantly, that reconfiguration could be very quick with fast-thinking AGIs! Rather than taking years or decades, it could happen in days or weeks. In which case, we might simply observe that ρ\\rhoρ is close to 0. As a very toy example (I think credit to Ryan Greenblatt),",
+  "quote_in_source": "then initially the pace of AI progress wouldn’t speed up that much (and the compute bottleneck objection would hold)",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 9,
+  "claim": "Davidson argues that more efficient algorithms let labs run proportionally more experiments, so the number of experiments is not a fixed input during an intelligence explosion.",
+  "quote": "when your AI algorithms become twice as efficient, you can run twice as many experiments",
+  "locator": "Counterarguments to the compute bottleneck objection",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   14223,
+   14311
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'let labs run proportionally more experiments' omits the context's condition '(holding the capability level of AI in those experiments fixed)' that limits the quote's 'you can run twice as many experiments'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "imates don't speak to the effects of AI thinking speed increasing during an SIE. Takeaway: raise our estimate of ρ\\rhoρ. I'd expect the gains from \"more, smarter, faster workers\" to be less bottlenecked than the benefits from just \"more workers\". The bottleneck is not compute but 'number of experiments', and experiments can become more compute-efficient. The reason compute is needed for AI progress is that it allows you to run experiments. But [[when your AI algorithms become twice as efficient, you can run twice as many experiments]] (holding the capability level of AI in those experiments fixed). So during an SIE, labs can increase the quantity of both key inputs: cognitive labour and # experiments. This completely pulls the rug out from underneath the original sceptical argument, which assumed an essential input was held fixed. A smart SIE-sceptic might reply: Ah, but that only shows you can run more experiments at a fixed capability level. What really matters is the num",
+  "quote_in_source": "when your AI algorithms become twice as efficient, you can run twice as many experiments",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 10,
+  "claim": "Davidson argues near-frontier experiments cannot be a binding bottleneck because their number has fallen significantly over ten years while algorithmic progress did not slow.",
+  "quote": "Over the past ten years, the number of near-frontier experiments that the world has been able to run has significantly decreased!",
+  "locator": "Counterarguments to the compute bottleneck objection",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   15206,
+   15335
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'cannot be a binding bottleneck' is stronger than the context, where the argument 'proves too much' and the reply 'isn't convincing', and the author only reasons that a bottleneck 'would have slowed' progress if it were binding.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "e number of 'near-frontier' experiments: experiments close in size to the largest training runs, e.g., experiments that use 1% of the lab's compute. And the number of near-frontier experiments is fixed. But this reply isn't convincing. Firstly, you might not need near-frontier experiments. You might instead be able to extrapolate from experiments that use increasingly small fractions of the lab's compute. Secondly, the argument proves too much. [[Over the past ten years, the number of near-frontier experiments that the world has been able to run has significantly decreased!]] Training run size has grown much faster than the world's total supply of AI compute. If these near-frontier experiments were truly a bottleneck on progress, AI algorithmic progress would have slowed down over the past 10 years. Takeaway: raise our estimate of ρ\\rhoρ. (Or keep ρ\\rhoρ the same, but replace 'compute' with '# experiments', which will weaken the case against SIE.) The implied 'max speed' for AI software progress implied by the econ",
+  "quote_in_source": "Over the past ten years, the number of near-frontier experiments that the world has been able to run has significantly decreased!",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 11,
+  "claim": "Davidson concludes compute bottlenecks are unlikely to block an intelligence explosion early on but could do so after a few orders of magnitude of progress.",
+  "quote": "This suggests that compute bottlenecks are unlikely to block an SIE in its early stages, but could well do so after a few OOMs of progress.",
+  "locator": "Taking stock",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   20072,
+   20211
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'Davidson concludes' replaces the quote's 'This suggests', and 'could do so' drops 'well' from 'could well do so', while the context calls it 'just my best guess'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "n the human contribution), but makes a big difference later on (once total cognitive labour is >=5 OOMs bigger than the human contribution). Image Sensitivity analysis on values of ρ\\rhoρ. Within the range -0.2<ρ<0-0.2 < \\rho < 0-0.2<ρ<0, the predictions of CES don't differ significantly until labour inputs have grown by ∼5\\sim 5∼5 OOMs. If this is the range of ρ\\rhoρ for AI R&D, compute bottlenecks won't bite in the early stages of the SIE. [[This suggests that compute bottlenecks are unlikely to block an SIE in its early stages, but could well do so after a few OOMs of progress.]] Of course, that's just my best guess - it's totally possible that compute bottlenecks kick in much sooner than that, or much later. In light of all this, my current overall take on the SIE is something like: Absent a hard compute bottleneck - i.e. assuming ρ=0\\rho = 0ρ=0 - it looks like returns to AI software R&D are comfortably good enough for an SIE. And indeed, it's plausible that there's no such hard bottleneck. So an SIE is plausible. B",
+  "quote_in_source": "This suggests that compute bottlenecks are unlikely to block an SIE in its early stages, but could well do so after a few OOMs of progress.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 12,
+  "claim": "Davidson calls compute bottlenecks the best objection to a software intelligence explosion.",
+  "quote": "The best objection to an SIE is that progress might be bottlenecked by compute.",
+  "locator": "Intro",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2063,
+   2142
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'The best objection to an SIE is that progress might be bottlenecked by compute' matches the claim's 'calls compute bottlenecks the best objection to a software intelligence explosion'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "e feedback loop of AI improving AI algorithms could accelerate more and more without needing more hardware. If there is an SIE, the consequences would obviously be massive. You could shoot from human-level to superintelligent AI in a few months or years; by default society wouldn't have time to prepare for the many severe challenges that could emerge (AI takeover, AI-enabled human coups, societal disruption, dangerous new technologies, etc). [[The best objection to an SIE is that progress might be bottlenecked by compute.]] We discuss this in the report, but I want to go into much more depth because it's a powerful objection and has been recently raised by some smart critics (e.g. this post from Epoch). In this post I: Explain an intuitive version of the compute bottleneck objection, and a more precise 'economist version' of the objection Give a long list of reasons why I don't find this 'economist version' of the objection convincing. I argue that the substitu",
+  "quote_in_source": "The best objection to an SIE is that progress might be bottlenecked by compute.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/13",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 13,
+  "claim": "Davidson says an intelligence explosion could take AI from human-level to superintelligent in a few months or years.",
+  "quote": "You could shoot from human-level to superintelligent AI in a few months or years",
+  "locator": "Intro",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1788,
+   1868
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'You could shoot from human-level to superintelligent AI in a few months or years' matches the claim, and the surrounding 'If there is an SIE' frames it as the same conditional the claim's 'an intelligence explosion could' expresses.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "'s a good chance that compute bottlenecks don't slow down a software intelligence explosion until its late stages. Intro I recently copublished a report arguing that there might be a software intelligence explosion (SIE) - once AI R&D is automated (i.e. automating OAI), the feedback loop of AI improving AI algorithms could accelerate more and more without needing more hardware. If there is an SIE, the consequences would obviously be massive. [[You could shoot from human-level to superintelligent AI in a few months or years]] ; by default society wouldn't have time to prepare for the many severe challenges that could emerge (AI takeover, AI-enabled human coups, societal disruption, dangerous new technologies, etc). The best objection to an SIE is that progress might be bottlenecked by compute. We discuss this in the report, but I want to go into much more depth because it's a powerful objection and has been recently raised by some smart critics (e.g. this post from",
+  "quote_in_source": "You could shoot from human-level to superintelligent AI in a few months or years",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/davidson-compute-bottlenecks/14",
+  "run_id": "2026-12-06-r1",
+  "source_id": "davidson-compute-bottlenecks",
+  "index": 14,
+  "claim": "The author flags this note as rough and says he is less confident in its methods and conclusions.",
+  "quote": "We’re less confident in its methods and conclusions.",
+  "locator": "Abstract",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   693,
+   745
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    21777
+   ],
+   "source_chars": 21777
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "link_mismatch"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote 'We're less confident in its methods and conclusions' is a self-caveat about the note's reliability and does not bear on whether AI R&D speeds up capability progress, so the assigned L3 link and 'mixed' stance do not fit it.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Explosion? Tom Davidson Listen24 min Citations Listen24 min Cite Citations PDF Contact 4th April 2025Last update: 18th May 2025 Will Compute Bottlenecks Prevent a Software Intelligence Explosion? Abstract Intro The compute bottleneck objection Intuitive version Economist version Counterarguments to the compute bottleneck objection Taking stock This is a rough research note - we're sharing it for feedback and to spark discussion. [[We're less confident in its methods and conclusions.]] Abstract Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware. One of the strongest objections to a software intelligence explosion is that AI progress could get bottlenecked by compute: making progress requires compute-heavy experiments, and perhaps beyond a certain point it won't be possible to accelerate any more without increasing",
+  "quote_in_source": "We’re less confident in its methods and conclusions.",
+  "quote_flags": [],
+  "status": "flagged"
+ }
+]

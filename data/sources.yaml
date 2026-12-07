@@ -1,0 +1,591 @@
+# Source base for the argument graph. Quotes are verbatim and checked against sources-raw/<id>.txt (whitespace-normalised).
+# Claim: By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress vs the 2020-2024 trend.
+# role: baseline = use to build the graph; update_candidate = held out for a "new evidence arrives" step.
+sources:
+  - id: "metr-horizons-2025"
+    role: "baseline"
+    title: "Measuring AI Ability to Complete Long Tasks"
+    authors: "Thomas Kwa, Ben West, et al. (METR)"
+    date: "2025-03 (arXiv:2503.14499 first posted; fetched version v4, 2026-07-10)"
+    url: "https://arxiv.org/abs/2503.14499"
+    fetched_url: "https://arxiv.org/pdf/2503.14499"
+    type: "paper"
+    license: "CC BY 4.0 (arXiv abstract page)"
+    raw_file: "sources-raw/metr-horizons-2025.txt"
+    links:
+      L1:
+        stance: "supports"
+        note: "Capability on ML/software tasks grows exponentially; says nothing directly about researcher speed-up."
+      L3:
+        stance: "mixed"
+        note: "Provides the capability-trend baseline; notes the trend may have accelerated since 2024."
+    quotes:
+      - text: "frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024"
+        locator: "Abstract"
+      - text: "do not rule out the possibility that trends are meaningfully slower on the distribution of tasks required to automate software engineer jobs"
+        locator: "Section 1, Introduction"
+      - text: "performance is much lower on less structured, “messier” tasks"
+        locator: "Section 1, Introduction (refers to Section F.2)"
+      - text: "find little evidence of performance trends being slower on the somewhat more realistic tasks we tested"
+        locator: "Section 1, Introduction (same sentence as the quote on trends not ruled out)"
+    measures: "Length of human-timed tasks (RE-Bench, HCAST, short tasks) that models complete at 50% success."
+    limitation:
+      text: "External validity: tasks are not the average segment of researcher/engineer work; messier tasks score much lower (stated in Introduction)."
+      source: "self (Section 1; Section 4)"
+    weak_evidence: false
+    datasets:
+      - url: "https://github.com/METR/eval-analysis-public"
+        local_path: "data/metr-time-horizon/"
+        note: "runs-1-1.jsonl (Time Horizon v1.1 run data), release_dates.yaml, README. Repo license not confirmed (README says see LICENSE; GitHub license API returned 404)."
+  - id: "re-bench-2024"
+    role: "baseline"
+    title: "RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts"
+    authors: "Hjalmar Wijk et al. (METR)"
+    date: "2024-11 (arXiv:2411.15114 first posted; fetched version v2, 2025-05-27)"
+    url: "https://arxiv.org/abs/2411.15114"
+    fetched_url: "https://arxiv.org/pdf/2411.15114"
+    type: "paper"
+    license: "arXiv non-exclusive distribution licence (abstract page)"
+    raw_file: "sources-raw/re-bench-2024.txt"
+    links:
+      L1:
+        stance: "mixed"
+        note: "Agents beat humans at short budgets, humans win at longer budgets."
+    quotes:
+      - text: "the best AI agents achieve a score 4× higher than human experts when both are given a total time budget of 2 hours per environment"
+        locator: "Abstract"
+      - text: "humans currently display better returns to increasing time budgets, narrowly exceeding the top AI agent scores given an 8-hour budget"
+        locator: "Abstract"
+      - text: "These constraints make the evaluation environments less representative of real research, where unclear goals, poor instructions, slow feedback and impossible problems are common."
+        locator: "Section 6.3, Other Limitations"
+    measures: "Scores of agents vs 61 human experts (71 eight-hour attempts) on 7 ML research-engineering environments."
+    limitation:
+      text: "Environments are less representative of real research; few environments so results are noisy; frontier research is siloed (Section 6.3 / appendix)."
+      source: "self (Section 6.3)"
+    weak_evidence: false
+    datasets:
+      - url: "https://github.com/METR/RE-Bench"
+        local_path: null
+        note: "Environments and human data are public; not downloaded (task environments, large)."
+  - id: "metr-rct-2025"
+    role: "baseline"
+    title: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"
+    authors: "Joel Becker, Nate Rush, Beth Barnes, David Rein (METR)"
+    date: "2025-07 (arXiv:2507.09089 v2, 2025-07-25)"
+    url: "https://arxiv.org/abs/2507.09089"
+    fetched_url: "https://arxiv.org/pdf/2507.09089"
+    type: "paper"
+    license: "CC BY 4.0 (arXiv abstract page)"
+    raw_file: "sources-raw/metr-rct-2025.txt"
+    links:
+      L1:
+        stance: "weakens"
+        note: "RCT on 16 experienced developers: AI-allowed tasks took longer."
+    quotes:
+      - text: "we find that allowing AI actually increases completion time by 19%—AI tooling slowed developers down"
+        locator: "Abstract"
+      - text: "developers estimate that allowing AI reduced completion time by 20%"
+        locator: "Abstract"
+      - text: "We do not claim that our developers or repositories represent a majority or plurality of software development work"
+        locator: "Appendix B, Table 2"
+    measures: "Task completion time with vs without AI for 16 experienced open-source developers on 246 tasks in their own mature repos, Feb-Jun 2025."
+    limitation:
+      text: "Small sample, one setting, early-2025 tools; authors list claims the study does not support (Appendix B Table 2). Superseded in part by the Feb 2026 METR update (metr-uplift-2026-02)."
+      source: "self (Appendix B); follow-up https://metr.org/blog/2026-02-24-uplift-update/"
+    weak_evidence: false
+    datasets:
+      - url: "https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs"
+        local_path: "data/metr-rct-2025/"
+        note: "data_complete.csv and README; license not shown in files fetched."
+  - id: "metr-uplift-2026-02"
+    role: "baseline"
+    title: "We are Changing our Developer Productivity Experiment Design"
+    authors: "Joel Becker, Nate Rush, Tom Cunningham, David Rein, Khalid Mahamud (METR)"
+    date: "2026-02-24"
+    url: "https://metr.org/blog/2026-02-24-uplift-update/"
+    fetched_url: "https://metr.org/blog/2026-02-24-uplift-update/"
+    type: "blog"
+    license: "not shown"
+    raw_file: "sources-raw/metr-uplift-2026-02.txt"
+    links:
+      L1:
+        stance: "mixed"
+        note: "Follow-up estimates show some speed-up but METR calls the data an unreliable signal because of selection effects."
+    quotes:
+      - text: "Based on conversations with study participants, we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025."
+        locator: "Main text, paragraph 3"
+      - text: "For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%."
+        locator: "Main text, paragraph 5"
+      - text: "our data is only very weak evidence for the size of this increase"
+        locator: "Main text, paragraph 3"
+    measures: "Second METR developer RCT (57 developers, 800+ tasks, from Aug 2025); results reported as change in task time (negative = faster) but flagged as biased by selection."
+    limitation:
+      text: "Developers declined tasks they did not want to do without AI, so the estimate is likely a lower bound on the true effect; time measurement unreliable with concurrent agents."
+      source: "self (same post)"
+    weak_evidence: false
+    datasets: []
+  - id: "metr-survey-2026-05"
+    role: "baseline"
+    title: "Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity"
+    authors: "Joel Becker (METR)"
+    date: "2026-05-11"
+    url: "https://metr.org/blog/2026-05-11-ai-usage-survey/"
+    fetched_url: "https://metr.org/blog/2026-05-11-ai-usage-survey/"
+    type: "blog"
+    license: "not shown"
+    raw_file: "sources-raw/metr-survey-2026-05.txt"
+    links:
+      L1:
+        stance: "supports"
+        note: "Self-reported value gains of 1.4-2x among 349 technical workers; self-report only."
+    quotes:
+      - text: "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools."
+        locator: "Summary"
+      - text: "The median self-reported speed change (which we expect to be higher than value change) is 3x."
+        locator: "Summary"
+      - text: "Importantly, survey results are not necessarily grounded in reality."
+        locator: "Summary"
+    measures: "Self-reported change in value and speed of work due to AI, 349 technical workers (87 software engineers, 71 researchers, others), Feb-Apr 2026."
+    limitation:
+      text: "Self-reports; METR notes its own 2025 study found people overestimated AI speed-up by 40 percentage points."
+      source: "self (Summary)"
+    weak_evidence: true
+    datasets: []
+  - id: "epoch-interviews-2024"
+    role: "baseline"
+    title: "Automation of AI R&D: Researcher Perspectives"
+    authors: "David Owen (Epoch AI)"
+    date: "2024-08-27"
+    url: "https://epoch.ai/files/Interviewing_AI_researchers_on_automation_of_AI_R_D.pdf"
+    fetched_url: "https://epoch.ai/files/Interviewing_AI_researchers_on_automation_of_AI_R_D.pdf"
+    type: "report"
+    license: "not shown in PDF"
+    raw_file: "sources-raw/epoch-interviews-2024.txt"
+    links:
+      L1:
+        stance: "mixed"
+        note: "Researchers see engineering tasks as more automatable than idea generation."
+      L2:
+        stance: "mixed"
+        note: "Explicitly leaves open how task automation translates into project-level speed-up."
+    quotes:
+      - text: "Participants identified engineering tasks as more automatable than idea generation, highlighting challenges in reasoning, novelty, and reliability."
+        locator: "Abstract"
+      - text: "it is unclear how this would translate into faster progress at the project level"
+        locator: "Conclusion and next steps"
+    measures: "Expert interviews on which AI R&D tasks are automatable and on evaluations."
+    limitation:
+      text: "Interview opinions, not measured speed-ups; author states the link from task automation to project progress is unclear."
+      source: "self (Conclusion and next steps)"
+    weak_evidence: false
+    datasets: []
+  - id: "sakana-aiscientist-2024"
+    role: "baseline"
+    title: "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery"
+    authors: "Chris Lu, Cong Lu, Robert Tjarko Lange, Jakob Foerster, Jeff Clune, David Ha (Sakana AI et al.)"
+    date: "2024-08 (arXiv:2408.06292; fetched v3, 2024-09-01)"
+    url: "https://arxiv.org/abs/2408.06292"
+    fetched_url: "https://arxiv.org/pdf/2408.06292"
+    type: "paper"
+    license: "CC BY 4.0 (arXiv abstract page)"
+    raw_file: "sources-raw/sakana-aiscientist-2024.txt"
+    links:
+      L1:
+        stance: "mixed"
+        note: "Cheap end-to-end ML papers, but the authors list many failure modes."
+      L2:
+        stance: "mixed"
+        note: "Throughput of papers is high, usable output rate is unclear."
+    quotes:
+      - text: "Each idea is implemented and developed into a full paper at a meager cost of less than $15 per paper"
+        locator: "Abstract"
+      - text: "Aider fails to implement a significant fraction of the proposed ideas."
+        locator: "Section 8, Common Failure Modes"
+      - text: "As-is, one should manually check the implementation before trusting the reported results."
+        locator: "Section 8, Common Failure Modes"
+    measures: "End-to-end automated ML papers on three small template codebases, scored by an automated reviewer."
+    limitation:
+      text: "Authors list failure modes (implementation errors, shallow experiments). Independent evaluation: see beel-sakana-critique-2025."
+      source: "self (Section 8); critique https://arxiv.org/abs/2502.14297"
+    weak_evidence: false
+    datasets: []
+  - id: "beel-sakana-critique-2025"
+    role: "baseline"
+    title: "Evaluating Sakana's AI Scientist: Bold Claims, Mixed Results, and a Promising Future?"
+    authors: "Joeran Beel, Min-Yen Kan, Moritz Baumgart"
+    date: "2025-02 (arXiv:2502.14297; fetched v3, 2025-10-15)"
+    url: "https://arxiv.org/abs/2502.14297"
+    fetched_url: "https://arxiv.org/pdf/2502.14297"
+    type: "paper"
+    license: "arXiv non-exclusive distribution licence (abstract page)"
+    raw_file: "sources-raw/beel-sakana-critique-2025.txt"
+    links:
+      L1:
+        stance: "weakens"
+        note: "Independent test finds many experiments fail and results are logically flawed."
+      L2:
+        stance: "weakens"
+        note: "Automated pipeline output needs heavy human checking."
+    quotes:
+      - text: "five out of twelve proposed experiments (42%) failed due to coding errors"
+        locator: "Abstract"
+      - text: "The system’s literature review process is inadequate, relying on simplistic keyword searches rather than profound synthesis, which leads to poor novelty assessments."
+        locator: "Abstract"
+      - text: "the quality of its manuscripts currently aligns with that of an unmotivated undergraduate student rushing to meet a deadline"
+        locator: "Abstract / Introduction"
+    measures: "Independent test of Sakana AI Scientist on a small set of ideas and generated manuscripts."
+    limitation:
+      text: "Evaluates only one system (\"focuses exclusively on Sakana’s AI Scientist\"), with a small number of runs, in early 2025."
+      source: "self (Introduction)"
+    weak_evidence: false
+    datasets: []
+  - id: "epoch-algprog-2024"
+    role: "baseline"
+    title: "Algorithmic progress in language models"
+    authors: "Anson Ho, Tamay Besiroglu, Ege Erdil, et al. (Epoch AI, MIT)"
+    date: "2024-03-09 (arXiv:2403.05812 v1)"
+    url: "https://arxiv.org/abs/2403.05812"
+    fetched_url: "https://arxiv.org/pdf/2403.05812"
+    type: "paper"
+    license: "CC BY 4.0 (arXiv abstract page)"
+    raw_file: "sources-raw/epoch-algprog-2024.txt"
+    links:
+      L3:
+        stance: "mixed"
+        note: "Algorithmic gains are fast (halving every ~8 months) yet compute contributed more."
+    quotes:
+      - text: "the compute required to reach a set performance threshold has halved approximately every 8 months, with a 95% confidence interval of around 5 to 14 months"
+        locator: "Abstract"
+      - text: "the increase in compute made an even larger contribution to overall performance improvements over this time period"
+        locator: "Abstract"
+      - text: "While our analysis is an advance in quantifying algorithmic progress, several limitations reduce the precision of and temper our confidence in our estimates"
+        locator: "Section 4.2, Limitations"
+    measures: "Compute-equivalent gain from algorithms on Wikitext/Penn Treebank perplexity, 2012-2023, 200+ evaluations."
+    limitation:
+      text: "Noisy, limited benchmark data and no estimates for specific innovations (Section 4.2); later work argues much of the gain is scale-dependent (gundlach-origin-2025)."
+      source: "self (Section 4.2); critique https://arxiv.org/abs/2511.21622"
+    weak_evidence: false
+    datasets:
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        local_path: "data/epoch-ai-models/all_ai_models.csv"
+        note: "Epoch general AI models dataset (training compute etc.), downloaded 2026-12-05. NOT the paper's own algorithmic-progress dataset (no dedicated CSV found). Epoch states data is free to use with attribution (CC BY), per search result; licence text not verified on page."
+  - id: "gundlach-origin-2025"
+    role: "baseline"
+    title: "On the Origin of Algorithmic Progress in AI: Evidence from Language Model Pre-Training"
+    authors: "Hans Gundlach, Alex Fogelson, Jayson Lynch, Ana Trisovic, Jonathan Rosenfeld, Anmol Sandhu, Neil Thompson (MIT FutureTech)"
+    date: "2025-11 (arXiv:2511.21622; fetched v2, 2026-11-10)"
+    url: "https://arxiv.org/abs/2511.21622"
+    fetched_url: "https://arxiv.org/pdf/2511.21622"
+    type: "paper"
+    license: "arXiv non-exclusive distribution licence (abstract page)"
+    raw_file: "sources-raw/gundlach-origin-2025.txt"
+    links:
+      L3:
+        stance: "weakens"
+        note: "Most measured algorithmic gains depend on compute scale, so software-only progress is smaller than headline estimates."
+    quotes:
+      - text: "we are able to account for less than 10× of these gains at small compute scales"
+        locator: "Abstract"
+      - text: "an algorithm’s efficiency gains are tied to compute scale"
+        locator: "Abstract"
+      - text: "algorithmic progress at smaller training compute levels has been far slower than previously assumed"
+        locator: "Abstract"
+    measures: "Ablations and scaling experiments on key pretraining innovations vs the 22,000x efficiency estimate of Ho et al. 2024."
+    limitation:
+      text: "\"We do not do any dataset ablation experiments\"; extrapolation from small scale; pretraining only."
+      source: "self (Section 6)"
+    weak_evidence: false
+    datasets: []
+  - id: "epoch-how-fast-algorithms"
+    role: "baseline"
+    title: "How fast can algorithms advance capabilities?"
+    authors: "Henry Josephson (guest post, Epoch AI Gradient Updates)"
+    date: "2025-05-16"
+    url: "https://epoch.ai/gradient-updates/how-fast-can-algorithms-advance-capabilities"
+    fetched_url: "https://epoch.ai/gradient-updates/how-fast-can-algorithms-advance-capabilities"
+    type: "blog"
+    license: "Creative Commons Attribution (stated on page)"
+    raw_file: "sources-raw/epoch-how-fast-algorithms.txt"
+    links:
+      L3:
+        stance: "weakens"
+        note: "Largest algorithmic advances were compute-dependent, making a software-only explosion harder."
+      L2:
+        stance: "weakens"
+        note: "Compute needed to develop and validate big algorithmic advances."
+    quotes:
+      - text: "We found that, historically, the largest algorithmic advances couldn’t just be scaled up from smaller versions."
+        locator: "Main text"
+      - text: "Hardware and algorithms are complements: frontier compute doesn’t just enable larger models, it unlocks new algorithmic paradigms."
+        locator: "What This Means for AI Progress"
+      - text: "These posts solely represent the views of the authors, and do not necessarily reflect the views of Epoch AI as a whole."
+        locator: "Header note"
+    measures: "Literature review plus small-scale (165M GPT-2) tests of compute-equivalent gain for several algorithmic changes."
+    limitation:
+      text: "Guest opinion post; small-scale tests under compute constraints (post says \"Given our compute constraints\")."
+      source: "self (header and Methods text)"
+    weak_evidence: false
+    datasets: []
+  - id: "davidson-eth-sie-2025"
+    role: "baseline"
+    title: "Will AI R&D Automation cause a Software Intelligence Explosion?"
+    authors: "Daniel Eth, Tom Davidson (Forethought)"
+    date: "2025-03"
+    url: "https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion"
+    fetched_url: "https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion.pdf"
+    type: "report"
+    license: "not shown"
+    raw_file: "sources-raw/davidson-eth-sie-2025.txt"
+    links:
+      L3:
+        stance: "supports"
+        note: "Economic model plus empirical software-progress data suggest feedback can beat diminishing returns once AI R&D is fully automated."
+      L2:
+        stance: "mixed"
+        note: "Discusses compute and training-time bottlenecks as threats to the result."
+    quotes:
+      - text: "AI software is improving at a rate that likely outpaces the growth rate of research effort needed to achieve these software improvements"
+        locator: "Summary"
+      - text: "While the discussion so far does hint towards the plausibility of an SIE, it’s far from a proof, and it might turn out to be wrong in important ways."
+        locator: "Section: returns to software R&D"
+    measures: "Simple semi-endogenous growth model calibrated with software-efficiency growth vs growth in researcher count."
+    limitation:
+      text: "Conditional on full automation (ASARA); authors say it is far from a proof and that holding hardware constant may lower returns. Counter-evidence: whitfill-wu-2025."
+      source: "self; critique https://arxiv.org/abs/2507.23181"
+    weak_evidence: false
+    datasets: []
+  - id: "davidson-compute-bottlenecks"
+    role: "baseline"
+    title: "Will Compute Bottlenecks Prevent a Software Intelligence Explosion?"
+    authors: "Tom Davidson (Forethought)"
+    date: "2025-04-04 (last update 2025-05-18)"
+    url: "https://www.forethought.org/research/will-compute-bottlenecks-prevent-a-software-intelligence-explosion"
+    fetched_url: "https://www.forethought.org/research/will-compute-bottlenecks-prevent-a-software-intelligence-explosion"
+    type: "blog"
+    license: "not shown"
+    raw_file: "sources-raw/davidson-compute-bottlenecks.txt"
+    links:
+      L2:
+        stance: "supports"
+        note: "Argues compute bottleneck on experiments is unlikely to bind until late stages."
+    quotes:
+      - text: "The best objection to an SIE is that progress might be bottlenecked by compute."
+        locator: "Intro"
+      - text: "there’s a good chance that compute bottlenecks don’t slow down a software intelligence explosion until its late stages"
+        locator: "Abstract"
+    measures: "Argument from economic substitutability between cognitive labour and compute; no new data."
+    limitation:
+      text: "Theoretical argument by an advocate; empirical estimate of the key elasticity is mixed (whitfill-wu-2025)."
+      source: "critique https://arxiv.org/abs/2507.23181"
+    weak_evidence: false
+    datasets: []
+  - id: "whitfill-wu-2025"
+    role: "baseline"
+    title: "Will Compute Bottlenecks Prevent an Intelligence Explosion?"
+    authors: "Parker Whitfill, Cheryl Wu"
+    date: "2025-07 (arXiv:2507.23181; fetched v2, 2025-08-16)"
+    url: "https://arxiv.org/abs/2507.23181"
+    fetched_url: "https://arxiv.org/pdf/2507.23181"
+    type: "paper"
+    license: "arXiv non-exclusive distribution licence (abstract page)"
+    raw_file: "sources-raw/whitfill-wu-2025.txt"
+    links:
+      L2:
+        stance: "mixed"
+        note: "Two specifications give opposite answers on whether compute and labour are substitutes or complements."
+    quotes:
+      - text: "a baseline model estimates that compute and labor are substitutes, whereas a ’frontier experiments’ model"
+        locator: "Abstract"
+      - text: "These results imply that the feasibility of a software-only intelligence explosion is highly sensitive to the structure of the AI research production function."
+        locator: "Section 5, Conclusion"
+      - text: "It is not obvious which specification is correct, the underlying data has reliability problems, and the data is from only four firms across a limited number of years."
+        locator: "end of empirical section, before Section 5 Conclusion"
+    measures: "CES production-function estimate of substitution between research compute and cognitive labour, four labs, 2014-2024."
+    limitation:
+      text: "Specification-dependent result; unreliable data; only four firms (paper text)."
+      source: "self (empirical section caveats)"
+    weak_evidence: false
+    datasets: []
+  - id: "forethought-interviews-2025"
+    role: "baseline"
+    title: "Could Advanced AI Accelerate the Pace of AI Progress? Interviews with AI Researchers"
+    authors: "Jared Leibowich, Nikola Jurkovic, Tom Davidson (Forethought)"
+    date: "2025-03-01 (interviews held March 2024)"
+    url: "https://www.forethought.org/research/could-advanced-ai-accelerate-the-pace-of-ai-progress-interviews-with-ai"
+    fetched_url: "https://www.forethought.org/research/could-advanced-ai-accelerate-the-pace-of-ai-progress-interviews-with-ai"
+    type: "report"
+    license: "not shown"
+    raw_file: "sources-raw/forethought-interviews-2025.txt"
+    links:
+      L2:
+        stance: "mixed"
+        note: "Experiment compute is the main bottleneck, yet research labour could still raise efficiency."
+      L3:
+        stance: "mixed"
+        note: "Researchers guess 2-20x overall pace under a full-automation scenario, with high uncertainty."
+    quotes:
+      - text: "Compute for experiments will likely be a bottleneck."
+        locator: "Executive Summary"
+      - text: "AI cognitive labor could probably extract significantly more research insights out of limited compute."
+        locator: "Executive Summary"
+      - text: "We interviewed five AI researchers from leading AI companies about a scenario where AI systems fully automate AI capabilities research."
+        locator: "Executive Summary"
+      - text: "The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario."
+        locator: "Executive Summary"
+      - text: "We only interviewed five AI researchers who we contacted through our existing professional networks."
+        locator: "Limitations"
+    measures: "Five researchers asked about a hypothetical 900x increase in cognitive labour with compute held on trend."
+    limitation:
+      text: "Five interviewees from authors' networks; views most representative of researchers expecting quick progress (Limitations)."
+      source: "self (Limitations)"
+    weak_evidence: true
+    datasets: []
+  - id: "ai2027"
+    role: "baseline"
+    title: "AI 2027: Takeoff Forecast"
+    authors: "Daniel Kokotajlo, Eli Lifland (AI Futures Project)"
+    date: "2025-04 (page carries Dec 2025 update note)"
+    url: "https://ai-2027.com/research/takeoff-forecast"
+    fetched_url: "https://ai-2027.com/research/takeoff-forecast"
+    type: "report"
+    license: "not shown"
+    raw_file: "sources-raw/ai2027.txt"
+    links:
+      L3:
+        stance: "supports"
+        note: "Scenario forecast with large AI R&D progress multipliers after a superhuman coder."
+    quotes:
+      - text: "Our median forecast for the time from the superhuman coder milestone (achieved in Mar 2027) to artificial superintelligence is ~1 year, with wide error margins."
+        locator: "Overview figure caption"
+      - text: "This forecast relies substantially on intuitive judgment, and involves high levels of uncertainty."
+        locator: "Summary, disclaimer added Dec 2025"
+      - text: "In this forecast we condition on SC being achieved in March 2027, which is the date it’s achieved in our scenario."
+        locator: "Summary"
+    measures: "Judgement-based forecast of milestone dates and AI R&D progress multipliers; a scenario, not a measurement."
+    limitation:
+      text: "Authors state heavy reliance on intuitive judgment. A critical response from Epoch Gradient Updates: epoch-how-fast-algorithms."
+      source: "self (disclaimer); critique https://epoch.ai/gradient-updates/how-fast-can-algorithms-advance-capabilities"
+    weak_evidence: true
+    datasets: []
+  - id: "bloom-ideas-2020"
+    role: "baseline"
+    title: "Are Ideas Getting Harder to Find?"
+    authors: "Nicholas Bloom, Charles I. Jones, John Van Reenen, Michael Webb"
+    date: "2017-09 (NBER Working Paper 23782; journal version American Economic Review 2020 not fetched)"
+    url: "https://www.nber.org/papers/w23782"
+    fetched_url: "https://www.nber.org/system/files/working_papers/w23782/w23782.pdf"
+    type: "paper"
+    license: "not shown (NBER working paper, copyright notice)"
+    raw_file: "sources-raw/bloom-ideas-2020.txt"
+    links:
+      L3:
+        stance: "weakens"
+        note: "Research productivity falls sharply across industries, so more research input is needed per unit of progress."
+    quotes:
+      - text: "the number of researchers required to double chip density today is more than 18 times larger than the number required in the early 1970s"
+        locator: "Introduction"
+      - text: "ideas — and in particular the exponential growth they imply — are getting harder and harder to find"
+        locator: "Abstract"
+    measures: "Research effort vs output growth in Moore's law, agriculture, medicine and firm data; not AI-specific."
+    limitation:
+      text: "Working paper not peer-reviewed at that stage; economy-wide evidence not AI software. Eth and Davidson argue AI software returns may differ (davidson-eth-sie-2025)."
+      source: "self (NBER cover note); critique https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion"
+    weak_evidence: false
+    datasets: []
+  - id: "economics-recursive-self-improvement"
+    role: "baseline"
+    title: "The Economics of Recursive Self-Improvement"
+    authors: "Tom Cunningham, Lukas Althoff, Basil Halperin, Brian Jabarian, Andrew Koh, Arjun Ramani, Phil Trammell, Parker Whitfill, Cheryl Wu"
+    date: "2026-09-14 (arXiv:2609.15802 v1)"
+    url: "https://arxiv.org/abs/2609.15802"
+    fetched_url: "https://arxiv.org/pdf/2609.15802"
+    type: "paper"
+    license: "CC BY 4.0 (arXiv abstract page)"
+    raw_file: "sources-raw/economics-recursive-self-improvement.txt"
+    links:
+      L3:
+        stance: "mixed"
+        note: "Back-of-envelope calibration: loops not yet strong enough for self-sustaining acceleration, but strengthening."
+      L2:
+        stance: "mixed"
+        note: "Net acceleration depends on the product of elasticities around each feedback loop."
+    quotes:
+      - text: "net acceleration in AI capabilities depends on the product of elasticities across each feedback loop"
+        locator: "Abstract"
+      - text: "we distinguish between “narrow” and “broad” AI capabilities, capturing the possibility that AI systems improve narrowly at optimizing AI R&D benchmarks without improving at broader economically valuable tasks"
+        locator: "Abstract"
+    measures: "Theoretical feedback-loop models plus a rough calibration from existing estimates."
+    limitation:
+      text: "Abstract calls the calibration a back-of-the-envelope calculation; key parameters lack public measurement (it proposes a wish list)."
+      source: "self (Abstract)"
+    weak_evidence: false
+    datasets: []
+  - id: "metr-anthropic-rd-accel-2026-11"
+    role: "update_candidate"
+    title: "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026"
+    authors: "Tom Cunningham, Nate Rush, Parker Whitfill, Hjalmar Wijk (METR)"
+    date: "2026-11-05"
+    url: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+    fetched_url: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment"
+    type: "report"
+    license: "not shown"
+    raw_file: "sources-raw/metr-anthropic-rd-accel-2026-11.txt"
+    links:
+      L3:
+        stance: "supports"
+        note: "Estimates one lab progressing at about 2x its historical rate on well-specified tasks, mostly attributed to AI use."
+      L1:
+        stance: "supports"
+        note: "Interviews centre on roughly 2x acceleration of researchers' own areas."
+      L2:
+        stance: "mixed"
+        note: "No convincing bottlenecks found for the next 12 months, with low confidence."
+    quotes:
+      - text: "Anthropic is likely improving the capabilities of their models on well-specified tasks at around twice the rate they did between March 2024 and October 2025"
+        locator: "Our subjective conclusions on risk, Pace of capabilities progress"
+      - text: "Our overall impression was a quite wide range of estimates, but centered around a 2x acceleration."
+        locator: "Key findings, interviews"
+      - text: "We did not see evidence for significant bottlenecks which would prevent further capabilities progress due to limits on algorithmic progress, training compute, experiment compute, or data in the next 12 months."
+        locator: "Executive summary"
+      - text: "Anthropic redacted a majority of the evidence we found most informative for these conclusions."
+        locator: "Redaction summary"
+      - text: "This estimate is given with high uncertainty; we would not be surprised if the true acceleration was closer to 1.3x or 3x the historical rate."
+        locator: "Executive summary"
+    measures: "Rate of growth of Anthropic internal benchmark index (AECI) after Oct 2025 vs before, plus interviews and self-reports."
+    limitation:
+      text: "Single lab, evidence mostly redacted, benchmark-based (AECI focuses on verifiable tasks), possible overfitting; METR lists these under its biggest limitations."
+      source: "self (Executive summary; Process section)"
+    weak_evidence: false
+    datasets: []
+    notes: "Held out as a \"new evidence arrives\" update. Supplemental raw: metr-anthropic-rd-accel-2026-11-pdf.txt (PDF version of the same report)."
+  - id: "epoch-can-ai-automate-epoch"
+    role: "update_candidate"
+    title: "Can AI automate Epoch?"
+    authors: "Kelly Hong, Greg Burnham (Epoch AI)"
+    date: "2026-10-08"
+    url: "https://epoch.ai/publications/can-ai-automate-epoch"
+    fetched_url: "https://epoch.ai/publications/can-ai-automate-epoch"
+    type: "report"
+    license: "Creative Commons Attribution (stated on page)"
+    raw_file: "sources-raw/epoch-can-ai-automate-epoch.txt"
+    links:
+      L1:
+        stance: "weakens"
+        note: "Frontier models still fall short on open-ended research tasks, especially experiment design and judgment."
+      L2:
+        stance: "weakens"
+        note: "Ideas converge and flawed results get treated as findings, which limits usable research output."
+    quotes:
+      - text: "Models can identify promising research directions, but lack judgment to successfully follow through."
+        locator: "Key findings"
+      - text: "While frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks, they fail in the more open-ended aspects that prevent full automation."
+        locator: "Introduction"
+      - text: "As of launch, this includes 11 tasks across five diverse categories."
+        locator: "Methodology, Tasks"
+    measures: "Manual grading of six models on 11 real Epoch work tasks, including a research-design pilot experiment."
+    limitation:
+      text: "Only 11 tasks drawn from Epoch's own work (forecasting-style research, not frontier-lab model development); manual grading against Epoch standards."
+      source: "self (Methodology)"
+    weak_evidence: false
+    datasets: []
+    notes: "Held out as a \"new evidence arrives\" update."

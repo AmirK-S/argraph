@@ -1,0 +1,33 @@
+{
+ "source_id": "metr-rct-2025",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "metr-rct-2025.txt",
+ "raw_sha256": "375c7909acbcf3dd97246affaa34e7ed6dc5161537a210c578c981ed322d0614",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:40+00:00",
+  "ended": "2026-12-06T02:36:40+00:00",
+  "chunk": [
+   0,
+   4
+  ],
+  "chunk_chars": [
+   0,
+   39483
+  ],
+  "source_chars": 145142
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

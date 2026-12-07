@@ -1,0 +1,27 @@
+
+
+{
+  "results": [
+    {
+      "id": "s03",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation",
+        "scope_loss"
+      ],
+      "explanation": "Claim adds 'despite ample reference material' which is not in the quote, and drops the limiting phrase 'that humans would pick up'."
+    },
+    {
+      "id": "s08",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "Claim matches quote exactly with allowed reference resolution for 'Epoch' and 'chart restyling step'."
+    },
+    {
+      "id": "s13",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "Claim matches quote exactly with allowed reference resolution for 'The authors' and 'on it'."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+
+
+{
+  "results": [
+    {
+      "id": "s02",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the source text in meaning and strength."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject 'Peng et al. and Paradis et al.' and the caveat 'However, these studies use artificial/synthetic tasks' found outside the brackets."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim is evidence about task speed-up, bearing directly on Link L1."
+      }
+    },
+    {
+      "id": "s03",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the source text in meaning and strength."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote cuts off mid-sentence at 'lower', missing 'latency', 'better elicited', and the consequence 'could speed up developers in our setting'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim is evidence about task speed-up, bearing directly on Link L1."
+      }
+    },
+    {
+      "id": "s09",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "overstatement"
+        ],
+        "reason": "The claim drops the hedge 'may' before 'suggest' regarding benchmarks, making the statement more certain than the text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote ends at 'lower', missing the comparison 'than results on commonly used benchmarks may suggest'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim is evidence about task speed-up, bearing directly on Link L1."
+      }
+    }
+  ]
+}

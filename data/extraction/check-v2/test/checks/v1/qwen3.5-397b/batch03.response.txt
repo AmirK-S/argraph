@@ -1,0 +1,26 @@
+
+
+{
+  "results": [
+    {
+      "id": "s05",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately paraphrases 'We find' as 'The authors conclude' and resolves 'it' to 'AI' using context without changing meaning."
+    },
+    {
+      "id": "s17",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim's 'open-ended parts' encompasses the quote's 'more open-ended parts' and 'note' reflects 'see' without semantic drift."
+    },
+    {
+      "id": "s28",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds the inference 'which may limit the diversity of research directions explored' which is not present in the quote."
+    }
+  ]
+}

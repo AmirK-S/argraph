@@ -1,0 +1,1 @@
+{"results": [{"id": "s13", "verdict": "not_entailed", "errors": ["quantifier_drift"], "explanation": "The claim's \"five interviewed researchers\" and \"900-fold more cognitive labor\" do not appear in the quote, which says only \"the discussed scenario\", and the shown context states neither figure."}]}

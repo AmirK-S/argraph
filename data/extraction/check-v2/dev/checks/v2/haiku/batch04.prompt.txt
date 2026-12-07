@@ -1,0 +1,50 @@
+You check claims that another model extracted from a research source. For each claim you answer three separate questions. Answer each one on its own: a "no" to one question must not change your answer to another.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]].
+
+Question A, in context. Read the whole passage, the quote and the text around it. Does the source say, at that place, what the claim says, with the same strength, numbers, dates, conditions, population and speaker? The claim may paraphrase. It may use words that are in the passage but outside the quote, for example the sentence that continues a quote cut at a line break. Answer "no" only when the claim says more than the passage or something different from it: it widens what the passage says of named systems or a named setting to a general statement, drops a hedge or a condition, changes a number or a threshold, or gives the authors a view they report from others. Do not answer "no" because the quote is short; that is question B. Codes for a "no" (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+
+Question B, quote alone. Now read only the words inside [[ ]]. Would a careful reader of those words alone accept every part of the claim? Answer "no" when the claim needs words that are in the passage but outside the quote: a subject, a number, a condition, the end of a cut sentence. A "no" here with a "yes" to A means the claim is sound and the quote has to be extended.
+
+Question C, filing. Suppose the claim is true. Is it evidence about the assigned link itself, in the direction of the assigned stance ("mixed" accepts either direction)? Answer "no" when the claim is faithful but sits beside the link: it reports adoption or usage where the link is about speed, a property of researchers where the link is about faster tasks, a limit of a study's design or coverage with no stated effect on the link, or a remark about the document itself. Codes for a "no" (use only these):
+- link_mismatch: the quote does not bear on the assigned link at all
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+
+For every item return
+{"id": ..., "in_context": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence naming the exact words that differ"}, "quote_alone": {"answer": "yes" or "no", "reason": "one sentence naming the words the quote lacks"}, "filing": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence"}}
+A "yes" takes an empty error list; a "no" to A or C takes at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s05",
+  "claim": "Roughly 4% of GitHub commits are authored by Claude Code, an aggregate indicator of agentic AI adoption in software development.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "approximately 4% of GitHub commits are authored by Claude Code",
+  "context": "loper productivity is an important input to AI R&D acceleration, and so we plan to continue exploring the following lines of research: More intensive experiments. The selection issues would be alleviated if we had higher compliance, which could be achieved if we run shorter intense experiments, and possibly pay higher rates. Observational data. There are many rich data sources on AI use in software development - from aggregate statistics (e.g. [[approximately 4% of GitHub commits are authored by Claude Code]] ) to fine-grained transcripts (e.g. Sarkar (2025)). We intend to continue observation of our pool of open-source developers to understand how AI is used. Questionnaires. Despite the difficulty of interpreting self-reported productivity counterfactuals, and thus their potential biases, we are optimistic that careful choice of survey questions, along with time-use studies, could produce useful signals. Fixed-task experiments. Our original study w"
+ },
+ {
+  "id": "s17",
+  "claim": "METR expects that as AI capabilities and developer expectations grow, selection effects will become more dramatic and further limit the validity of this study design.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "As AI capabilities continue to increase and developers’ expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.",
+  "context": "implies we are systematically missing tasks which have high expected uplift from AI. Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias. However we are likely missing data on the most active adopters of AI, who may be of most interest. [[As AI capabilities continue to increase and developers' expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.]] Based on our interviews and surveys we believe the increase in selection is primarily due to higher expectation of AI-driven uplift by our developers. However the second study also had a lower pay rate, $50/hour instead of $150/hour in the original study, and this also likely contributed to the higher selection. We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of"
+ }
+]

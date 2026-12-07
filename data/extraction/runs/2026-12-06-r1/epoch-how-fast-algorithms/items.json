@@ -1,0 +1,700 @@
+[
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 0,
+  "claim": "The authors found that historically the largest algorithmic advances could not simply be scaled up from smaller versions.",
+  "quote": "We found that, historically, the largest algorithmic advances couldn’t just be scaled up from smaller versions.",
+  "locator": "unknown",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1733,
+   1844
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim restates the quote's \"We found that, historically, the largest algorithmic advances couldn't just be scaled up from smaller versions\" without change in strength or scope.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ost important algorithmic advances need a large amount of compute to demonstrate their effectiveness, then we should think that a software-only intelligence explosion is less likely. And so a fast takeoff could be bottlenecked by compute constraints. In a recent preprint, my team at UChicago's XLab - Spencer Guo, Teddy Foley, Jack Sanderson, Anqi Qu, and I - reviewed the literature and performed some small-scale tests to investigate this crux. [[We found that, historically, the largest algorithmic advances couldn't just be scaled up from smaller versions.]] They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem. Get the latest from Epoch AISubscribe Are the best algorithmic improvements compute-dependent? In our survey of the literature, we classified algorithmic advances as either: Compute-independent, meaning the benefits of the advance appear at small scales and continue or accelerate as scale",
+  "quote_in_source": "We found that, historically, the largest algorithmic advances couldn’t just be scaled up from smaller versions.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 1,
+  "claim": "The largest algorithmic advances needed large amounts of compute to develop and validate, which the authors say makes a software intelligence explosion harder to achieve than it might seem.",
+  "quote": "They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem.",
+  "locator": "unknown",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1845,
+   2001
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's \"They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem\" matches the claim, and \"They\" resolves to the largest algorithmic advances in the preceding sentence.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ould think that a software-only intelligence explosion is less likely. And so a fast takeoff could be bottlenecked by compute constraints. In a recent preprint, my team at UChicago's XLab - Spencer Guo, Teddy Foley, Jack Sanderson, Anqi Qu, and I - reviewed the literature and performed some small-scale tests to investigate this crux. We found that, historically, the largest algorithmic advances couldn't just be scaled up from smaller versions. [[They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem.]] Get the latest from Epoch AISubscribe Are the best algorithmic improvements compute-dependent? In our survey of the literature, we classified algorithmic advances as either: Compute-independent, meaning the benefits of the advance appear at small scales and continue or accelerate as scale increases Compute-dependent, meaning the benefits of the advance only appear with high amounts of compute, and the algorithmic advance provides little bene",
+  "quote_in_source": "They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 2,
+  "claim": "Combining three compute-independent improvements (LayerNorm, RoPE, FlashAttention) gave an experimental compute-equivalent gain of about 3.5x on a small-scale model.",
+  "quote": "When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model.",
+  "locator": "Are the best algorithmic improvements compute-dependent?",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   6114,
+   6282
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's \"three compute-independent improvements (LayerNorm, RoPE, FlashAttention)\", \"about 3.5x\" and \"small-scale model\" all match the quote's \"combined the compute-independent improvements\", \"about 3.5x\" and \"small-scale model\".",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "2x means the algorithm lets us achieve the same loss with half the compute. Here are our estimates of the compute-equivalent gain for each of the following algorithmic advances: To put these numbers in context, Dario Amodei has noted that \"every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).\"4 [[When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model.]] This improvement is far smaller than the documented returns from compute-dependent advances, which can deliver much larger improvements (10-50x or more) - but only for those with the compute budget to unlock them. It's also important to note that, while we've so far been using a nice clean binary between compute-dependent or independent, the reality is messier: the degree of compute-dependence varies. Compare the modest gains from multi-query at",
+  "quote_in_source": "When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 3,
+  "claim": "Compute-dependent advances account for the vast majority, perhaps about 99%, of the cumulative compute-equivalent gain historically.",
+  "quote": "accounting for the vast majority — perhaps ~99% — of the cumulative CEG impact historically",
+  "locator": "What This Means for AI Progress",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   8680,
+   8771
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's \"accounting for the vast majority, perhaps ~99%, of the cumulative CEG impact historically\" keeps the hedge \"perhaps\" that the claim's \"perhaps about 99%\" also keeps.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ve capabilities forward, they play distinct roles with significant implications for the future trajectory of AI. Our literature review and analysis reinforce that the most transformative algorithmic shifts, like the transformer architecture itself, have been compute-dependent. These innovations often yield minimal or no benefit at smaller scales but unlock order-of-magnitude improvements (10-50x CEG or more) when sufficient compute is available, [[accounting for the vast majority - perhaps ~99% - of the cumulative CEG impact historically]] . Hardware and algorithms are complements: frontier compute doesn't just enable larger models, it unlocks new algorithmic paradigms. Simultaneously, algorithms like Layer Normalization, RoPE, and FlashAttention provide tangible benefits across scales. Our experiments showed a combined 3.5x CEG from these even on our small model. Meaningful progress can occur even with fixed hardware. Such advances lower the bar for achieving a certain capability",
+  "quote_in_source": "accounting for the vast majority — perhaps ~99% — of the cumulative CEG impact historically",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 4,
+  "claim": "Compute-dependent advances are hard to find and hard to verify but give the biggest performance returns, so takeoff pace depends on how hard they are to discover.",
+  "quote": "Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance.",
+  "locator": "What This Means for AI Progress",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   10940,
+   11055
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says only that compute-dependent advances are \"hard to find and non-trivial to verify\", while the claim's added conclusion \"so takeoff pace depends on how hard they are to discover\" is an inference the quote does not make (the takeoff sentence comes only later in the surrounding text).",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "labs maintain an edge not just through scale, but by efficiently exploring the algorithmic space at scales large enough to reveal compute-dependent effects. The path to recursive self-improvement, then, seems likely to depend more on how easily AI systems can discover the compute-dependent advances that constitute the heavy tail - note that nearly all the compute-dependent advances we could find was the transformer and some of its derivatives.7 [[Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance.]] The pace of takeoff, then, depends on the relative difficulty and infrequency of discovering them. If you take one thing from our work, then, let it be that shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find. Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-depen",
+  "quote_in_source": "Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 5,
+  "claim": "DeepSeek-V3 reached frontier performance with a final training run of 2.788M H800 GPU hours despite export controls, showing algorithmic gains under hardware limits.",
+  "quote": "Despite facing export controls that limited their access to high-end chips, the final training run for 671B-parameter DeepSeek-v3 took just 2.788M H800 GPU hours.",
+  "locator": "Can Capabilities Advance With Frozen Compute? DeepSeek-V3",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7348,
+   7510
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement"
+   ],
+   "unknown_codes": [],
+   "explanation": "The source's \"This suggests that even with hardware limitations, algorithmic improvements can still drive meaningful advances\" becomes the claim's firmer \"showing algorithmic gains under hardware limits\".",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "me show near-linear scaling while others exhibit strongly super-linear improvements with scale, and compute-dependent improvements showed minimal benefit or actually hurt performance. This supports the hypothesis that some algorithmic advances only really shine when you scale them up. Can Capabilities Advance With Frozen Compute? DeepSeek-V3 One real-world example that illustrates this dynamic is DeepSeek-V3, a recent frontier model from China. [[Despite facing export controls that limited their access to high-end chips, the final training run for 671B-parameter DeepSeek-v3 took just 2.788M H800 GPU hours.]] For comparison, the final training run for LLaMA 3.1-405B-Instruct5 used about 30.84M hours on more powerful H100 GPUs. How did DeepSeek achieve such strong performance while being so compute-constrained? Algorithmic improvements, including multi-headed latent attention, a mixture-of-experts architecture, and mixed-precision training. This suggests that even with hardware limitations, algorithmic improvements can still drive meaningful advances.",
+  "quote_in_source": "Despite facing export controls that limited their access to high-end chips, the final training run for 671B-parameter DeepSeek-v3 took just 2.788M H800 GPU hours.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 6,
+  "claim": "The authors say meaningful progress can occur even with fixed hardware, since compute-independent advances can be found and validated with less compute.",
+  "quote": "Meaningful progress can occur even with fixed hardware.",
+  "locator": "What This Means for AI Progress",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   9102,
+   9157
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote \"Meaningful progress can occur even with fixed hardware\" is followed in the surrounding text by \"can be discovered and validated with less compute\", which supports the claim's \"since\" reasoning.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "cient compute is available, accounting for the vast majority - perhaps ~99% - of the cumulative CEG impact historically. Hardware and algorithms are complements: frontier compute doesn't just enable larger models, it unlocks new algorithmic paradigms. Simultaneously, algorithms like Layer Normalization, RoPE, and FlashAttention provide tangible benefits across scales. Our experiments showed a combined 3.5x CEG from these even on our small model. [[Meaningful progress can occur even with fixed hardware.]] Such advances lower the bar for achieving a certain capability level and can be discovered and validated with less compute, potentially accelerating progress in resource-constrained environments. But they remain small peanuts compared to the capability gains from compute-dependent algorithms, whose dominance suggests that access to large-scale compute confers a significant research advantage. It lets organizations test and validate the very algo",
+  "quote_in_source": "Meaningful progress can occur even with fixed hardware.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 7,
+  "claim": "Tom Davidson argues that researchers can extrapolate from smaller experiments and notes algorithmic progress has not slowed despite fewer frontier-scale runs.",
+  "quote": "Tom Davidson challenges this,6 arguing that researchers might extrapolate from smaller experiments and noting that algorithmic progress hasn’t slowed despite fewer truly frontier-scale runs globally.",
+  "locator": "What This Means for AI Progress",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   9725,
+   9924
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement",
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote's \"arguing that researchers might extrapolate\" becomes the claim's \"argues that researchers can extrapolate\" (hedge dropped), and \"fewer truly frontier-scale runs globally\" loses the word \"globally\".",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "mpute, potentially accelerating progress in resource-constrained environments. But they remain small peanuts compared to the capability gains from compute-dependent algorithms, whose dominance suggests that access to large-scale compute confers a significant research advantage. It lets organizations test and validate the very algorithms that provide the largest gains - algorithms that might look unpromising or even detrimental at smaller scales. [[Tom Davidson challenges this,6 arguing that researchers might extrapolate from smaller experiments and noting that algorithmic progress hasn't slowed despite fewer truly frontier-scale runs globally.]] This is a fair point, but I suspect it overlooks how much the definition of \"small\" has shifted for leading labs. Experiments on dozens or hundreds of H100s, while \"small\" relative to a full GPT-4 training run, represent vast compute resources compared to just a few years ago or what independent researchers can access. These \"mid-scale\" experiments likely provide enough signal - guided, as Davidson notes, by researcher taste and theoretical unde",
+  "quote_in_source": "Tom Davidson challenges this,6 arguing that researchers might extrapolate from smaller experiments and noting that algorithmic progress hasn’t slowed despite fewer truly frontier-scale runs globally.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 8,
+  "claim": "The author suspects mid-scale experiments at leading labs give enough signal to identify promising compute-dependent innovations without constant frontier runs.",
+  "quote": "These “mid-scale” experiments likely provide enough signal — guided, as Davidson notes, by researcher taste and theoretical understanding — to identify promising compute-dependent innovations without needing constant frontier runs.",
+  "locator": "What This Means for AI Progress",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   10246,
+   10477
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's \"suspects\" matches the author's \"I suspect\" and the quoted \"likely provide enough signal\", and \"leading labs\" resolves from the preceding sentence about how \"small\" has shifted for leading labs.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "te from smaller experiments and noting that algorithmic progress hasn't slowed despite fewer truly frontier-scale runs globally. This is a fair point, but I suspect it overlooks how much the definition of \"small\" has shifted for leading labs. Experiments on dozens or hundreds of H100s, while \"small\" relative to a full GPT-4 training run, represent vast compute resources compared to just a few years ago or what independent researchers can access. [[These \"mid-scale\" experiments likely provide enough signal - guided, as Davidson notes, by researcher taste and theoretical understanding - to identify promising compute-dependent innovations without needing constant frontier runs.]] Compute-rich labs maintain an edge not just through scale, but by efficiently exploring the algorithmic space at scales large enough to reveal compute-dependent effects. The path to recursive self-improvement, then, seems likely to depend more on how easily AI systems can discover the compute-dependent advances that constitute the heavy tail - note that nearly all the compute-dependent advances we could find was the transformer and some of its d",
+  "quote_in_source": "These “mid-scale” experiments likely provide enough signal — guided, as Davidson notes, by researcher taste and theoretical understanding — to identify promising compute-dependent innovations without needing constant frontier runs.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 9,
+  "claim": "The authors state that shorter timelines depend on compute-dependent algorithmic advances being easier to find, not just algorithmic advances in general.",
+  "quote": "shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find.",
+  "locator": "What This Means for AI Progress",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   11213,
+   11376
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's \"not just algorithmic advances in general\" restates the quote's \"not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find\".",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "compute-dependent advances that constitute the heavy tail - note that nearly all the compute-dependent advances we could find was the transformer and some of its derivatives.7 Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance. The pace of takeoff, then, depends on the relative difficulty and infrequency of discovering them. If you take one thing from our work, then, let it be that [[shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find.]] Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on. They likely won't halt progress entirely, though, as compute-independent improvements will continue to accrue. Furthermore, the existence of compute-independent paths makes defining compute thresholds for regulation increasingly difficult, since significant capabilit",
+  "quote_in_source": "shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 10,
+  "claim": "Hardware controls will slow progress by hindering discovery and validation of major compute-dependent breakthroughs, though compute-independent improvements will keep accruing.",
+  "quote": "Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on.",
+  "locator": "What This Means for AI Progress",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   11377,
+   11558
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quoted \"Hardware controls ... will slow progress\" is matched, and \"compute-independent improvements will keep accruing\" follows the author's \"compute-independent improvements will continue to accrue\" in the surrounding text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "erivatives.7 Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance. The pace of takeoff, then, depends on the relative difficulty and infrequency of discovering them. If you take one thing from our work, then, let it be that shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find. [[Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on.]] They likely won't halt progress entirely, though, as compute-independent improvements will continue to accrue. Furthermore, the existence of compute-independent paths makes defining compute thresholds for regulation increasingly difficult, since significant capability gains might occur below anticipated FLOP levels. The rise of test-time advances only complicates this. Limitations Before closing, we should emphasize limitations. Our experiments",
+  "quote_in_source": "Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 11,
+  "claim": "The experiments used a small 165M-parameter model and relied on literature analysis rather than multi-scale tests, limiting the strength of the classifications.",
+  "quote": "Our experiments used a relatively small model (165M parameters), and classifications relied on combining these results with literature analysis rather than multi-scale empirical tests.",
+  "locator": "Limitations",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   11993,
+   12177
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's \"relatively small model (165M parameters)\" and reliance on \"literature analysis rather than multi-scale empirical tests\" are matched, and the surrounding \"Limitations\" heading supports the claim's reading that they limit the classifications.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "k-V3 relied on. They likely won't halt progress entirely, though, as compute-independent improvements will continue to accrue. Furthermore, the existence of compute-independent paths makes defining compute thresholds for regulation increasingly difficult, since significant capability gains might occur below anticipated FLOP levels. The rise of test-time advances only complicates this. Limitations Before closing, we should emphasize limitations. [[Our experiments used a relatively small model (165M parameters), and classifications relied on combining these results with literature analysis rather than multi-scale empirical tests.]] We measured CEG via pretraining loss, not downstream capabilities. We didn't analyze inference-time techniques, like chain-of-thought, best-of-k sampling, retrieval augmentation, etc., which likely have unique scaling properties. Epoch's analysis offers some CEG estimates here, though potentially dated. By focusing on pre-training, we also excluded post-training/RL techniques like fine-tuning, RLHF, DPO, etc. These often use smaller models but s",
+  "quote_in_source": "Our experiments used a relatively small model (165M parameters), and classifications relied on combining these results with literature analysis rather than multi-scale empirical tests.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/epoch-how-fast-algorithms/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "epoch-how-fast-algorithms",
+  "index": 12,
+  "claim": "Dario Amodei is quoted saying frontier AI companies regularly discover compute-equivalent multipliers, usually small (~1.2x), sometimes about 2x, occasionally about 10x.",
+  "quote": "every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).",
+  "locator": "Are the best algorithmic improvements compute-dependent?",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5904,
+   6111
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "1e2f3fb9724031abafb68832ca12108f0f91d93422c7622f2ee4fd1c42e0b5ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    16258
+   ],
+   "source_chars": 16258
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote's \"every frontier AI company regularly discovers many of these\" becomes \"frontier AI companies regularly discovers\" (universal \"every\" and \"many\" dropped), and \"frequently small ones\" becomes \"usually small\".",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "11301c452f6c924b08222dfe1afe60b33294b37b8a7e0ca25a291ff0105dd769",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "measure compute-equivalent gain (CEG) by comparing how much additional compute would be needed to achieve the same cross-entropy loss on OpenWebText without the algorithmic improvement. For instance, a CEG of 2x means the algorithm lets us achieve the same loss with half the compute. Here are our estimates of the compute-equivalent gain for each of the following algorithmic advances: To put these numbers in context, Dario Amodei has noted that \" [[every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).]] \"4 When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model. This improvement is far smaller than the documented returns from compute-dependent advances, which can deliver much larger improvements (10-50x or more) - but only for those with the compute budget to unlock them. It's also important to note that, while we've so far been using",
+  "quote_in_source": "every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).",
+  "quote_flags": [],
+  "status": "flagged"
+ }
+]

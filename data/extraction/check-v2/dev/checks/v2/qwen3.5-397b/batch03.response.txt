@@ -1,0 +1,40 @@
+
+
+{
+  "results": [
+    {
+      "id": "s04",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately reflects the quote and context regarding value gains as a proxy for AI progress."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote uses 'this' without specifying 'value gains' which is outside the brackets."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim addresses the measurement validity of the link between productivity and capability progress."
+      }
+    },
+    {
+      "id": "s15",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately paraphrases the authors' uncertainty about mapping data to capability progress using context."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote says 'respondent-level data' without specifying 'productivity' which appears in the claim."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim highlights uncertainty in establishing the link between productivity data and capability progress."
+      }
+    }
+  ]
+}

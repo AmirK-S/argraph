@@ -1,0 +1,113 @@
+@prefix ag: <https://amirks.eu/ns/argraph#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://amirks.eu/data/thesis#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+
+# Update to data/thesis.ttl: Epoch AI, "Can AI automate Epoch?", published 8 October 2026.
+# Held out of the base on purpose (docs/source-notes.md) and added here as new evidence.
+# Applied on top of the base graph; it adds triples and never changes the base file.
+# Every item is ag:Proposed. Analysis and choices: docs/live-update.md.
+#
+# What the source measures: six models, each run once on 11 tasks taken from Epoch's own work
+# (graphics, data articles, a data explorer, data-centre research, one research-design task),
+# graded by one human grader against Epoch's rubrics, with qualitative notes. It is a snapshot,
+# not a trend, and the work is a research organisation's, not frontier model development.
+#
+# How it enters: it bears on step 1 only, on both sides of the existing dispute (a1 against a8).
+# It adds an argument for the objection and a weaker one for the reply. It answers no critical
+# question that is open, and it says nothing about when full automation arrives (a10).
+
+
+########## For the objection: real research is less well specified than benchmark tasks ##########
+
+ex:epochOpenEnded a ag:DefeasibleInference ;
+    rdfs:label "On real tasks from a research organisation, frontier models were reliable on the well-defined parts and failed on the open-ended ones, including experiment design." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:transferObjection ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:e01, ex:e02 ;
+    ag:rationale "Supports the first half of the objection (real research is messier than benchmark tasks), not the second (a slower trend): it is one snapshot. Eleven tasks from Epoch's own work, one run per model and task, one human grader; the authors say the results are not a general measure of what AI can do. Epoch's work is forecasting and data research, not frontier model development." ;
+    ag:scheme ex:evidenceToHypothesis2 .
+
+ex:e01 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:e01Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: While frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks, they fail in the more open-ended aspects that prevent full automation." .
+
+ex:e01Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-can-ai-automate-epoch ;
+    ag:locator "Introduction" ;
+    ag:quote "While frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks, they fail in the more open-ended aspects that prevent full automation." .
+
+ex:e02 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:e02Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: [frontier models] struggle to design experiments that measure what they claim and treat flawed results as key findings." .
+
+ex:e02Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-can-ai-automate-epoch ;
+    ag:locator "Key findings, third item" ;
+    ag:quote "They struggle to design experiments that measure what they claim and treat flawed results as key findings." .
+
+
+########## For the reply: realistic work tasks are also improving fast ##########
+
+ex:epochRetry a ag:DefeasibleInference ;
+    rdfs:label "A realistic task that frontier models failed earlier in the year was done by newer models." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:carryOver ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:e03 ;
+    ag:rationale "The same report, other side. One task retried once with newer models within a year: a sign that realistic work also improves quickly, which is what the reply needs. It is far too thin to size a trend, and I add it so that the source is not used on one side only." ;
+    ag:scheme ex:sign1 .
+
+ex:e03 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Experiment ;
+    ag:fromPassage ex:e03Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Earlier this year, frontier closed-weight models failed at tasks such as porting an article to Substack. When we tried this again with newer models, they succeeded." .
+
+ex:e03Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-can-ai-automate-epoch ;
+    ag:locator "Fable 5.1 and GPT-6 Astra are broadly tied in the lead" ;
+    ag:quote """Earlier this year, frontier closed-weight models failed at tasks such as porting an article to Substack.
+When we tried this again with newer models, they succeeded.""" .
+
+
+########## Source and extraction ##########
+
+ex:epoch-can-ai-automate-epoch a ag:SourceDocument ;
+    dcterms:creator "Hong and Burnham (Epoch AI)" ;
+    dcterms:date "2026-10-08" ;
+    dcterms:source "https://epoch.ai/publications/can-ai-automate-epoch" ;
+    dcterms:title "Can AI automate Epoch?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../../sources-raw/epoch-can-ai-automate-epoch-refetch-2026-12-06.txt" ;
+    ag:sha256 "0008f4cc9dd5b84de2dd512d90f32e05a871ac65b23b73eea460657fbee6860a" ;
+    ag:version "2026-10-08 (page text fetched 2026-12-06)" .
+
+ex:updateExtraction a ag:Extraction ;
+    rdfs:comment "Quotes added by the live update of 6 December 2026. Each was located in the refetched raw text by script and is written as the exact raw substring." ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Claude Opus 5.5, update pass, quotes located by script" ;
+    ag:promptId "thesis-update-v1" ;
+    ag:runId "2026-12-06-thesis-update" .

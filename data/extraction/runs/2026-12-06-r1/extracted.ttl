@@ -1,0 +1,2405 @@
+@prefix ag: <https://amirks.eu/ns/argraph#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://amirks.eu/data/extraction#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:c-07ebdaedca3c a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/06; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-07ebdaedca3c-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "If progress hinges on frontier-scale experiments, compute constraints may remain a binding bottleneck even as AI systems take over cognitive labor, limiting how far faster cognitive work raises research throughput." .
+
+ex:c-0a7e50a2066b a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/08; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-0a7e50a2066b-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors expect speed-change reports to typically overstate value changes, so speed speed-ups may not translate one-for-one into value." .
+
+ex:c-130f5a870fd3 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/13; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-130f5a870fd3-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson says an intelligence explosion could take AI from human-level to superintelligent in a few months or years." .
+
+ex:c-15ab78edd329 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/08; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-15ab78edd329-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Agents doing better than humans on this benchmark would not imply they can automate AI R&D in practice, since the environments are far from covering frontier AI R&D." .
+
+ex:c-16226e844e0b a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-16226e844e0b-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The true speedup could be much higher among the developers and tasks selected out of the experiment, and some developers self-report very high speedups, though such self-reports can be quite unreliable." .
+
+ex:c-163e94d83262 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/07; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-163e94d83262-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors note the environments are smaller in scope with clearer objectives and shorter feedback loops than real research engineering, so results may overestimate agent capability." .
+
+ex:c-19f7eada168b a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/11; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-19f7eada168b-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Generation tokens are very cheap relative to human labor, suggesting scaffolding and compute optimization could substantially improve agent performance beyond what is shown." .
+
+ex:c-1a81871e4b88 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/05; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-1a81871e4b88-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Frontier closed-weight models consistently missed implicit conventions such as Epoch's visual style and audience interests despite ample reference material." .
+
+ex:c-1bb98bb93945 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/06; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-1bb98bb93945-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say meaningful progress can occur even with fixed hardware, since compute-independent advances can be found and validated with less compute." .
+
+ex:c-1d46cec30881 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/11; flagged: link_mismatch" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-1d46cec30881-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Roughly 4% of GitHub commits are authored by Claude Code, an aggregate indicator of agentic AI adoption in software development." .
+
+ex:c-1db30f175022 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/01; flagged: stance_flip" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-1db30f175022-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Before starting tasks, developers forecast that allowing AI would cut completion time by 24%, the opposite of the measured outcome." .
+
+ex:c-1e7faf7a051f a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-1e7faf7a051f-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Most agent solutions score close to 0, i.e. do not improve on the reference solution." .
+
+ex:c-22d9fed18b3f a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-22d9fed18b3f-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "If compute and labor are complements (σ < 1), a software-only intelligence explosion would require ideas not getting harder to find, a condition the authors find fairly implausible." .
+
+ex:c-27ae2c9f362d a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-27ae2c9f362d-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The largest algorithmic advances needed large amounts of compute to develop and validate, which the authors say makes a software intelligence explosion harder to achieve than it might seem." .
+
+ex:c-2a9204d27455 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-2a9204d27455-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors removed a graphic design task from their suite because Fable 5.1 produced an Epoch-quality output on it." .
+
+ex:c-2a9371a2b1ab a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-2a9371a2b1ab-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say the observed slowdown is some evidence that AI capabilities in real-world settings may be lower than commonly used benchmarks suggest." .
+
+ex:c-2ae7282c1bcb a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/05; flagged: overstatement" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-2ae7282c1bcb-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "DeepSeek-V3 reached frontier performance with a final training run of 2.788M H800 GPU hours despite export controls, showing algorithmic gains under hardware limits." .
+
+ex:c-2ea0093599e5 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/03; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-2ea0093599e5-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors caution that survey results are not necessarily grounded in reality." .
+
+ex:c-2ee15b03938e a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/00; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-2ee15b03938e-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Frontier AI 50% time horizon on the authors' software and research tasks has doubled approximately every seven months since 2019, and the trend may have accelerated since 2024." .
+
+ex:c-2f18db6f6720 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/10; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-2f18db6f6720-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say value gains are only a proxy for whether AI is causing additional AI progress overall, not just for individual researchers." .
+
+ex:c-30dc01d88da7 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/13; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-30dc01d88da7-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors note the frontier is evolving rapidly but gaps remain in the open-ended parts of work." .
+
+ex:c-310d37257826 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/00; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-310d37257826-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "In an RCT with 16 experienced open-source developers and 246 tasks, allowing early-2025 AI tools increased task completion time by 19% on average, i.e. a slowdown rather than a speed-up." .
+
+ex:c-33098a2be495 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/14; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-33098a2be495-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR's time-horizon analysis across 9 benchmarks observes generally similar rates of improvement to the 7-month doubling time in its original time-horizon work." .
+
+ex:c-35089935984a a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/03; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-35089935984a-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "For the subset of original developers in the later study, METR estimates a speedup of -18% (CI -38% to +9%); among newly recruited developers the estimate is -4% (CI -15% to +9%), compared with 19% longer tasks (CI +2% to +39%) in the early 2025 study." .
+
+ex:c-3536141944c0 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/13; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-3536141944c0-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors caution that the analysis has several limitations, including unclear correct specification, unreliable data, only four firms over limited years, and endogeneity, so the estimates should be read with caution." .
+
+ex:c-354d0258063e a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/10; flagged: overstatement" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-354d0258063e-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson argues near-frontier experiments cannot be a binding bottleneck because their number has fallen significantly over ten years while algorithmic progress did not slow." .
+
+ex:c-35c6d4cfb001 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/12; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-35c6d4cfb001-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Because small-scale experiments are limited by coding time, significantly faster coding could allow many more cheap small experiments." .
+
+ex:c-373f431a660f a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/03; flagged: scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-373f431a660f-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors' model implies that a software-only intelligence explosion is plausible if σ > 1 but not if σ < 1, so σ is the crucial parameter." .
+
+ex:c-3bef33599e58 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/03; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-3bef33599e58-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #1 estimated that 10 years of progress without automation would take 4 or 5 years with automation, roughly a 2x to 2.5x speed-up." .
+
+ex:c-42542236c0b1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/00; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-42542236c0b1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "In the baseline CES-in-compute specification the authors estimate an elasticity of substitution of 2.58 between research compute and cognitive labor at four frontier AI firms, implying highly substitutable inputs." .
+
+ex:c-42ab7a26e54e a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/11; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-42ab7a26e54e-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say existing benchmarks may overstate progress if a model has been optimized to score well on them." .
+
+ex:c-44ebea7366ed a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/12; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-44ebea7366ed-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The gap between model capability on realistic open-ended tasks and what benchmark scores suggest is larger than the benchmarks indicate." .
+
+ex:c-45685068fae1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/12; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-45685068fae1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "An instrumental variable approach to address endogeneity leaves the elasticity estimates largely unchanged." .
+
+ex:c-485f348ea014 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/00; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-485f348ea014-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The five interviewed researchers estimated that the overall pace of AI progress might be between 2 and 20 times faster in the scenario with 900-fold more cognitive labor, while stressing high uncertainty." .
+
+ex:c-4b105cf5d62b a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/13; flagged: overstatement, scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-4b105cf5d62b-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "A researcher cautioned that some techniques only work at larger scales, so many small experiments might not substitute for large ones." .
+
+ex:c-4b72c86ae1f7 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-4b72c86ae1f7-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors consider value as defined in the survey materially closer than speed to a multiplier on employee contribution to AI R&D progress." .
+
+ex:c-4bb95f8094a1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/03; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-4bb95f8094a1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Compute-dependent advances account for the vast majority, perhaps about 99%, of the cumulative compute-equivalent gain historically." .
+
+ex:c-4f836d859540 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/14; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-4f836d859540-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say their interviewees are most representative of researchers expecting relatively quick AI progress over the next decade, so the estimates may be biased upward." .
+
+ex:c-51cb44ad1c50 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-51cb44ad1c50-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Public survey estimates of productivity impacts have tended to be greater than those from field experiments or quasi-experiments." .
+
+ex:c-5641cafbb0cb a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-5641cafbb0cb-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "30% to 50% of surveyed developers said they chose not to submit some tasks because they did not want to do them without AI, implying the study systematically misses tasks with high expected uplift from AI." .
+
+ex:c-567b978ca9ee a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-567b978ca9ee-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #5 estimated that 10 years of progress without automation would take 1 or 2 years with automation." .
+
+ex:c-58186a3ec9ff a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/08; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-58186a3ec9ff-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Google DeepMind's AlphaEvolve, an LLM-based agent, discovered algorithmic advances that reduced LLM training time, offered as an early example of AI accelerating AI research." .
+
+ex:c-5a95015552ef a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/07; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-5a95015552ef-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "A survey of 8 AI researchers by Lifland and Kokotajlo gave a median guess that moving from median-employee to top-employee quality researchers would raise the pace of AI progress by a factor of 6." .
+
+ex:c-5b3c322eb957 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/08; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-5b3c322eb957-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Models sometimes recognize mistakes in their experiment setups but still treat the flawed results as key findings that drive the rest of the proposal." .
+
+ex:c-5ba74b9e953d a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/09; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-5ba74b9e953d-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Real AI R&D projects usually take months, whereas RE-Bench tasks fit within 8 hours." .
+
+ex:c-5be2be23f0eb a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-5be2be23f0eb-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The median self-reported speed change from AI tools was 3x, which the authors expect to be higher than the value change." .
+
+ex:c-5ec3f99cdc02 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/07; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-5ec3f99cdc02-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #4 estimated a 10x speed-up of an individual AI project in the scenario." .
+
+ex:c-5ed22dce3d59 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/14; flagged: link_mismatch" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-5ed22dce3d59-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The author flags this note as rough and says he is less confident in its methods and conclusions." .
+
+ex:c-5f42c1884d99 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/03; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-5f42c1884d99-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The o3 model lies above the long-run time horizon trend (p = 0.006), which the authors say may imply that the trend in 2024 and early 2025 is faster." .
+
+ex:c-61fe6fd04001 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/12; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-61fe6fd04001-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Dario Amodei is quoted saying frontier AI companies regularly discover compute-equivalent multipliers, usually small (~1.2x), sometimes about 2x, occasionally about 10x." .
+
+ex:c-6287f85c2879 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/06; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-6287f85c2879-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR judges that selection effects make its estimate likely a lower bound on the true productivity effect of AI on these developers, though the effects touch only a minority of developers and tasks, which limits the bias." .
+
+ex:c-636842acea62 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/10; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-636842acea62-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Developers accepted fewer than 44% of AI generations, a low-reliability factor the authors list as likely contributing to the slowdown." .
+
+ex:c-68e86e41afe8 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/07; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-68e86e41afe8-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The external validity experiments found little evidence of slower trends on somewhat more realistic tasks, but do not rule out meaningfully slower trends on the distribution of tasks needed to automate software engineer jobs." .
+
+ex:c-6a4bc8cfab56 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-6a4bc8cfab56-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors conclude that AI cannot yet replace workers, at least not at Epoch." .
+
+ex:c-6caf5c6c5e08 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/00; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-6caf5c6c5e08-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks but fail on the open-ended aspects that prevent full automation of Epoch's work." .
+
+ex:c-6f7d8f1cb539 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-6f7d8f1cb539-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors report that many industry insiders argue we are on the cusp of an intelligence explosion through recursive self-improvement." .
+
+ex:c-7036b4d38ab5 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/08; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-7036b4d38ab5-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors expect that AI systems with higher reliability, lower latency or better elicitation could speed up developers in the studied setting." .
+
+ex:c-74cc092883b5 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-74cc092883b5-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #4 estimated that 10 years of progress without automation would take 3 or 4 years with automation, while noting very wide uncertainty bars." .
+
+ex:c-75085fbc5217 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/06; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-75085fbc5217-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Agents' observed progress is rapid at first but slows after the first few hours." .
+
+ex:c-7549bab66e23 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/02; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-7549bab66e23-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The measured slowdown contradicts forecasts from economics experts (39% shorter) and ML experts (38% shorter), who overestimated AI speed-up on these tasks." .
+
+ex:c-7e00744781a4 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-7e00744781a4-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Differences between the task suite and realistic tasks cast doubt on whether the rapid performance improvements on this suite and other benchmarks will generalize." .
+
+ex:c-7f5253de15cb a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/13; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-7f5253de15cb-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Perceived value gains were higher among respondents who use AI more, have more experience with AI tools, or use Claude Code or Codex." .
+
+ex:c-8170c9f4092a a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8170c9f4092a-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The baseline model suggests compute and labor are strong substitutes, so recursive self-improvement could plausibly accelerate without being bottlenecked by compute." .
+
+ex:c-84a889171896 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/10; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-84a889171896-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "On open-ended tasks, models often converge on similar ideas despite a large idea space, which may limit the diversity of research directions explored." .
+
+ex:c-855bd8a0a9fd a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/07; flagged: overstatement, scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-855bd8a0a9fd-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Tom Davidson argues that researchers can extrapolate from smaller experiments and notes algorithmic progress has not slowed despite fewer frontier-scale runs." .
+
+ex:c-8963ef35d4a5 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/01; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-8963ef35d4a5-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Humans show better returns to increasing time budgets than agents, exceeding the best agent scores at 8 hours, which limits how far short-budget agent advantages extend." .
+
+ex:c-8a8e12902b8d a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/14; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8a8e12902b8d-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The median participant claimed they would sacrifice 29% of their salary to keep AI tool access for one month, though the authors consider this evidence weak." .
+
+ex:c-8bf7622624f5 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8bf7622624f5-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors caution that the result does not imply future models will not speed up developers in this exact setting, given rapid recent progress in AI capabilities." .
+
+ex:c-8c2f8a456da1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/01; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-8c2f8a456da1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR believes its new experiment (started August 2025) gives an unreliable signal of the current productivity effect of AI tools, mainly because developers who do not want to work without AI are opting out, which likely biases the estimated speedup downwards." .
+
+ex:c-8d08588cd16e a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8d08588cd16e-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR's earlier 2025 study found people overestimated AI's effect on their time spent on tasks by 40 percentage points on average, a reason to doubt self-reported gains." .
+
+ex:c-8dda9266cce0 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8dda9266cce0-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors expect agency training and eventual automation of AI R&D to be more likely to speed up the time horizon trend, while compute scaling could slow it, partly offset by algorithmic improvements." .
+
+ex:c-8de91c648d51 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/08; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-8de91c648d51-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Developers reported that work quality for a given task differed between AI-allowed and AI-disallowed conditions, for example in subjective code quality or the amount of documentation and tests." .
+
+ex:c-8e8c6ed633d9 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/07; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8e8c6ed633d9-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Cited work by Erdil et al. finds it possible that returns to research are high enough for an explosion, but the evidence is imperfect and mixed across contexts." .
+
+ex:c-8ea1d83f0bb7 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/03; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8ea1d83f0bb7-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Epoch now largely automates the chart restyling step in its own work." .
+
+ex:c-8f213253f4cc a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/06; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-8f213253f4cc-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Current AI systems perform much lower on less structured, 'messier' tasks than on the cleaner tasks in the suite." .
+
+ex:c-93d905dc84b7 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/12; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-93d905dc84b7-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Because of a convenience sample with very low response rates, the survey results plausibly suffer from significant selection bias." .
+
+ex:c-96b576d3a2e1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/14; flagged: scope_loss, extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-96b576d3a2e1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors caution that results come from a small, Epoch-specific task suite run once per model and should not be read as a general measure of what AI can or cannot do." .
+
+ex:c-97257b837740 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/11; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-97257b837740-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say they do not know how to map respondent-level productivity data to how much faster AI capabilities progress as a result of AI." .
+
+ex:c-986ec8726e46 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/05; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-986ec8726e46-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson judges that a maximum speed of AI software progress below 10 times today's is implausible, so most economic estimates of the substitutability parameter imply implausibly low ceilings." .
+
+ex:c-996e94ea9ef1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/09; flagged: scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-996e94ea9ef1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson argues that more efficient algorithms let labs run proportionally more experiments, so the number of experiments is not a fixed input during an intelligence explosion." .
+
+ex:c-9af7db1821ad a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/13; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-9af7db1821ad-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "A METR survey of 349 technical workers found a median 1.4 to 2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude." .
+
+ex:c-9bc1b10b8a5a a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-9bc1b10b8a5a-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #3 estimated that 60 years of AI capabilities progress without automation would happen in 3 years with automation." .
+
+ex:c-9bd0a155520f a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-9bd0a155520f-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Agents initially progress faster than humans, but human experts improve more rapidly with additional time." .
+
+ex:c-9f1d2e34405b a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/07; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-9f1d2e34405b-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors note their results are consistent with substantial AI speed-up in small greenfield projects or unfamiliar codebases, so the slowdown is setting-specific." .
+
+ex:c-a094032312a2 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/07; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-a094032312a2-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Models can identify promising research directions but lack the judgment to follow through successfully." .
+
+ex:c-a6c50b120885 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/03; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-a6c50b120885-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "AI agents submit new solutions over 10 times faster than human experts, though most agent solutions score close to zero." .
+
+ex:c-a866f6776d04 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-a866f6776d04-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson gives a tentative 10-40% chance that a software intelligence explosion (at least 5 OOMs of effective training compute in under a year without more hardware) happens despite compute bottlenecks, which he says is well above what naive economic estimates imply." .
+
+ex:c-a98259dd4cc3 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-a98259dd4cc3-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "None of the frontier closed-weight models made factual errors in their data insights." .
+
+ex:c-a9a24558f1d6 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/03; flagged: extrapolation, scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-a9a24558f1d6-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors report a large gap between perceived and actual AI impact on developer productivity, so self-reported or forecast speed-ups are unreliable guides." .
+
+ex:c-aab5d7e88aa4 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-aab5d7e88aa4-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Computer use by the evaluated models was far more capable than the authors expected." .
+
+ex:c-acb265c089b3 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-acb265c089b3-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "One researcher warned that scaling the number of AI researchers might not yield linear gains in research output because of coordination overhead." .
+
+ex:c-ad4a680b20ab a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/03; flagged: scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-ad4a680b20ab-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Under the CES model with rho=-0.4 (Epoch's estimate drawn from manufacturing), the maximum speed of AI software progress with compute held fixed is only about 6 times today's pace." .
+
+ex:c-af408bda8af0 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/00; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-af408bda8af0-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson argues that automating AI R&D might trigger a software intelligence explosion in which AI improving AI algorithms accelerates progress without additional hardware." .
+
+ex:c-b1a6d136388d a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/07; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-b1a6d136388d-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR says time-differences within the study may not represent value-differences, because developers using agentic AI shift to different types of tasks that lean on AI's strengths." .
+
+ex:c-b3e3b62ed130 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/11; flagged: attribution_error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-b3e3b62ed130-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "As of the paper, AI systems could complete some AI R&D tasks but had not surpassed expert humans on 8-hour AI R&D coding tasks." .
+
+ex:c-b439e34f6e22 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-b439e34f6e22-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors say preliminary evidence shows autonomous agents using Claude 3.7 Sonnet can often implement core functionality of issues, representing immense progress over 1-2 years, though not fully satisfying all requirements." .
+
+ex:c-b447cd56a198 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/10; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-b447cd56a198-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "One researcher hypothesized that after readily available advances are exploited, further algorithmic improvements would show diminishing returns without more compute." .
+
+ex:c-b4f9514325bf a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/10; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-b4f9514325bf-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Essays by former OpenAI researchers, Situational Awareness and AI-2027, project the emergence of superintelligence through recursive self-improvement by the end of the decade and by 2027 respectively." .
+
+ex:c-b80c78e61d21 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/12; flagged: overstatement, scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-b80c78e61d21-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "If future progress follows the faster 2024-2025 trend, one-month-horizon AI would arrive sooner, with half the probability in 2027 and even late 2026." .
+
+ex:c-b99e62996fe0 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-b99e62996fe0-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "In the frontier experiments specification the authors estimate σ of about -0.10, statistically indistinguishable from zero, implying frontier experiments and labor are highly complementary." .
+
+ex:c-bc92a1f0b47a a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/02; flagged: quantifier_drift, extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-bc92a1f0b47a-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The strongest objection is that AI progress requires compute-heavy experiments, so beyond some point faster progress may be impossible without more compute." .
+
+ex:c-bcdbe8cfa55c a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/06; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-bcdbe8cfa55c-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson says economic estimates of the substitutability parameter rest on a narrow range of labour-to-capital ratios, so applying them to an intelligence explosion requires extreme extrapolation." .
+
+ex:c-bce37a80d1da a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-bce37a80d1da-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Based on conversations with participants, METR believes developers are likely more sped up by AI tools in early 2026 than in early 2025, but says its data is only very weak evidence for the size of the increase." .
+
+ex:c-c0468f68519e a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-c0468f68519e-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Combining three compute-independent improvements (LayerNorm, RoPE, FlashAttention) gave an experimental compute-equivalent gain of about 3.5x on a small-scale model." .
+
+ex:c-c0ef460865c1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-can-ai-automate-epoch/06; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-fa531ee9ee ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-c0ef460865c1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The models' research judgment was weak: they struggled to design informative experiments and often presented results from flawed setups as key findings." .
+
+ex:c-c10b38a83f76 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/06; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-c10b38a83f76-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Prior studies on synthetic coding tasks found speed-ups of 56% and 21% with AI assistance, though the authors note these tasks are artificial." .
+
+ex:c-c44ab8e55fa8 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/08; flagged: scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-c44ab8e55fa8-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Applying Jones' hypothesis, Davidson says that with an influx of AGIs, AI progress might not speed up much at first, before R&D is reconfigured to use the abundant cognitive labour." .
+
+ex:c-c521aadb1289 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/13; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-c521aadb1289-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Language models are already being used to accelerate AI research." .
+
+ex:c-c71b19282728 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/07; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-c71b19282728-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Early qualitative review of public outputs suggests that especially high value-change estimates are plausibly overstated." .
+
+ex:c-ca861f44e592 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/12; flagged: attribution_error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-ca861f44e592-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors state that AI agents automating AI R&D could greatly increase skilled research labor and likely accelerate further progress, potentially causing a runaway feedback loop." .
+
+ex:c-cae00af76e2c a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/04; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-cae00af76e2c-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "On non-SWAA tasks, the 2023-2025 horizon growth rate is about 20% faster than the 2019-2025 rate, in the authors' exploratory results." .
+
+ex:c-d45a96cfe5cc a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-d45a96cfe5cc-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Both o1-preview and Claude 3.5 Sonnet found kernel optimization solutions that beat all 9 human experts." .
+
+ex:c-d5121d1221a6 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/04; flagged: attribution_error" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-d5121d1221a6-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Epoch, citing an elasticity-of-substitution estimate for US manufacturing, argues that a software-only singularity would fizzle out after less than an order of magnitude of efficiency improvement." .
+
+ex:c-d5fcba6905af a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/11; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-d5fcba6905af-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Robustness checks (post-2020 sample, excluding 2024, DeepMind only, alternative wage or compute calculations) give qualitatively similar results: substitutes in the compute specification, complements in the frontier experiments specification." .
+
+ex:c-d9379bb9a2a5 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/06; flagged: overstatement" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-d9379bb9a2a5-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #1 thought the scenario would make a major AI project only 50% faster, a modest project-level speed-up." .
+
+ex:c-d9701b0899af a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/00; flagged: date_drift, quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-d9701b0899af-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "In a Feb-Apr 2026 survey of 349 technical workers, participants self-reported a median 1.4-2x change in the value of their work due to AI tools." .
+
+ex:c-d985a499d007 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/09; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-d985a499d007-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Developers using agentic tools often work on an unrelated task while the agent runs, making time-spent per task hard to report and measure." .
+
+ex:c-dc1e319d191b a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/08; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-dc1e319d191b-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The author suspects mid-scale experiments at leading labs give enough signal to identify promising compute-dependent innovations without constant frontier runs." .
+
+ex:c-dcc6f9186eb3 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/06; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-dcc6f9186eb3-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR staff gave the lowest value-change answers of any subgroup studied, possibly because they have in mind past findings of gaps between perceived and actual productivity." .
+
+ex:c-dd9881c3c9df a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/10; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-dd9881c3c9df-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Naive extrapolation of the horizon trend implies AI reaches a time horizon of over one month (167 work hours) between mid-2028 and mid-2031." .
+
+ex:c-e1e3776991a3 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/12; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-e1e3776991a3-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson calls compute bottlenecks the best objection to a software intelligence explosion." .
+
+ex:c-e3cb346ae486 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/08; flagged: overstatement" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-e3cb346ae486-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Models' 80% time horizons are 4-6x shorter than their 50% horizons, so even models that sometimes succeed on difficult tasks cannot reliably perform tasks of moderate length." .
+
+ex:c-e4dc5a34c8a2 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/11; flagged: scope_loss" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-e4dc5a34c8a2-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Transcript review of failed runs suggests models have improved greatly in tool use, adapt much better to mistakes, and do better at logical reasoning and code generation." .
+
+ex:c-e5ed7daff229 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/whitfill-wu-2025/05; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-44682318c5 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-e5ed7daff229-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The frontier experiments model indicates compute and labor are strong complements, so gains in cognitive labor alone may not suffice to drive explosive progress without proportional compute increases." .
+
+ex:c-e7966ec15092 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/11; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-e7966ec15092-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The experiments used a small 165M-parameter model and relied on literature analysis rather than multi-scale tests, limiting the strength of the classifications." .
+
+ex:c-e89f26c6fc22 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/04; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-e89f26c6fc22-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Compute-dependent advances are hard to find and hard to verify but give the biggest performance returns, so takeoff pace depends on how hard they are to discover." .
+
+ex:c-e8b47f19f3b7 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-rct-2025/11; flagged: extrapolation" ;
+    prov:wasGeneratedBy ex:extraction-a9ecca31a0 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-e8b47f19f3b7-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Developers wrote 47% more lines of code per forecasted hour in AI-allowed issues, which the authors treat as an unclear factor (possible scope increase) rather than a productivity gain." .
+
+ex:c-ea2a749ddee9 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/00; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-ea2a749ddee9-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR's earlier study, using data from February to June 2025, found that AI tools caused a 20% slowdown in task completion among experienced open-source developers." .
+
+ex:c-ecc307b399d3 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-ecc307b399d3-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "If the results generalize to real-world software tasks, extrapolating the trend predicts that within 5 years AI systems could automate many software tasks that currently take humans a month." .
+
+ex:c-ee039ed9c838 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/00; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-ee039ed9c838-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "With a 2-hour time budget, all the AI agents evaluated on RE-Bench outperformed human experts." .
+
+ex:c-f150b53cc111 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/10; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f150b53cc111-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Hardware controls will slow progress by hindering discovery and validation of major compute-dependent breakthroughs, though compute-independent improvements will keep accruing." .
+
+ex:c-f3a38f6bdefe a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/12; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f3a38f6bdefe-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR expects that as AI capabilities and developer expectations grow, selection effects will become more dramatic and further limit the validity of this study design." .
+
+ex:c-f3c2ec69bfbf a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/00; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f3c2ec69bfbf-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors found that historically the largest algorithmic advances could not simply be scaled up from smaller versions." .
+
+ex:c-f47b226f7288 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-survey-2026-05/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-b9c51aa382 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f47b226f7288-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Respondents retrospectively estimated 1.3x value uplift in March 2025 and 2x in March 2026, and forecast 2.5x for March 2027." .
+
+ex:c-f4ac8daecb0d a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/08; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f4ac8daecb0d-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researcher #3 gave a conservative estimate of an 8x to 11x speed-up of an individual project, with a chance of a much larger one." .
+
+ex:c-f504088d2f91 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-horizons-2025/02; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-54f9e81a1b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f504088d2f91-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "A linear regression of log time horizon on release date gives a doubling time of 207 days, with a 95% bootstrapped confidence interval of 166-240 days." .
+
+ex:c-f75b68638647 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/epoch-how-fast-algorithms/09; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-56ff4a543b ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f75b68638647-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors state that shorter timelines depend on compute-dependent algorithmic advances being easier to find, not just algorithmic advances in general." .
+
+ex:c-f9a0c08b8eb1 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/forethought-interviews-2025/01; verified: no error" ;
+    prov:wasGeneratedBy ex:extraction-ab66481145 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:fromPassage ex:c-f9a0c08b8eb1-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Researchers expect compute for experiments to be a bottleneck, so that even with abundant cognitive labor AI progress would be limited by how long experiments take to run." .
+
+ex:c-fb0d1d989dac a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/re-bench-2024/10; flagged: quantifier_drift" ;
+    prov:wasGeneratedBy ex:extraction-a04f3f6d7e ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-fb0d1d989dac-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "The authors acknowledge that the limited number of environments and short time horizons leave significant gaps in coverage of AI R&D." .
+
+ex:c-fd813ef80d38 a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/metr-uplift-2026-02/10; flagged: link_mismatch" ;
+    prov:wasGeneratedBy ex:extraction-352f130f21 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-fd813ef80d38-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "METR states that the impact of AI tools on developer productivity is an important input to AI R&D acceleration." .
+
+ex:c-fe2688febe2a a ag:Proposition ;
+    rdfs:comment "pipeline item 2026-12-06-r1/davidson-compute-bottlenecks/11; flagged: overstatement" ;
+    prov:wasGeneratedBy ex:extraction-0896f11824 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Unverified ;
+    ag:fromPassage ex:c-fe2688febe2a-passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Davidson concludes compute bottlenecks are unlikely to block an intelligence explosion early on but could do so after a few orders of magnitude of progress." .
+
+ex:c-07ebdaedca3c-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "5 conclusion" ;
+    ag:quote "hinges on frontier-scale experiments, then compute constraints may remain a binding" .
+
+ex:c-0a7e50a2066b-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "we expect that speed changes would typically overstate value changes." .
+
+ex:c-130f5a870fd3-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Intro" ;
+    ag:quote "You could shoot from human-level to superintelligent AI in a few months or years" .
+
+ex:c-15ab78edd329-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "3.1 Design goals" ;
+    ag:quote """since these environments are very far from covering all the challenges involved in frontier
+AI R&D""" .
+
+ex:c-16226e844e0b-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "unknown" ;
+    ag:quote "However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable." .
+
+ex:c-163e94d83262-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "For example, our environments are smaller in scope and have clearer" .
+
+ex:c-19f7eada168b-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "the cost of generation tokens is very cheap relative to human labor" .
+
+ex:c-1a81871e4b88-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Fable 5.1 and GPT-6 Astra are broadly tied in the lead" ;
+    ag:quote "These models consistently missed implicit conventions that humans would pick up, such as our visual style or what our audience cares about." .
+
+ex:c-1bb98bb93945-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "Meaningful progress can occur even with fixed hardware." .
+
+ex:c-1d46cec30881-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Other means of measuring productivity" ;
+    ag:quote "approximately 4% of GitHub commits are authored by Claude Code" .
+
+ex:c-1db30f175022-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote """Before tasks are randomized, developers forecast that allowing AI will reduce completion time by
+24%.""" .
+
+ex:c-1e7faf7a051f-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "most agent solutions score close to 0 (i.e. do not improve on the reference solution)" .
+
+ex:c-22d9fed18b3f-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "2.2 Conditions for a Software-Only Intelligence Explosion" ;
+    ag:quote "But if this condition held, we could get an intelligence explosion with constant, human-only research input." .
+
+ex:c-27ae2c9f362d-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "unknown" ;
+    ag:quote "They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem." .
+
+ex:c-2a9204d27455-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Fable 5.1 and GPT-6 Astra are broadly tied in the lead" ;
+    ag:quote "We even removed a graphic design task from our suite since Fable 5.1 produced an Epoch-quality output." .
+
+ex:c-2a9371a2b1ab-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "4 Discussion" ;
+    ag:quote "This observed slowdown serves as some evidence that AI capabilities in the wild may be lower" .
+
+ex:c-2ae7282c1bcb-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "Can Capabilities Advance With Frozen Compute? DeepSeek-V3" ;
+    ag:quote "Despite facing export controls that limited their access to high-end chips, the final training run for 671B-parameter DeepSeek-v3 took just 2.788M H800 GPU hours." .
+
+ex:c-2ea0093599e5-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "Importantly, survey results are not necessarily grounded in reality." .
+
+ex:c-2ee15b03938e-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote "frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024." .
+
+ex:c-2f18db6f6720-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Footnotes" ;
+    ag:quote "this still is only a proxy answer for the question we really care about, which is whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers" .
+
+ex:c-30dc01d88da7-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Conclusion" ;
+    ag:quote "The frontier is evolving rapidly, but we still see gaps in the more open-ended parts of work." .
+
+ex:c-310d37257826-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "3 Results" ;
+    ag:quote "when developers use AI tools, they implement issues in 19% more time on average" .
+
+ex:c-33098a2be495-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Featured research" ;
+    ag:quote "we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work." .
+
+ex:c-35089935984a-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "unknown" ;
+    ag:quote "Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%." .
+
+ex:c-3536141944c0-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "4 Estimation Results" ;
+    ag:quote "We interpret these results with caution, as this analysis has several potential" .
+
+ex:c-354d0258063e-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Counterarguments to the compute bottleneck objection" ;
+    ag:quote "Over the past ten years, the number of near-frontier experiments that the world has been able to run has significantly decreased!" .
+
+ex:c-35c6d4cfb001-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Running Many Small Experiments" ;
+    ag:quote "Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas." .
+
+ex:c-373f431a660f-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "2.2 Conditions for a Software-Only Intelligence Explosion" ;
+    ag:quote "Therefore, σ crucially affects the plausibility of a software-only intelligence explosion. If σ > 1 then it is plausible, but if σ < 1 it is not." .
+
+ex:c-3bef33599e58-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "10 years of AI capabilities progress without automation happens in 4 or 5 years with automation" .
+
+ex:c-42542236c0b1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "4 Estimation Results" ;
+    ag:quote "In the CES in compute specification, we estimate σ = 2.58, which implies" .
+
+ex:c-42ab7a26e54e-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Can AI automate Epoch?" ;
+    ag:quote "These existing benchmarks may also overstate progress if a model has been optimized to score well on them." .
+
+ex:c-44ebea7366ed-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Open-weight models struggle where closed-weight models are reliable" ;
+    ag:quote "This capability gap is larger than existing benchmark scores suggest." .
+
+ex:c-45685068fae1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "B Instrumental Variable" ;
+    ag:quote "Table A6 shows that the results do not change much with the IV approach." .
+
+ex:c-485f348ea014-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Executive Summary" ;
+    ag:quote "The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario." .
+
+ex:c-4b105cf5d62b-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Running Many Small Experiments" ;
+    ag:quote "some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute" .
+
+ex:c-4b72c86ae1f7-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Methodology" ;
+    ag:quote "We think value as defined in this survey is materially closer to what we care about – a multiplier on employee contribution to AI R&D progress." .
+
+ex:c-4bb95f8094a1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "accounting for the vast majority — perhaps ~99% — of the cumulative CEG impact historically" .
+
+ex:c-4f836d859540-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Limitations" ;
+    ag:quote "We think our interviewees’ views are most representative of researchers who expect AI progress to be relatively quick over the next decade." .
+
+ex:c-51cb44ad1c50-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments." .
+
+ex:c-5641cafbb0cb-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Wider adoption of AI has made it more difficult to measure task-level productivity" ;
+    ag:quote "When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI." .
+
+ex:c-567b978ca9ee-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "10 years of AI capabilities progress without automation happens in 1 or 2 years with automation" .
+
+ex:c-58186a3ec9ff-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "1 Intro" ;
+    ag:quote "discovered algorithmic advances that reduced LLM training time" .
+
+ex:c-5a95015552ef-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Counterarguments to the compute bottleneck objection" ;
+    ag:quote "would increase the pace of AI progress by a factor of 6 (median estimate)" .
+
+ex:c-5b3c322eb957-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Models present results driven by flawed experiment setups as key findings" ;
+    ag:quote "We find that models sometimes recognize these mistakes, but treat the flawed results as key findings that drive the rest of the proposal." .
+
+ex:c-5ba74b9e953d-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "3.3 Coverage of key AI R&D challenges" ;
+    ag:quote """real AI R&D research
+projects usually take months to complete""" .
+
+ex:c-5be2be23f0eb-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "The median self-reported speed change (which we expect to be higher than value change) is 3x." .
+
+ex:c-5ec3f99cdc02-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "Speed-up of individual project: 10x speed-up" .
+
+ex:c-5ed22dce3d59-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Abstract" ;
+    ag:quote "We’re less confident in its methods and conclusions." .
+
+ex:c-5f42c1884d99-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "3.2 Time horizon vs. release date" ;
+    ag:quote "o3 lies above the long-run trend (p = 0.006)" .
+
+ex:c-61fe6fd04001-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "Are the best algorithmic improvements compute-dependent?" ;
+    ag:quote "every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x)." .
+
+ex:c-6287f85c2879-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Wider adoption of AI has made it more difficult to measure task-level productivity" ;
+    ag:quote "Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias." .
+
+ex:c-636842acea62-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "Table 1" ;
+    ag:quote "Developers accept <44% of AI generations" .
+
+ex:c-68e86e41afe8-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote """do not rule out the possibility that trends are meaningfully slower on the distribution
+of tasks required to automate software engineer jobs.""" .
+
+ex:c-6a4bc8cfab56-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Conclusion" ;
+    ag:quote "We find that it cannot yet replace workers, at least not at Epoch." .
+
+ex:c-6caf5c6c5e08-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Can AI automate Epoch?" ;
+    ag:quote "While frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks, they fail in the more open-ended aspects that prevent full automation." .
+
+ex:c-6f7d8f1cb539-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "1 Intro" ;
+    ag:quote "many industry insiders have argued that we are on the cusp of an" .
+
+ex:c-7036b4d38ab5-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "4.1 Key Caveats" ;
+    ag:quote "We expect that AI systems that have higher fundamental reliability, lower" .
+
+ex:c-74cc092883b5-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "10 years of AI capabilities progress without automation happens in 3 or 4 years with automation" .
+
+ex:c-75085fbc5217-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "4.1 Agent performance by time spent" ;
+    ag:quote """We observe o1-preview and
+Claude 3.5 Sonnet making rapid progress initially, but slowing down after the first few hours""" .
+
+ex:c-7549bab66e23-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote "slowdown also contradicts predictions from experts in economics (39% shorter)" .
+
+ex:c-7e00744781a4-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "5 Extrapolation" ;
+    ag:quote """Such differences cast doubt on whether the rapid performance improvements seen on this
+task suite (and other benchmarks) will generalize.""" .
+
+ex:c-7f5253de15cb-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Productivity gains by subgroups" ;
+    ag:quote "we find higher perceived value gains among respondents who use AI more, who have more experience using AI tools, or who use Claude Code or Codex." .
+
+ex:c-8170c9f4092a-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "5 conclusion" ;
+    ag:quote "substitutes, implying that recursive self-improvement could plausibly accelerate without being bottlenecked by compute." .
+
+ex:c-84a889171896-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Models converge on similar ideas, despite a large idea space" ;
+    ag:quote "However, we find that models often converge on similar ideas." .
+
+ex:c-855bd8a0a9fd-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "Tom Davidson challenges this,6 arguing that researchers might extrapolate from smaller experiments and noting that algorithmic progress hasn’t slowed despite fewer truly frontier-scale runs globally." .
+
+ex:c-8963ef35d4a5-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "humans display better returns to increasing time budgets, exceeding the best agent scores when given" .
+
+ex:c-8a8e12902b8d-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Willingness-to-accept analysis" ;
+    ag:quote "the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month." .
+
+ex:c-8bf7622624f5-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "speed up developers in this exact setting—this is a salient possibility given the rapid pace of progress" .
+
+ex:c-8c2f8a456da1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "unknown" ;
+    ag:quote "we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI" .
+
+ex:c-8d08588cd16e-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "our study in early 2025 found that people overestimated AI’s effect on their time spent on tasks by 40 percentage points on average." .
+
+ex:c-8dda9266cce0-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "5 Extrapolation" ;
+    ag:quote """Agency training and eventual automation of AI R&D are more likely to speed up the
+trend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements);""" .
+
+ex:c-8de91c648d51-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Wider adoption of AI has made it more difficult to measure task-level productivity" ;
+    ag:quote "Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create." .
+
+ex:c-8e8c6ed633d9-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "2.2 Conditions for a Software-Only Intelligence Explosion" ;
+    ag:quote "find it possible that ϕ + λ > 1, although the evidence is imperfect and mixed across" .
+
+ex:c-8ea1d83f0bb7-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Fable 5.1 and GPT-6 Astra are broadly tied in the lead" ;
+    ag:quote "We now largely automate this step in our own work." .
+
+ex:c-8f213253f4cc-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "performance is much lower on less structured, “messier” tasks" .
+
+ex:c-93d905dc84b7-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Methodology" ;
+    ag:quote "so our results plausibly suffer from significant selection bias." .
+
+ex:c-96b576d3a2e1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Limitations" ;
+    ag:quote "These results should not be read as a general measure of what AI can or cannot do across all work tasks." .
+
+ex:c-97257b837740-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Footnotes" ;
+    ag:quote "The deeper problem is that we do not know how to map respondent-level data to the larger question we care about – how much faster AI capabilities progress is going as a result of AI capabilities." .
+
+ex:c-986ec8726e46-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Counterarguments to the compute bottleneck objection" ;
+    ag:quote "I think a max speed below 10 is implausible" .
+
+ex:c-996e94ea9ef1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Counterarguments to the compute bottleneck objection" ;
+    ag:quote "when your AI algorithms become twice as efficient, you can run twice as many experiments" .
+
+ex:c-9af7db1821ad-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Featured research" ;
+    ag:quote "A survey of 349 technical workers finds a median 1.4–2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude." .
+
+ex:c-9bc1b10b8a5a-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "60 years of AI capabilities progress without automation happens in 3 years with automation" .
+
+ex:c-9bd0a155520f-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "Figure 2" ;
+    ag:quote "progress than humans, but that human experts improve more rapidly with additional time." .
+
+ex:c-9f1d2e34405b-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "4.1 Key Caveats" ;
+    ag:quote "projects or development in unfamiliar codebases seeing substantial speedup from AI assistance." .
+
+ex:c-a094032312a2-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Key findings" ;
+    ag:quote "Models can identify promising research directions, but lack judgment to successfully follow through." .
+
+ex:c-a6c50b120885-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "agents submit new solutions over 10 times faster than human experts" .
+
+ex:c-a866f6776d04-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Taking stock" ;
+    ag:quote "I'd say there's a 10-40% chance that an SIE happens despite compute bottlenecks." .
+
+ex:c-a98259dd4cc3-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Open-weight models struggle where closed-weight models are reliable" ;
+    ag:quote "None of the frontier closed-weight models made factual errors in their data insights." .
+
+ex:c-a9a24558f1d6-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "Nonetheless, our results reveal a large disconnect between perceived and actual AI impact on developer productivity." .
+
+ex:c-aab5d7e88aa4-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Fable 5.1 and GPT-6 Astra are broadly tied in the lead" ;
+    ag:quote "Computer use was also far more capable than we expected." .
+
+ex:c-acb265c089b3-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Interview Quotes" ;
+    ag:quote "It might not be the case that you get linear scaling, where more researchers means more research projects." .
+
+ex:c-ad4a680b20ab-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Economist version" ;
+    ag:quote "the max speed of AI software progress is 6X faster than today" .
+
+ex:c-af408bda8af0-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Abstract" ;
+    ag:quote "Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware." .
+
+ex:c-b1a6d136388d-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Wider adoption of AI has made it more difficult to measure task-level productivity" ;
+    ag:quote "the time-differences within the study may not represent value-differences, due to the substitution in task-type." .
+
+ex:c-b3e3b62ed130-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Introduction" ;
+    ag:quote "Currently, AI systems can complete some tasks related to AI R&D, but they have not surpassed expert human-level capabilities on 8-hour AI R&D coding tasks" .
+
+ex:c-b439e34f6e22-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "4.1 Key Caveats" ;
+    ag:quote """This represents immense progress relative to the
+state of AI just 1-2 years ago""" .
+
+ex:c-b447cd56a198-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Overall Pace of AI Capabilities Advancement" ;
+    ag:quote "further algorithmic improvements would yield diminishing returns without commensurate increases in computational power" .
+
+ex:c-b4f9514325bf-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "1 Intro" ;
+    ag:quote "authored by former OpenAI researchers, project the emergence" .
+
+ex:c-b80c78e61d21-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "5 Extrapolation" ;
+    ag:quote """follows the 2024–2025 trend, 1-month AI would arrive sooner, with half the probability in 2027 and
+even late 2026.""" .
+
+ex:c-b99e62996fe0-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "4 Estimation Results" ;
+    ag:quote "However, in the frontier experiments case, we estimate σ = −.10." .
+
+ex:c-bc92a1f0b47a-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Abstract" ;
+    ag:quote "making progress requires compute-heavy experiments" .
+
+ex:c-bcdbe8cfa55c-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Counterarguments to the compute bottleneck objection" ;
+    ag:quote "Such extrapolation is truly heroic." .
+
+ex:c-bce37a80d1da-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "unknown" ;
+    ag:quote "we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase." .
+
+ex:c-c0468f68519e-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "Are the best algorithmic improvements compute-dependent?" ;
+    ag:quote "When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model." .
+
+ex:c-c0ef460865c1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-can-ai-automate-epoch ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-can-ai-automate-epoch ;
+    ag:locator "Fable 5.1 and GPT-6 Astra are broadly tied in the lead" ;
+    ag:quote "Their research judgment was also weak: they struggled to design informative experiments and often presented results from flawed setups as key findings." .
+
+ex:c-c10b38a83f76-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "1.1 Background" ;
+    ag:quote "find 56% and 21% speedups on coding tasks when using AI assistance" .
+
+ex:c-c44ab8e55fa8-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Counterarguments to the compute bottleneck objection" ;
+    ag:quote "then initially the pace of AI progress wouldn’t speed up that much (and the compute bottleneck objection would hold)" .
+
+ex:c-c521aadb1289-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "Large language models are increasingly capable of complex programming tasks and are already" .
+
+ex:c-c71b19282728-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated." .
+
+ex:c-ca861f44e592-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "2.1 Risks from AI R&D Automation" ;
+    ag:quote "research labor available to AI developers, which would likely accelerate further progress, potentially" .
+
+ex:c-cae00af76e2c-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote """finding that the 2023–2025 horizon growth rate is about
+20% faster than the 2019–2025 rate""" .
+
+ex:c-d45a96cfe5cc-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote """Notably, both o1-preview and Claude 3.5 Sonnet find
+distinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts""" .
+
+ex:c-d5121d1221a6-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Economist version" ;
+    ag:quote "to fizzle out after less than an order of magnitude of improvement in efficiency" .
+
+ex:c-d5fcba6905af-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "4 Estimation Results" ;
+    ag:quote "We get qualitatively similar results in all cases that we tried" .
+
+ex:c-d9379bb9a2a5-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "Thought experiment would cause major AI project to go 50% faster" .
+
+ex:c-d9701b0899af-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools." .
+
+ex:c-d985a499d007-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Wider adoption of AI has made it more difficult to measure task-level productivity" ;
+    ag:quote "Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work." .
+
+ex:c-dc1e319d191b-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "These “mid-scale” experiments likely provide enough signal — guided, as Davidson notes, by researcher taste and theoretical understanding — to identify promising compute-dependent innovations without needing constant frontier runs." .
+
+ex:c-dcc6f9186eb3-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "METR staff give the lowest change in value answers of any subgroup we study." .
+
+ex:c-dd9881c3c9df-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote """AI will reach a time horizon of >1 month (167
+work hours) between mid-2028 and mid-2031""" .
+
+ex:c-e1e3776991a3-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Intro" ;
+    ag:quote "The best objection to an SIE is that progress might be bottlenecked by compute." .
+
+ex:c-e3cb346ae486-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "3.2.1 Time horizons at 50% success rate vs 80% success rate" ;
+    ag:quote "models’ 80% time horizons are 4-6x shorter" .
+
+ex:c-e4dc5a34c8a2-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "3.3 Qualitative analysis" ;
+    ag:quote "models seem to have improved greatly in terms of tool use capabilities" .
+
+ex:c-e5ed7daff229-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-whitfill-wu-2025 ;
+    ag:locator "5 conclusion" ;
+    ag:quote "compute and labor are strong complements (σ ≈ 0), indicating that gains in cognitive labor alone may not suffice to drive explosive progress without proportional" .
+
+ex:c-e7966ec15092-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "Limitations" ;
+    ag:quote "Our experiments used a relatively small model (165M parameters), and classifications relied on combining these results with literature analysis rather than multi-scale empirical tests." .
+
+ex:c-e89f26c6fc22-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance." .
+
+ex:c-e8b47f19f3b7-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-rct-2025 ;
+    ag:locator "Table 1" ;
+    ag:quote "47% more lines of code per forecasted hour in AI-allowed issues" .
+
+ex:c-ea2a749ddee9-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "unknown" ;
+    ag:quote "METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025." .
+
+ex:c-ecc307b399d3-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote "predicts that within 5 years, AI systems will be capable of automating many software tasks that currently take humans a month." .
+
+ex:c-ee039ed9c838-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "1 Introduction" ;
+    ag:quote "All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2)." .
+
+ex:c-f150b53cc111-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on." .
+
+ex:c-f3a38f6bdefe-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Wider adoption of AI has made it more difficult to measure task-level productivity" ;
+    ag:quote "As AI capabilities continue to increase and developers’ expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design." .
+
+ex:c-f3c2ec69bfbf-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "unknown" ;
+    ag:quote "We found that, historically, the largest algorithmic advances couldn’t just be scaled up from smaller versions." .
+
+ex:c-f47b226f7288-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027." .
+
+ex:c-f4ac8daecb0d-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Compilation of Quantitative Estimates" ;
+    ag:quote "They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up" .
+
+ex:c-f504088d2f91-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-horizons-2025 ;
+    ag:locator "3.2 Time horizon vs. release date" ;
+    ag:quote "finding that time horizon has doubled every 207 days with a 95% bootstrapped" .
+
+ex:c-f75b68638647-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find." .
+
+ex:c-f9a0c08b8eb1-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-forethought-interviews-2025 ;
+    ag:locator "Executive Summary" ;
+    ag:quote "Even with abundant cognitive labor, AI progress would be constrained by the time needed for these experiments to run." .
+
+ex:c-fb0d1d989dac-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-re-bench-2024 ;
+    ag:locator "3.3 Coverage of key AI R&D challenges" ;
+    ag:quote "number of environments and short time horizons inevitably leave some significant gaps, which we" .
+
+ex:c-fd813ef80d38-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-metr-uplift-2026-02 ;
+    ag:locator "Other means of measuring productivity" ;
+    ag:quote "The impact of AI tools on developer productivity is an important input to AI R&D acceleration" .
+
+ex:c-fe2688febe2a-passage a ag:Passage ;
+    prov:wasQuotedFrom ex:doc-davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:doc-davidson-compute-bottlenecks ;
+    ag:locator "Taking stock" ;
+    ag:quote "This suggests that compute bottlenecks are unlikely to block an SIE in its early stages, but could well do so after a few OOMs of progress." .
+
+ex:extraction-a9ecca31a0 a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:40+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:d89eebdfd34f528c" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-54f9e81a1b a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:40+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:7b02eb9991b47679" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-56ff4a543b a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:1e2f3fb9724031ab" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-44682318c5 a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:825cc2e131a7d412" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-a04f3f6d7e a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:40+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:50b2959037dc628d" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-0896f11824 a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:a56e616afd61bde3" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-352f130f21 a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:ff802c816187465b" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-ab66481145 a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:725fb19ed6da9446" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-b9c51aa382 a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:8e884487e3a3ec58" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:extraction-fa531ee9ee a ag:Extraction ;
+    prov:endedAtTime "2026-12-06T02:36:41+00:00"^^xsd:dateTime ;
+    ag:model "sonnet (Claude Code subagent)" ;
+    ag:promptId "extract-v1 sha256:a75c147d11d481bc" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:doc-metr-rct-2025 a ag:SourceDocument ;
+    dcterms:source "https://arxiv.org/abs/2507.09089" ;
+    dcterms:title "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" ;
+    ag:localCopy "../../../../../sources-raw/metr-rct-2025.txt" ;
+    ag:sha256 "375c7909acbcf3dd97246affaa34e7ed6dc5161537a210c578c981ed322d0614" ;
+    ag:version "2025-07 (arXiv:2507.09089 v2, 2025-07-25)" .
+
+ex:doc-epoch-how-fast-algorithms a ag:SourceDocument ;
+    dcterms:source "https://epoch.ai/gradient-updates/how-fast-can-algorithms-advance-capabilities" ;
+    dcterms:title "How fast can algorithms advance capabilities?" ;
+    ag:localCopy "../../../../../sources-raw/epoch-how-fast-algorithms.txt" ;
+    ag:sha256 "c7a2b2e5cf10b4fbbb85734461b007b7b7f89b8bb1184f4bd6a468a189ed71c2" ;
+    ag:version "2025-05-16" .
+
+ex:doc-metr-horizons-2025 a ag:SourceDocument ;
+    dcterms:source "https://arxiv.org/abs/2503.14499" ;
+    dcterms:title "Measuring AI Ability to Complete Long Tasks" ;
+    ag:localCopy "../../../../../sources-raw/metr-horizons-2025.txt" ;
+    ag:sha256 "182fc0fa2fe8a82b041603a1b8772517580f4d8ffe3f069246868f1d70df9b2e" ;
+    ag:version "2025-03 (arXiv:2503.14499 first posted; fetched version v4, 2026-07-10)" .
+
+ex:doc-re-bench-2024 a ag:SourceDocument ;
+    dcterms:source "https://arxiv.org/abs/2411.15114" ;
+    dcterms:title "RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts" ;
+    ag:localCopy "../../../../../sources-raw/re-bench-2024.txt" ;
+    ag:sha256 "0f1b5d7de48546afcdfc07810bffca9632c2eb73fca4b3c9e4e752a0a6a1b5ca" ;
+    ag:version "2024-11 (arXiv:2411.15114 first posted; fetched version v2, 2025-05-27)" .
+
+ex:doc-whitfill-wu-2025 a ag:SourceDocument ;
+    dcterms:source "https://arxiv.org/abs/2507.23181" ;
+    dcterms:title "Will Compute Bottlenecks Prevent an Intelligence Explosion?" ;
+    ag:localCopy "../../../../../sources-raw/whitfill-wu-2025.txt" ;
+    ag:sha256 "e6c3fd69be50f8a486a0ee18ac7637bbd2c8c6e206713cda0f69c806fccc8438" ;
+    ag:version "2025-07 (arXiv:2507.23181; fetched v2, 2025-08-16)" .
+
+ex:doc-davidson-compute-bottlenecks a ag:SourceDocument ;
+    dcterms:source "https://www.forethought.org/research/will-compute-bottlenecks-prevent-a-software-intelligence-explosion" ;
+    dcterms:title "Will Compute Bottlenecks Prevent a Software Intelligence Explosion?" ;
+    ag:localCopy "../../../../../sources-raw/davidson-compute-bottlenecks.txt" ;
+    ag:sha256 "1785369ae6635b2d1644104ae217c596f082239aa5eb6533bb084e4739563f7b" ;
+    ag:version "2025-04-04 (last update 2025-05-18)" .
+
+ex:doc-epoch-can-ai-automate-epoch a ag:SourceDocument ;
+    dcterms:source "https://epoch.ai/publications/can-ai-automate-epoch" ;
+    dcterms:title "Can AI automate Epoch?" ;
+    ag:localCopy "../../../../../sources-raw/epoch-can-ai-automate-epoch.txt" ;
+    ag:sha256 "49e731a2c59645bce3f8c07059c971b0fb331c83bc9cc857f5e0b85c08070df7" ;
+    ag:version "2026-10-08" .
+
+ex:doc-forethought-interviews-2025 a ag:SourceDocument ;
+    dcterms:source "https://www.forethought.org/research/could-advanced-ai-accelerate-the-pace-of-ai-progress-interviews-with-ai" ;
+    dcterms:title "Could Advanced AI Accelerate the Pace of AI Progress? Interviews with AI Researchers" ;
+    ag:localCopy "../../../../../sources-raw/forethought-interviews-2025.txt" ;
+    ag:sha256 "88813d724a828f7f01693e13ccfa363b432d55f71102b3d963c906be4c9211fb" ;
+    ag:version "2025-03-01 (interviews held March 2024)" .
+
+ex:doc-metr-survey-2026-05 a ag:SourceDocument ;
+    dcterms:source "https://metr.org/blog/2026-05-11-ai-usage-survey/" ;
+    dcterms:title "Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity" ;
+    ag:localCopy "../../../../../sources-raw/metr-survey-2026-05.txt" ;
+    ag:sha256 "d06c956e31bdcb1352c670cec7dd84a2fb8d866f7ddd56c820c0cbe8085c8bc1" ;
+    ag:version "2026-05-11" .
+
+ex:doc-metr-uplift-2026-02 a ag:SourceDocument ;
+    dcterms:source "https://metr.org/blog/2026-02-24-uplift-update/" ;
+    dcterms:title "We are Changing our Developer Productivity Experiment Design" ;
+    ag:localCopy "../../../../../sources-raw/metr-uplift-2026-02.txt" ;
+    ag:sha256 "6d0d88ed863682802758eb4c659981c5eba1fb79dfc7fcd815fe60cb97ec2781" ;
+    ag:version "2026-02-24" .
+

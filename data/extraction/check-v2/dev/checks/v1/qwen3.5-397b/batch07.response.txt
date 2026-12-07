@@ -1,0 +1,34 @@
+
+
+{
+  "results": [
+    {
+      "id": "s10",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "Claim accurately reflects the quote's content regarding the model and implication with no differing words."
+    },
+    {
+      "id": "s11",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "Claim accurately summarizes the quote's conclusion about sigma without changing strength or meaning."
+    },
+    {
+      "id": "s14",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds 'limiting how far faster cognitive work raises research throughput' which infers link terminology not present in the quote."
+    },
+    {
+      "id": "s23",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim interprets 'ϕ > 1' as 'ideas not getting harder to find' which is not defined in the quote."
+    }
+  ]
+}

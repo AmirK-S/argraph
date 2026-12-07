@@ -1,0 +1,266 @@
+@prefix ag:      <https://amirks.eu/ns/argraph#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+# Data rules. Validation runs with the vocabulary (argraph.ttl) added to the
+# data graph, so sh:targetClass also reaches subclasses (SHACL instance via
+# rdfs:subClassOf in the data graph). No OWL reasoning.
+
+<https://amirks.eu/data/shapes> a owl:Ontology ;
+    sh:declare [ sh:prefix "ag" ; sh:namespace "https://amirks.eu/ns/argraph#"^^xsd:anyURI ] ,
+               [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+########## R1. Every proposition has text and an origin ##########
+
+ag:PropositionShape a sh:NodeShape ;
+    sh:targetClass ag:Proposition ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path ag:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ;
+                  sh:message "Proposition needs exactly one ag:text." ] ;
+    sh:property [ sh:path ag:kbRole ; sh:maxCount 1 ; sh:in ( ag:Axiom ag:OrdinaryPremise ) ] ;
+    sh:property [ sh:path ag:keyOrder ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ;
+                  sh:message "ag:keyOrder must be one integer, 1 or more." ] ;
+    sh:property [ sh:path ag:mainClaim ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+                  sh:message "ag:mainClaim must be one boolean." ] ;
+    sh:sparql [
+        sh:message "The main claim (ag:mainClaim true) must carry ag:keyOrder." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE { $this ag:mainClaim true . FILTER NOT EXISTS { $this ag:keyOrder ?o } }""" ] ;
+    sh:or (
+        [ sh:path ag:fromPassage ; sh:minCount 1 ]
+        [ sh:and ( [ sh:path prov:wasAttributedTo ; sh:minCount 1 ]
+                   [ sh:path ag:rationale ; sh:minCount 1 ] ) ]
+    ) ;
+    sh:message "Proposition has no origin: it needs a source passage, or a curator attribution and a rationale." .
+
+########## R2. Source-derived propositions carry the full trail ##########
+
+ag:SourcedPropositionShape a sh:NodeShape ;
+    sh:targetSubjectsOf ag:fromPassage ;
+    sh:property [ sh:path ag:fromPassage ; sh:class ag:Passage ; sh:node ag:PassageShape ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:class ag:Extraction ; sh:node ag:ExtractionShape ;
+                  sh:message "Source-derived proposition needs the extraction activity that produced it." ] ;
+    sh:property [ sh:path ag:extractionCheck ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( ag:Verified ag:Unverified ag:Failed ) ;
+                  sh:message "ag:extractionCheck must be one of ag:Verified, ag:Unverified, ag:Failed." ] ;
+    sh:property [ sh:path ag:evidenceKind ; sh:maxCount 1 ;
+                  sh:in ( ag:RandomisedTrial ag:Experiment ag:ObservationalMeasurement ag:BenchmarkResult
+                          ag:SelfReport ag:WitnessReport ag:ExpertJudgement ag:ExpertForecast ag:ModelResult ag:Analysis
+                          ag:AuthorSpeculation ) ;
+                  sh:message "ag:evidenceKind must be one value of the evidence kind scale." ] ;
+    sh:sparql [
+        sh:message "An approved source-derived proposition needs an ag:evidenceKind: a reviewer who approves it says what kind of evidence it is." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE { $this ag:curationStatus ag:Approved . FILTER NOT EXISTS { $this ag:evidenceKind ?k } }""" ] .
+
+ag:PassageShape a sh:NodeShape ;
+    sh:property [ sh:path ag:quote ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+                  sh:message "Passage needs exactly one non-empty exact quote." ] ;
+    sh:property [ sh:path ag:locator ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+                  sh:message "Passage needs exactly one locator." ] ;
+    sh:property [ sh:path ag:inDocument ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ag:SourceDocument ;
+                  sh:node ag:DocumentShape ; sh:message "Passage needs exactly one source document." ] .
+
+ag:DocumentShape a sh:NodeShape ;
+    sh:property [ sh:path dcterms:title ; sh:minCount 1 ] ;
+    sh:property [ sh:path ag:version ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Source document needs a version." ] ;
+    sh:property [ sh:path ag:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ;
+                  sh:message "Source document needs a sha256 hash (64 lowercase hex characters)." ] ;
+    sh:property [ sh:path ag:sourceType ; sh:maxCount 1 ;
+                  sh:in ( ag:OfficialRecord ag:PeerReviewed ag:Preprint ag:Testimony ag:Correspondence ) ;
+                  sh:message "ag:sourceType is outside its declared scale." ] .
+
+ag:ExtractionShape a sh:NodeShape ;
+    sh:property [ sh:path ag:model ; sh:minCount 1 ] ;
+    sh:property [ sh:path ag:promptId ; sh:minCount 1 ] ;
+    sh:property [ sh:path ag:runId ; sh:minCount 1 ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+########## R3. Inferences: premises and one conclusion; linked premises ##########
+
+ag:InferenceShape a sh:NodeShape ;
+    sh:targetClass ag:Inference ;
+    sh:property [ sh:path ag:scheme ; sh:class ag:Scheme ; sh:node ag:SchemeShape ] ;
+    sh:xone ( [ sh:class ag:StrictInference ] [ sh:class ag:DefeasibleInference ] ) ;
+    sh:property [ sh:path ag:premise ; sh:minCount 1 ;
+                  sh:message "Inference has no premise." ] ;
+    sh:property [ sh:path ag:premise ; sh:nodeKind sh:IRI ; sh:class ag:Proposition ;
+                  sh:message "Each premise must be one proposition IRI. Joint premises are several ag:premise links on one inference, not a list, a blank node or a conjunction literal." ] ;
+    sh:property [ sh:path ag:conclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class ag:Proposition ;
+                  sh:message "Inference needs exactly one conclusion proposition." ] ;
+    sh:sparql [
+        sh:message "Inference concludes one of its own premises." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE { $this ag:premise ?p ; ag:conclusion ?p . }""" ] ;
+    sh:sparql [
+        sh:message "Premise count differs from the scheme's arity: premises that are jointly needed belong to one inference (linked), not to several single-premise inferences." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this ?value WHERE {
+            $this ag:scheme ?s . ?s ag:arity ?value .
+            { SELECT $this (COUNT(DISTINCT ?p) AS ?n) WHERE { $this ag:premise ?p } GROUP BY $this }
+            FILTER (?n != ?value) }""" ] .
+
+ag:SchemeShape a sh:NodeShape ;
+    sh:targetClass ag:Scheme ;
+    sh:property [ sh:path ag:arity ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path ag:criticalQuestion ; sh:class ag:CriticalQuestion ;
+                  sh:message "A scheme's critical questions must be typed ag:CriticalQuestion." ] .
+
+ag:CriticalQuestionShape a sh:NodeShape ;
+    sh:targetClass ag:CriticalQuestion ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path ag:question ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+                  sh:message "A critical question needs exactly one ag:question text." ] ;
+    sh:property [ sh:path ag:questionOrigin ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A critical question needs one ag:questionOrigin (a scheme catalogue or the curator)." ] .
+
+########## R4. Conflicts: attacker, target and kind ##########
+
+ag:ConflictShape a sh:NodeShape ;
+    sh:targetClass ag:Conflict ;
+    sh:property [ sh:path ag:title ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ag:settledBy ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ag:watch ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+                  sh:message "ag:watch must be one non-empty string." ] ;
+    sh:property [ sh:path ag:watchUrl ; sh:maxCount 1 ; sh:datatype xsd:anyURI ;
+                  sh:message "ag:watchUrl must be one xsd:anyURI literal." ] ;
+    sh:sparql [
+        sh:message "A conflict with ag:watchUrl needs ag:watch, the indicator the page shows." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE { $this ag:watchUrl ?u . FILTER NOT EXISTS { $this ag:watch ?w } }""" ] ;
+    sh:property [ sh:path ag:conflicting ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ag:Proposition ;
+                  sh:message "Conflict needs exactly one conflicting proposition." ] ;
+    sh:property [ sh:path ag:conflicted ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Conflict needs exactly one target (ag:conflicted)." ] ;
+    sh:property [ sh:path ag:conflictKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( ag:Contradiction ag:Undercutter ) ;
+                  sh:message "Conflict needs a kind: ag:Contradiction or ag:Undercutter." ] ;
+    sh:property [ sh:path ag:raisesQuestion ; sh:maxCount 1 ; sh:class ag:CriticalQuestion ;
+                  sh:message "A conflict raises at most one critical question, typed ag:CriticalQuestion." ] ;
+    sh:sparql [
+        sh:message "The critical question a conflict raises must belong to the scheme of an inference the conflict bears on (the inference it undercuts, or an inference concluding or using the proposition it contradicts)." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this ?value WHERE {
+            $this ag:raisesQuestion ?value ; ag:conflicted ?t .
+            FILTER NOT EXISTS {
+              { BIND (?t AS ?r) ?r ag:scheme ?s } UNION { ?r ag:conclusion ?t ; ag:scheme ?s } UNION { ?r ag:premise ?t ; ag:scheme ?s }
+              ?s ag:criticalQuestion ?value } }""" ] ;
+    sh:sparql [
+        sh:message "An undercutter must target a defeasible inference; a contradiction must target a different proposition." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this ?value WHERE {
+            $this ag:conflictKind ?k ; ag:conflicted ?value ; ag:conflicting ?c .
+            FILTER (
+              (?k = ag:Undercutter && NOT EXISTS { ?value rdf:type/rdfs:subClassOf* ag:DefeasibleInference }) ||
+              (?k = ag:Contradiction && (?value = ?c || NOT EXISTS { ?value rdf:type/rdfs:subClassOf* ag:Proposition })) ) }""" ] .
+
+########## R5. Preferences: same kind on both sides ##########
+
+ag:PreferenceShape a sh:NodeShape ;
+    sh:targetClass ag:Preference ;
+    sh:property [ sh:path ag:preferred ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ag:dispreferred ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ag:groundedIn ; sh:class ag:Proposition ;
+                  sh:node [ sh:property [ sh:path ag:fromPassage ; sh:minCount 1 ] ] ;
+                  sh:message "The grounds of a preference are source-derived propositions." ] ;
+    sh:sparql [
+        sh:message "A preference relates two distinct defeasible inferences or two distinct ordinary premises." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ag:preferred ?a ; ag:dispreferred ?b .
+            FILTER (?a = ?b || !(
+              (EXISTS { ?a rdf:type/rdfs:subClassOf* ag:DefeasibleInference } && EXISTS { ?b rdf:type/rdfs:subClassOf* ag:DefeasibleInference }) ||
+              (EXISTS { ?a ag:kbRole ag:OrdinaryPremise } && EXISTS { ?b ag:kbRole ag:OrdinaryPremise }) )) }""" ] .
+
+########## R6. Curation: a decision needs a review ##########
+
+ag:CurationShape a sh:NodeShape ;
+    sh:targetSubjectsOf ag:curationStatus ;
+    sh:property [ sh:path ag:curationStatus ; sh:maxCount 1 ; sh:in ( ag:Proposed ag:Approved ag:Declined ag:Withdrawn ag:Hedged ) ] ;
+    sh:sparql [
+        sh:message "Item is marked approved, declined, withdrawn or hedged but no review records that decision with a reviewer and a time." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this ?value WHERE {
+            $this ag:curationStatus ?value . FILTER (?value IN (ag:Approved, ag:Declined, ag:Withdrawn, ag:Hedged))
+            FILTER NOT EXISTS { ?r a ag:Review ; ag:reviews $this ; ag:decision ?value ;
+                                   prov:wasAssociatedWith ?who ; prov:endedAtTime ?t } }""" ] ;
+    sh:sparql [
+        sh:message "A hedged item needs the narrower proposition that replaces it (that proposition points to it with prov:wasRevisionOf)." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ag:curationStatus ag:Hedged . FILTER NOT EXISTS { ?new prov:wasRevisionOf $this } }""" ] .
+
+ag:ReviewShape a sh:NodeShape ;
+    sh:targetClass ag:Review ;
+    sh:targetSubjectsOf ag:reviews ;
+    sh:class ag:Review ;
+    sh:property [ sh:path ag:reviews ; sh:minCount 1 ] ;
+    sh:property [ sh:path ag:decision ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( ag:Approved ag:Declined ag:Withdrawn ag:Hedged ) ] ;
+    sh:sparql [
+        sh:message "A review that withdraws or hedges an item needs an ag:rationale saying why." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ag:decision ?d . FILTER (?d IN (ag:Withdrawn, ag:Hedged))
+            FILTER NOT EXISTS { $this ag:rationale ?r FILTER (STRLEN(STR(?r)) > 0) } }""" ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:message "Review needs a reviewer." ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+                  sh:message "Review needs one timestamp." ] .
+
+########## R7. Merges are proposals ##########
+
+ag:MergeProposalShape a sh:NodeShape ;
+    sh:targetClass ag:MergeProposal ;
+    sh:property [ sh:path ag:keep ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ag:mergeCandidate ; sh:minCount 2 ; sh:class ag:Proposition ] ;
+    sh:property [ sh:path ag:curationStatus ; sh:minCount 1 ;
+                  sh:message "A merge proposal needs a curation status (ag:Proposed until reviewed)." ] ;
+    sh:sparql [
+        sh:message "An approved merge must name which candidate to keep, and it must be one of the candidates." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ag:curationStatus ag:Approved .
+            FILTER NOT EXISTS { $this ag:keep ?k . $this ag:mergeCandidate ?k } }""" ] .
+
+########## R8. Key steps: one main claim, distinct orders ##########
+
+ag:KeyStepShape a sh:NodeShape ;
+    sh:targetSubjectsOf ag:keyOrder ;
+    sh:sparql [
+        sh:message "Two propositions share one ag:keyOrder." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this ?o WHERE { $this ag:keyOrder ?o . ?other ag:keyOrder ?o . FILTER (?other != $this) }""" ] ;
+    sh:sparql [
+        sh:message "A graph with key steps needs exactly one proposition marked ag:mainClaim true, with the highest ag:keyOrder." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ag:keyOrder ?o .
+            { FILTER NOT EXISTS { ?m ag:mainClaim true } }
+            UNION { ?m1 ag:mainClaim true . ?m2 ag:mainClaim true . FILTER (?m1 != ?m2) }
+            UNION { ?m ag:mainClaim true ; ag:keyOrder ?mo . ?x ag:keyOrder ?xo . FILTER (?xo > ?mo) } }""" ] .
+
+########## R9. Curator notes ##########
+
+ag:CuratorNoteShape a sh:NodeShape ;
+    sh:targetClass ag:CuratorNote ;
+    sh:property [ sh:path ag:about ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:message "A curator note is about exactly one item." ] ;
+    sh:property [ sh:path ag:noteKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( ag:ModellingChoice ag:ObservationForAuthors ) ;
+                  sh:message "A curator note needs one ag:noteKind: ag:ModellingChoice or ag:ObservationForAuthors." ] ;
+    sh:property [ sh:path ag:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ag:body ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+                  sh:message "A curator note needs one non-empty ag:body." ] ;
+    sh:property [ sh:path ag:cites ; sh:minCount 1 ; sh:class ag:Passage ; sh:node ag:PassageShape ;
+                  sh:message "A curator note cites at least one passage, with quote, locator and document." ] ;
+    sh:property [ sh:path ag:alternative ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:message "A curator note needs its author." ] ;
+    sh:sparql [
+        sh:message "A modelling choice names the alternative encoding it rejected (ag:alternative)." ;
+        sh:prefixes <https://amirks.eu/data/shapes> ;
+        sh:select """SELECT $this WHERE { $this ag:noteKind ag:ModellingChoice . FILTER NOT EXISTS { $this ag:alternative ?a } }""" ] .

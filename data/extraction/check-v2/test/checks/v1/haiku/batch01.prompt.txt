@@ -1,0 +1,53 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s02",
+  "claim": "Prior studies on synthetic coding tasks found speed-ups of 56% and 21% with AI assistance, though the authors note these tasks are artificial.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "find 56% and 21% speedups on coding tasks when using AI assistance",
+  "context": "I impact on developer productivity. Despite widespread adoption of AI tools and confident predictions of positive speedup from both experts and developers, we observe that AI actually slows down experienced developers in this setting. 1.1 Background Speedup, but on synthetic tasks Literature on productivity improvements on software tasks due to AI usage broadly finds that AI tools increase productivity. Peng et al. [10] and Paradis et al. [11] [[find 56% and 21% speedups on coding tasks when using AI assistance]] , and Weber et al. [18] finds a 65% increase in the rate of task requirements satisfied with AI tools. However, these studies use artificial/synthetic tasks that make it difficult to directly draw inferences about the real-world impact of AI tools. For example, Peng et al. [10] asks developers to implement a very basic HTTP server in JavaScript to satisfy several automatic test cases that are shown to the developers-this task is a) unrepresentati"
+ },
+ {
+  "id": "s03",
+  "claim": "The authors expect that AI systems with higher reliability, lower latency or better elicitation could speed up developers in the studied setting.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "We expect that AI systems that have higher fundamental reliability, lower",
+  "context": "not often improve developer's productivity-we find evidence that the high developer familiarity with repositories and the size and maturity of the repositories both contribute to the observed slowdown, and these factors do not apply in many software development settings. For example, our results are consistent with small greenfield projects or development in unfamiliar codebases seeing substantial speedup from AI assistance. AI-specific factors [[We expect that AI systems that have higher fundamental reliability, lower]] latency, and/or are better elicited (e.g. via more inference compute/tokens, more skilled prompting/scaffolding, or explicit fine-tuning on repositories) could speed up developers in our setting (i.e. experienced open-source developers on large repositories). Agents can make meaningful progress on issues We have preliminary evidence (forthcoming) that fully autonomous AI agents using Claude 3.7 Sonnet can often correctly implement the core funct"
+ },
+ {
+  "id": "s09",
+  "claim": "The authors say the observed slowdown is some evidence that AI capabilities in real-world settings may be lower than commonly used benchmarks suggest.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "This observed slowdown serves as some evidence that AI capabilities in the wild may be lower",
+  "context": "ificant multiple comparisons when subsetting our data. This analysis is intended to provide speculative, suggestive evidence about the mechanisms behind slowdown. Appendix C discusses the evidence for/against each factor in Table 1. 4 Discussion We provide evidence that recent AI systems slow down experienced open-source developers with moderate AI experience completing real issues on large, popular repositories they are highly familiar with. [[This observed slowdown serves as some evidence that AI capabilities in the wild may be lower]] than results on commonly used benchmarks may suggest. Furthermore, we show that both experts and developers drastically overestimate the usefulness of AI on developer productivity, even after they have spent many hours using the tools. This underscores 10 Factors likely to contribute to slowdown Factor Type Relevant Observations Over-optimism about AI usefulness (C.1.1) Ý • Developers forecast AI will decrease implementation time by 24% •"
+ }
+]

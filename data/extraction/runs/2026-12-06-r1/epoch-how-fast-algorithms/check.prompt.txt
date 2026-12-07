@@ -1,0 +1,143 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "c00",
+  "claim": "The authors found that historically the largest algorithmic advances could not simply be scaled up from smaller versions.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "We found that, historically, the largest algorithmic advances couldn’t just be scaled up from smaller versions.",
+  "context": "ost important algorithmic advances need a large amount of compute to demonstrate their effectiveness, then we should think that a software-only intelligence explosion is less likely. And so a fast takeoff could be bottlenecked by compute constraints. In a recent preprint, my team at UChicago's XLab - Spencer Guo, Teddy Foley, Jack Sanderson, Anqi Qu, and I - reviewed the literature and performed some small-scale tests to investigate this crux. [[We found that, historically, the largest algorithmic advances couldn't just be scaled up from smaller versions.]] They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem. Get the latest from Epoch AISubscribe Are the best algorithmic improvements compute-dependent? In our survey of the literature, we classified algorithmic advances as either: Compute-independent, meaning the benefits of the advance appear at small scales and continue or accelerate as scale"
+ },
+ {
+  "id": "c01",
+  "claim": "The largest algorithmic advances needed large amounts of compute to develop and validate, which the authors say makes a software intelligence explosion harder to achieve than it might seem.",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem.",
+  "context": "ould think that a software-only intelligence explosion is less likely. And so a fast takeoff could be bottlenecked by compute constraints. In a recent preprint, my team at UChicago's XLab - Spencer Guo, Teddy Foley, Jack Sanderson, Anqi Qu, and I - reviewed the literature and performed some small-scale tests to investigate this crux. We found that, historically, the largest algorithmic advances couldn't just be scaled up from smaller versions. [[They needed to have large amounts of compute to develop and validate, making a software intelligence explosion more difficult to achieve than it might seem.]] Get the latest from Epoch AISubscribe Are the best algorithmic improvements compute-dependent? In our survey of the literature, we classified algorithmic advances as either: Compute-independent, meaning the benefits of the advance appear at small scales and continue or accelerate as scale increases Compute-dependent, meaning the benefits of the advance only appear with high amounts of compute, and the algorithmic advance provides little bene"
+ },
+ {
+  "id": "c02",
+  "claim": "Combining three compute-independent improvements (LayerNorm, RoPE, FlashAttention) gave an experimental compute-equivalent gain of about 3.5x on a small-scale model.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model.",
+  "context": "2x means the algorithm lets us achieve the same loss with half the compute. Here are our estimates of the compute-equivalent gain for each of the following algorithmic advances: To put these numbers in context, Dario Amodei has noted that \"every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).\"4 [[When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model.]] This improvement is far smaller than the documented returns from compute-dependent advances, which can deliver much larger improvements (10-50x or more) - but only for those with the compute budget to unlock them. It's also important to note that, while we've so far been using a nice clean binary between compute-dependent or independent, the reality is messier: the degree of compute-dependence varies. Compare the modest gains from multi-query at"
+ },
+ {
+  "id": "c03",
+  "claim": "Compute-dependent advances account for the vast majority, perhaps about 99%, of the cumulative compute-equivalent gain historically.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "accounting for the vast majority — perhaps ~99% — of the cumulative CEG impact historically",
+  "context": "ve capabilities forward, they play distinct roles with significant implications for the future trajectory of AI. Our literature review and analysis reinforce that the most transformative algorithmic shifts, like the transformer architecture itself, have been compute-dependent. These innovations often yield minimal or no benefit at smaller scales but unlock order-of-magnitude improvements (10-50x CEG or more) when sufficient compute is available, [[accounting for the vast majority - perhaps ~99% - of the cumulative CEG impact historically]] . Hardware and algorithms are complements: frontier compute doesn't just enable larger models, it unlocks new algorithmic paradigms. Simultaneously, algorithms like Layer Normalization, RoPE, and FlashAttention provide tangible benefits across scales. Our experiments showed a combined 3.5x CEG from these even on our small model. Meaningful progress can occur even with fixed hardware. Such advances lower the bar for achieving a certain capability"
+ },
+ {
+  "id": "c04",
+  "claim": "Compute-dependent advances are hard to find and hard to verify but give the biggest performance returns, so takeoff pace depends on how hard they are to discover.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance.",
+  "context": "labs maintain an edge not just through scale, but by efficiently exploring the algorithmic space at scales large enough to reveal compute-dependent effects. The path to recursive self-improvement, then, seems likely to depend more on how easily AI systems can discover the compute-dependent advances that constitute the heavy tail - note that nearly all the compute-dependent advances we could find was the transformer and some of its derivatives.7 [[Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance.]] The pace of takeoff, then, depends on the relative difficulty and infrequency of discovering them. If you take one thing from our work, then, let it be that shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find. Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-depen"
+ },
+ {
+  "id": "c05",
+  "claim": "DeepSeek-V3 reached frontier performance with a final training run of 2.788M H800 GPU hours despite export controls, showing algorithmic gains under hardware limits.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "Despite facing export controls that limited their access to high-end chips, the final training run for 671B-parameter DeepSeek-v3 took just 2.788M H800 GPU hours.",
+  "context": "me show near-linear scaling while others exhibit strongly super-linear improvements with scale, and compute-dependent improvements showed minimal benefit or actually hurt performance. This supports the hypothesis that some algorithmic advances only really shine when you scale them up. Can Capabilities Advance With Frozen Compute? DeepSeek-V3 One real-world example that illustrates this dynamic is DeepSeek-V3, a recent frontier model from China. [[Despite facing export controls that limited their access to high-end chips, the final training run for 671B-parameter DeepSeek-v3 took just 2.788M H800 GPU hours.]] For comparison, the final training run for LLaMA 3.1-405B-Instruct5 used about 30.84M hours on more powerful H100 GPUs. How did DeepSeek achieve such strong performance while being so compute-constrained? Algorithmic improvements, including multi-headed latent attention, a mixture-of-experts architecture, and mixed-precision training. This suggests that even with hardware limitations, algorithmic improvements can still drive meaningful advances."
+ },
+ {
+  "id": "c06",
+  "claim": "The authors say meaningful progress can occur even with fixed hardware, since compute-independent advances can be found and validated with less compute.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "Meaningful progress can occur even with fixed hardware.",
+  "context": "cient compute is available, accounting for the vast majority - perhaps ~99% - of the cumulative CEG impact historically. Hardware and algorithms are complements: frontier compute doesn't just enable larger models, it unlocks new algorithmic paradigms. Simultaneously, algorithms like Layer Normalization, RoPE, and FlashAttention provide tangible benefits across scales. Our experiments showed a combined 3.5x CEG from these even on our small model. [[Meaningful progress can occur even with fixed hardware.]] Such advances lower the bar for achieving a certain capability level and can be discovered and validated with less compute, potentially accelerating progress in resource-constrained environments. But they remain small peanuts compared to the capability gains from compute-dependent algorithms, whose dominance suggests that access to large-scale compute confers a significant research advantage. It lets organizations test and validate the very algo"
+ },
+ {
+  "id": "c07",
+  "claim": "Tom Davidson argues that researchers can extrapolate from smaller experiments and notes algorithmic progress has not slowed despite fewer frontier-scale runs.",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "Tom Davidson challenges this,6 arguing that researchers might extrapolate from smaller experiments and noting that algorithmic progress hasn’t slowed despite fewer truly frontier-scale runs globally.",
+  "context": "mpute, potentially accelerating progress in resource-constrained environments. But they remain small peanuts compared to the capability gains from compute-dependent algorithms, whose dominance suggests that access to large-scale compute confers a significant research advantage. It lets organizations test and validate the very algorithms that provide the largest gains - algorithms that might look unpromising or even detrimental at smaller scales. [[Tom Davidson challenges this,6 arguing that researchers might extrapolate from smaller experiments and noting that algorithmic progress hasn't slowed despite fewer truly frontier-scale runs globally.]] This is a fair point, but I suspect it overlooks how much the definition of \"small\" has shifted for leading labs. Experiments on dozens or hundreds of H100s, while \"small\" relative to a full GPT-4 training run, represent vast compute resources compared to just a few years ago or what independent researchers can access. These \"mid-scale\" experiments likely provide enough signal - guided, as Davidson notes, by researcher taste and theoretical unde"
+ },
+ {
+  "id": "c08",
+  "claim": "The author suspects mid-scale experiments at leading labs give enough signal to identify promising compute-dependent innovations without constant frontier runs.",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "These “mid-scale” experiments likely provide enough signal — guided, as Davidson notes, by researcher taste and theoretical understanding — to identify promising compute-dependent innovations without needing constant frontier runs.",
+  "context": "te from smaller experiments and noting that algorithmic progress hasn't slowed despite fewer truly frontier-scale runs globally. This is a fair point, but I suspect it overlooks how much the definition of \"small\" has shifted for leading labs. Experiments on dozens or hundreds of H100s, while \"small\" relative to a full GPT-4 training run, represent vast compute resources compared to just a few years ago or what independent researchers can access. [[These \"mid-scale\" experiments likely provide enough signal - guided, as Davidson notes, by researcher taste and theoretical understanding - to identify promising compute-dependent innovations without needing constant frontier runs.]] Compute-rich labs maintain an edge not just through scale, but by efficiently exploring the algorithmic space at scales large enough to reveal compute-dependent effects. The path to recursive self-improvement, then, seems likely to depend more on how easily AI systems can discover the compute-dependent advances that constitute the heavy tail - note that nearly all the compute-dependent advances we could find was the transformer and some of its d"
+ },
+ {
+  "id": "c09",
+  "claim": "The authors state that shorter timelines depend on compute-dependent algorithmic advances being easier to find, not just algorithmic advances in general.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find.",
+  "context": "compute-dependent advances that constitute the heavy tail - note that nearly all the compute-dependent advances we could find was the transformer and some of its derivatives.7 Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance. The pace of takeoff, then, depends on the relative difficulty and infrequency of discovering them. If you take one thing from our work, then, let it be that [[shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find.]] Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on. They likely won't halt progress entirely, though, as compute-independent improvements will continue to accrue. Furthermore, the existence of compute-independent paths makes defining compute thresholds for regulation increasingly difficult, since significant capabilit"
+ },
+ {
+  "id": "c10",
+  "claim": "Hardware controls will slow progress by hindering discovery and validation of major compute-dependent breakthroughs, though compute-independent improvements will keep accruing.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on.",
+  "context": "erivatives.7 Compute-dependent advances are hard to find and non-trivial to verify, but give the biggest returns on performance. The pace of takeoff, then, depends on the relative difficulty and infrequency of discovering them. If you take one thing from our work, then, let it be that shorter timelines depend not only on algorithmic advances in the abstract being easier to find, but on compute-dependent algorithmic advances being easier to find. [[Hardware controls (like export restrictions) will slow progress by hindering the discovery and validation of major compute-dependent breakthroughs, like those DeepSeek-V3 relied on.]] They likely won't halt progress entirely, though, as compute-independent improvements will continue to accrue. Furthermore, the existence of compute-independent paths makes defining compute thresholds for regulation increasingly difficult, since significant capability gains might occur below anticipated FLOP levels. The rise of test-time advances only complicates this. Limitations Before closing, we should emphasize limitations. Our experiments"
+ },
+ {
+  "id": "c11",
+  "claim": "The experiments used a small 165M-parameter model and relied on literature analysis rather than multi-scale tests, limiting the strength of the classifications.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "Our experiments used a relatively small model (165M parameters), and classifications relied on combining these results with literature analysis rather than multi-scale empirical tests.",
+  "context": "k-V3 relied on. They likely won't halt progress entirely, though, as compute-independent improvements will continue to accrue. Furthermore, the existence of compute-independent paths makes defining compute thresholds for regulation increasingly difficult, since significant capability gains might occur below anticipated FLOP levels. The rise of test-time advances only complicates this. Limitations Before closing, we should emphasize limitations. [[Our experiments used a relatively small model (165M parameters), and classifications relied on combining these results with literature analysis rather than multi-scale empirical tests.]] We measured CEG via pretraining loss, not downstream capabilities. We didn't analyze inference-time techniques, like chain-of-thought, best-of-k sampling, retrieval augmentation, etc., which likely have unique scaling properties. Epoch's analysis offers some CEG estimates here, though potentially dated. By focusing on pre-training, we also excluded post-training/RL techniques like fine-tuning, RLHF, DPO, etc. These often use smaller models but s"
+ },
+ {
+  "id": "c12",
+  "claim": "Dario Amodei is quoted saying frontier AI companies regularly discover compute-equivalent multipliers, usually small (~1.2x), sometimes about 2x, occasionally about 10x.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).",
+  "context": "measure compute-equivalent gain (CEG) by comparing how much additional compute would be needed to achieve the same cross-entropy loss on OpenWebText without the algorithmic improvement. For instance, a CEG of 2x means the algorithm lets us achieve the same loss with half the compute. Here are our estimates of the compute-equivalent gain for each of the following algorithmic advances: To put these numbers in context, Dario Amodei has noted that \" [[every frontier AI company regularly discovers many of these compute-equivalent multipliers: frequently small ones (~1.2x), sometimes medium-sized ones (~2x), and every once in a while very large ones (~10x).]] \"4 When we combined the compute-independent improvements (LayerNorm + RoPE + FlashAttention), we achieved an experimental CEG of about 3.5x, even on our small-scale model. This improvement is far smaller than the documented returns from compute-dependent advances, which can deliver much larger improvements (10-50x or more) - but only for those with the compute budget to unlock them. It's also important to note that, while we've so far been using"
+ }
+]

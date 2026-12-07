@@ -1,0 +1,23 @@
+
+
+{
+  "results": [
+    {
+      "id": "s01",
+      "verdict": "not_entailed",
+      "errors": [
+        "overstatement",
+        "scope_loss"
+      ],
+      "explanation": "The claim asserts the conclusion definitively ('so... cannot') whereas the text says 'suggesting that', and drops the condition 'diverse' from 'difficult and diverse tasks'."
+    },
+    {
+      "id": "s20",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds the characterization 'faster' to the trend which is not present in the quote."
+    }
+  ]
+}

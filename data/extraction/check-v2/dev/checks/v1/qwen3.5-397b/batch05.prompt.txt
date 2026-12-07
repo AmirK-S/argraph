@@ -1,0 +1,44 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s06",
+  "claim": "A survey of 8 AI researchers by Lifland and Kokotajlo gave a median guess that moving from median-employee to top-employee quality researchers would raise the pace of AI progress by a factor of 6.",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "would increase the pace of AI progress by a factor of 6 (median estimate)",
+  "context": "itively loaded - smarts help a lot. And the core dynamic of the SIE is that AI is becoming smarter over time (though I expect getting more parallel copies to also play an important role). Economic estimates of ρ\\rhoρ don't speak to that dynamic at all. A post from Eli Lifland and Daniel Kokotajlo surveys 8 AI researchers, who guess that moving from \"all researchers as good as the median employee\" to \"all researchers as good as the top employee\" [[would increase the pace of AI progress by a factor of 6 (median estimate)]] , suggesting that \"smarter researchers\" is a very big effect within the range of top human experts. Similarly, the economic estimates don't speak to the effects of AI thinking speed increasing during an SIE. Takeaway: raise our estimate of ρ\\rhoρ. I'd expect the gains from \"more, smarter, faster workers\" to be less bottlenecked than the benefits from just \"more workers\". The bottleneck is not compute but 'number of experiments', and experiment"
+ },
+ {
+  "id": "s24",
+  "claim": "The author flags this note as rough and says he is less confident in its methods and conclusions.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "We’re less confident in its methods and conclusions.",
+  "context": "Explosion? Tom Davidson Listen24 min Citations Listen24 min Cite Citations PDF Contact 4th April 2025Last update: 18th May 2025 Will Compute Bottlenecks Prevent a Software Intelligence Explosion? Abstract Intro The compute bottleneck objection Intuitive version Economist version Counterarguments to the compute bottleneck objection Taking stock This is a rough research note - we're sharing it for feedback and to spark discussion. [[We're less confident in its methods and conclusions.]] Abstract Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware. One of the strongest objections to a software intelligence explosion is that AI progress could get bottlenecked by compute: making progress requires compute-heavy experiments, and perhaps beyond a certain point it won't be possible to accelerate any more without increasing"
+ }
+]

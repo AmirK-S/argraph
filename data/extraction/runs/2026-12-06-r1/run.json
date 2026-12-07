@@ -1,0 +1,14 @@
+{
+ "run_id": "2026-12-06-r1",
+ "date": "2026-12-06",
+ "sources": ["metr-horizons-2025", "re-bench-2024", "metr-rct-2025", "metr-uplift-2026-02", "metr-survey-2026-05",
+             "davidson-compute-bottlenecks", "whitfill-wu-2025", "epoch-how-fast-algorithms",
+             "forethought-interviews-2025", "epoch-can-ai-automate-epoch"],
+ "extractor": {"model_alias": "sonnet", "prompt_id": "extract-v1", "calls": 10, "chunk": 0, "max_claims": 15},
+ "checker": {"model_alias": "haiku", "prompt_id": "check-v1", "calls": 10},
+ "backend": "replay",
+ "how_answers_were_produced": "The local `claude -p` CLI was logged out in the build environment (claude auth status: loggedIn false, 'OAuth session expired'). Each prompt written by the pipeline was answered by a Claude Code subagent on the named model alias (sonnet for extraction, haiku for checking) instructed to read only the prompt file and write its JSON answer, with no other tool use; every subagent used exactly two tool calls (read prompt, write answer). Answers are in replay/<sha256[:16]>.txt and the pipeline consumed them through ReplayBackend, so prompts, hashes and parsing are the same as on the CLI path. The subagents carry Claude Code's own system prompt, which a bare CLI call would not.",
+ "wall_time_seconds": {"extraction_per_call": [16, 30], "check_per_call": [28, 57], "note": "calls ran 10 in parallel"},
+ "cost_usd": null,
+ "cost_note": "not visible on the subagent route; the CLI backend records total_cost_usd per call"
+}

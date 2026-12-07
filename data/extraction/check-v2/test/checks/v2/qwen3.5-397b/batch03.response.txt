@@ -1,0 +1,61 @@
+
+
+{
+  "results": [
+    {
+      "id": "s05",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately paraphrases the quote and context, resolving 'it' to 'AI' and 'We' to 'The authors' based on the surrounding text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote uses 'it' without specifying 'AI', and 'We' without explicitly naming 'The authors'."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim addresses AI's ability to replace workers (automation capability), not the translation of task speed-ups into research throughput (L2)."
+      }
+    },
+    {
+      "id": "s17",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately reflects the quote and context without adding or dropping conditions."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote specifies 'more open-ended parts' and uses 'we' instead of 'The authors'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim directly addresses the rate of frontier evolution and limitations in capability, which bears on L3."
+      }
+    },
+    {
+      "id": "s28",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The claim infers that convergence 'may limit the diversity of research directions explored', which is not explicitly stated in the text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the context specifying 'open-ended tasks', 'large idea space', and the implication about research diversity."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim addresses a limitation in AI research output diversity, which bears on the rate of capability progress (L3)."
+      }
+    }
+  ]
+}

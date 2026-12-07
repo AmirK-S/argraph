@@ -1,0 +1,702 @@
+[
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 0,
+  "claim": "Frontier AI 50% time horizon on the authors' software and research tasks has doubled approximately every seven months since 2019, and the trend may have accelerated since 2024.",
+  "quote": "frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024.",
+  "locator": "Abstract",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1140,
+   1271
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'approximately every seven months since 2019' and 'may have accelerated since 2024' match the quote's words, and the added 'on the authors' software and research tasks' is a restriction the surrounding text supports.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "capabilities of AI systems in terms of human capabilities, we propose a new metric: 50%-task-completion time horizon, the time humans typically take to complete tasks that AI models can complete with 50% success rate. We first timed humans with relevant domain expertise on a combination of RE-Bench, HCAST, and 66 novel shorter tasks. On these tasks, current frontier AI models such as o3 have a 50% time horizon of around 110 minutes. Furthermore, [[frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024.]] The increase in AI models' time horizons seems to be primarily driven by greater reliability, ability to adapt to mistakes, logical reasoning, and capacity for tool use. We discuss the limitations of our results-including their degree of external validity-and the implications of increased autonomy for dangerous capabilities. If these results generalize to real-world software tasks, extrapolation of this trend predicts that within 5 years, AI sys",
+  "quote_in_source": "frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 1,
+  "claim": "If the results generalize to real-world software tasks, extrapolating the trend predicts that within 5 years AI systems could automate many software tasks that currently take humans a month.",
+  "quote": "predicts that within 5 years, AI systems will be capable of automating many software tasks that currently take humans a month.",
+  "locator": "Abstract",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "model",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1685,
+   1811
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'could automate many software tasks that currently take humans a month' is weaker than the quote's 'will be capable of automating', and the conditional 'If the results generalize' is kept from the surrounding text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "end may have accelerated since 2024. The increase in AI models' time horizons seems to be primarily driven by greater reliability, ability to adapt to mistakes, logical reasoning, and capacity for tool use. We discuss the limitations of our results-including their degree of external validity-and the implications of increased autonomy for dangerous capabilities. If these results generalize to real-world software tasks, extrapolation of this trend [[predicts that within 5 years, AI systems will be capable of automating many software tasks that currently take humans a month.]] 1 Introduction In the last five years, frontier AI systems have undergone a dramatic transformation in capabilities, evolving from basic text generation [1] to autonomously executing complex multi-hour machine learning research projects [2]. Sufficiently capable AIs could perform dangerous, highly complex actions like autonomous development of chemical, biological, radiological or nuclear weapons (CBRN) and self-replication and adaptation out",
+  "quote_in_source": "predicts that within 5 years, AI systems will be capable of automating many software tasks that currently take humans a month.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 2,
+  "claim": "A linear regression of log time horizon on release date gives a doubling time of 207 days, with a 95% bootstrapped confidence interval of 166-240 days.",
+  "quote": "finding that time horizon has doubled every 207 days with a 95% bootstrapped",
+  "locator": "3.2 Time horizon vs. release date",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   16260,
+   16336
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'doubled every 207 days with a 95% bootstrapped' is completed by the surrounding text as 'confidence interval 166-240 days' after a linear regression of log time horizon on release date, which is what the claim states.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "d >1 minute HCAST tasks. where ttask is the geometric mean time of successful human baselines, and hagent and βagent are learned parameters, with hagent representing the 50% time horizon. 3.2 Time horizon vs. release date In Figure 1, we plot the time horizons of each model against their release date-the date at which the lab first publicly announced the frontier model.6 In addition, we linearly regress7 log(time horizon) against release date, [[finding that time horizon has doubled every 207 days with a 95% bootstrapped]] confidence interval 166-240 days (roughly ±19%). Error bars are calculated via 10,000 samples from a three-level hierarchical bootstrap over task families, then tasks, then runs. While there are wide error bars on each individual models' horizon lengths, these errors are highly correlated between models. This is because tasks at the same human time rating vary widely in difficulty for models, and sampling easy (or hard) tasks will result in a hi",
+  "quote_in_source": "finding that time horizon has doubled every 207 days with a 95% bootstrapped",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 3,
+  "claim": "The o3 model lies above the long-run time horizon trend (p = 0.006), which the authors say may imply that the trend in 2024 and early 2025 is faster.",
+  "quote": "o3 lies above the long-run trend (p = 0.006)",
+  "locator": "3.2 Time horizon vs. release date",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   17314,
+   17358
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says only 'o3 lies above the long-run trend (p = 0.006)', while the claim adds that this may imply 'the trend in 2024 and early 2025 is faster', an implication the surrounding text attaches to the robustness clause, not to the quoted o3 finding.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ent in the slope of the time horizon trend than in the time horizon of any particular model. The fit is not sensitive to various hyperparameters such as regularization, weighting of tasks, and WLS vs. OLS (see Figure 6). Horizon length increases substantially over the entire time period from 2019 to early 2025. GPT-2 has a 50% time horizon of only 2 seconds, while o3 has a 110-minute time horizon and succeeds at several tasks over 4 hours. Also, [[o3 lies above the long-run trend (p = 0.006)]] ; this is robust to methodological ablations like using continuous scoring (Appendix H), which may imply the trend in 2024 and early 2025 is faster. 6 In most cases, the release date is for each frontier AI model is the same model as the one we evaluated. However, GPT-3 (davinci) and GPT-3.5 (code-davinci-002 and text-davinci-002) are closed-source and no longer available through API access, but we use their release dates for the closest availabl",
+  "quote_in_source": "o3 lies above the long-run trend (p = 0.006)",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 4,
+  "claim": "On non-SWAA tasks, the 2023-2025 horizon growth rate is about 20% faster than the 2019-2025 rate, in the authors' exploratory results.",
+  "quote": "finding that the 2023–2025 horizon growth rate is about 20% faster than the 2019–2025 rate",
+  "locator": "1 Introduction",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5851,
+   5941
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'the 2023–2025 horizon growth rate is about 20% faster than the 2019–2025 rate' matches the claim, and 'in the authors' exploratory results' matches the surrounding reference to exploratory results on non-SWAA tasks.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "2025 on these tasks (Section 2.3). Using methodology inspired by human psychometric studies, we then estimate the duration of tasks that models can complete with 50% success rate-the 50% time horizon (Section 3.1). We find that the 50% time horizon has been growing exponentially from 2019-2025 on these tasks, with a doubling time of approximately seven months (Figure 1). We compare our main result with our exploratory results on non-SWAA tasks, [[finding that the 2023-2025 horizon growth rate is about 20% faster than the 2019-2025 rate]] (Section F.1). We also measure the 80% time horizon of models 1 For example, HellaSwag [4] and Humanity's Last Exam [5] were both generated by adversarially filtering problems against the best performing language models available at the time. 2 SWE-bench Verified [7] does come with human-estimated task completion times. We use SWE-bench Verified tasks and accompanying time estimates to validate our main result in Section 4.1. 2 Figure 2: Our",
+  "quote_in_source": "finding that the 2023–2025 horizon growth rate is about\n20% faster than the 2019–2025 rate",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 5,
+  "claim": "The authors expect agency training and eventual automation of AI R&D to be more likely to speed up the time horizon trend, while compute scaling could slow it, partly offset by algorithmic improvements.",
+  "quote": "Agency training and eventual automation of AI R&D are more likely to speed up the trend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements);",
+  "locator": "5 Extrapolation",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   28183,
+   28364
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'more likely to speed up the trend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements)' is matched by the claim's 'more likely to speed up' and 'could slow it, partly offset by algorithmic improvements', with the hedges kept.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ize. It may be that benchmarks like HCAST and SWEBench Verified are insufficient for forecasting real-world AI capabilities, and accurate forecasting will require deliberate construction of more realistic benchmarks without these limitations. Future changes in time horizon trends The time horizon trend may significantly change in the future due to factors including agency training, compute scaling, and automation of AI research and development. [[Agency training and eventual automation of AI R&D are more likely to speed up the trend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements);]] a future artificial general intelligence (AGI) could technically have an infinite time horizon. See Appendix E for details. 9 6 Discussion Summary In this paper, we proposed an intuitive, quantitative metric for AI capabilities: the task completion time horizon, which relates AI performance on tasks to the typical length of time human experts require to complete the tasks. We constructed a dataset of 66 shorter SWAA tasks, combined these wit",
+  "quote_in_source": "Agency training and eventual automation of AI R&D are more likely to speed up the\ntrend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements);",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 6,
+  "claim": "Current AI systems perform much lower on less structured, 'messier' tasks than on the cleaner tasks in the suite.",
+  "quote": "performance is much lower on less structured, “messier” tasks",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7161,
+   7222
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'performance is much lower on less structured, messier tasks' is matched, and the comparison 'than on the cleaner tasks in the suite' is the natural reading of 'much lower' in a passage about the suite.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "to find the time horizon at which each AI agent has a 50% chance of success, and plot this against the release date of the model. (Figure 17) and find a similar trend, though horizons are roughly 5x shorter. This progress appears to be driven by several key factors: improved logical reasoning, better tool use, and greater reliability and self-awareness in task execution (Section 3.3). We also note several limitations of current systems-notably, [[performance is much lower on less structured, \"messier\" tasks]] (Section F.2). Since our tasks do not perfectly represent the average segment of intellectual labor by researchers and software engineers, this raises the question of external validity (Section 4): whether the exponential trend holds on real-world tasks. We include three supplementary external validity experiments, which find little evidence of performance trends being slower on the somewhat more realistic tasks we tested, but do not rule out th",
+  "quote_in_source": "performance is much lower on less structured, “messier” tasks",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 7,
+  "claim": "The external validity experiments found little evidence of slower trends on somewhat more realistic tasks, but do not rule out meaningfully slower trends on the distribution of tasks needed to automate software engineer jobs.",
+  "quote": "do not rule out the possibility that trends are meaningfully slower on the distribution of tasks required to automate software engineer jobs.",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7654,
+   7795
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'do not rule out the possibility that trends are meaningfully slower' is restated as 'do not rule out meaningfully slower trends', and 'little evidence of slower trends' comes from the same paragraph's preceding sentence.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "d, \"messier\" tasks (Section F.2). Since our tasks do not perfectly represent the average segment of intellectual labor by researchers and software engineers, this raises the question of external validity (Section 4): whether the exponential trend holds on real-world tasks. We include three supplementary external validity experiments, which find little evidence of performance trends being slower on the somewhat more realistic tasks we tested, but [[do not rule out the possibility that trends are meaningfully slower on the distribution of tasks required to automate software engineer jobs.]] We also find evidence that AI agent time horizons can differ by a large factor depending on the task domain and reference human population. We conclude by discussing implications for AI capabilities forecasting (Section 5). Naively extrapolating the trend in horizon length implies that AI will reach a time horizon of >1 month (167 work hours) between mid-2028 and mid-2031 (Figure 6). However, extrapolation is affected by both external validity c",
+  "quote_in_source": "do not rule out the possibility that trends are meaningfully slower on the distribution\nof tasks required to automate software engineer jobs.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 8,
+  "claim": "Models' 80% time horizons are 4-6x shorter than their 50% horizons, so even models that sometimes succeed on difficult tasks cannot reliably perform tasks of moderate length.",
+  "quote": "models’ 80% time horizons are 4-6x shorter",
+  "locator": "3.2.1 Time horizons at 50% success rate vs 80% success rate",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   19049,
+   19091
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote is only 'models' 80% time horizons are 4-6x shorter', and the surrounding text presents the consequence as 'suggesting that even models ... cannot reliably perform tasks', whereas the claim states 'so ... cannot reliably' without the hedge 'suggesting'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ons Other Total GPT-4 1106 4 6 8 12 1 31 o1 6 7 16 2 1 32 Time horizons at 50% success rate vs 80% success rate To check whether our choice of 50% success rate affects the long-run trend, we also compute the time horizon at which AI agents succeed at tasks with 80% success rate, shown in Figure 17. The doubling time in 80% time horizon (204 days) is similar to the doubling time of 50% time horizon (207 days), within margin of error. However, [[models' 80% time horizons are 4-6x shorter]] , suggesting that even models that sometimes succeed on difficult and diverse tasks cannot reliably perform tasks of moderate length. Due to the limited dataset, we cannot confidently measure time horizons at very high success rates (e.g. 95%)- see Section E.3. 3.3 Qualitative analysis By examining transcripts from 31 randomly sampled unsuccessful GPT-4 1106 agent runs and 32 o1 runs, we observe that models seem to have improved greatly in term",
+  "quote_in_source": "models’ 80% time horizons are 4-6x shorter",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 9,
+  "claim": "Differences between the task suite and realistic tasks cast doubt on whether the rapid performance improvements on this suite and other benchmarks will generalize.",
+  "quote": "Such differences cast doubt on whether the rapid performance improvements seen on this task suite (and other benchmarks) will generalize.",
+  "locator": "5 Extrapolation",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   27600,
+   27737
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'Such differences cast doubt on whether the rapid performance improvements ... will generalize' is restated with the same hedge 'cast doubt on whether'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ue to the inherent difficulty of predicting the future, real forecasts will have larger error than this naive extrapolation, which we discuss below. Task distribution limitations We note several differences between this task suite and realistic tasks in Appendix B.2: in short, realistic tasks rarely have automatic scoring, and often require dealing with other agents, resource constraints, dynamic environments, and high reliability requirements. [[Such differences cast doubt on whether the rapid performance improvements seen on this task suite (and other benchmarks) will generalize.]] It may be that benchmarks like HCAST and SWEBench Verified are insufficient for forecasting real-world AI capabilities, and accurate forecasting will require deliberate construction of more realistic benchmarks without these limitations. Future changes in time horizon trends The time horizon trend may significantly change in the future due to factors including agency training, compute scaling, and automation of AI research and development. Agen",
+  "quote_in_source": "Such differences cast doubt on whether the rapid performance improvements seen on this\ntask suite (and other benchmarks) will generalize.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 10,
+  "claim": "Naive extrapolation of the horizon trend implies AI reaches a time horizon of over one month (167 work hours) between mid-2028 and mid-2031.",
+  "quote": "AI will reach a time horizon of >1 month (167 work hours) between mid-2028 and mid-2031",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "model",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   8083,
+   8170
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'Naive extrapolation of the horizon trend implies AI reaches a time horizon of over one month (167 work hours) between mid-2028 and mid-2031' matches the quote's '>1 month (167 work hours) between mid-2028 and mid-2031' and the surrounding 'Naively extrapolating ... implies that'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "tasks we tested, but do not rule out the possibility that trends are meaningfully slower on the distribution of tasks required to automate software engineer jobs. We also find evidence that AI agent time horizons can differ by a large factor depending on the task domain and reference human population. We conclude by discussing implications for AI capabilities forecasting (Section 5). Naively extrapolating the trend in horizon length implies that [[AI will reach a time horizon of >1 month (167 work hours) between mid-2028 and mid-2031]] (Figure 6). However, extrapolation is affected by both external validity concerns and future changes in the trend. 1.1 Related Work Here, we briefly discuss related work. See Appendix A for an expanded discussion. Agentic AI capability benchmarks Many recent benchmarks aim to measure the capability of AI systems to act as agents in general, including AgentBench [9], ToolBench [10], GAIA [11], TheAgentCompany [12], the Berkeley Function Calling",
+  "quote_in_source": "AI will reach a time horizon of >1 month (167\nwork hours) between mid-2028 and mid-2031",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 11,
+  "claim": "Transcript review of failed runs suggests models have improved greatly in tool use, adapt much better to mistakes, and do better at logical reasoning and code generation.",
+  "quote": "models seem to have improved greatly in terms of tool use capabilities",
+  "locator": "3.3 Qualitative analysis",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   19497,
+   19567
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim says 'Transcript review of failed runs ... do better at logical reasoning and code generation', dropping that the review covered only 31 GPT-4 1106 runs and 32 o1 runs and that the better performance is 'at parts of tasks requiring logical reasoning or code generation'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": ", models' 80% time horizons are 4-6x shorter, suggesting that even models that sometimes succeed on difficult and diverse tasks cannot reliably perform tasks of moderate length. Due to the limited dataset, we cannot confidently measure time horizons at very high success rates (e.g. 95%)- see Section E.3. 3.3 Qualitative analysis By examining transcripts from 31 randomly sampled unsuccessful GPT-4 1106 agent runs and 32 o1 runs, we observe that [[models seem to have improved greatly in terms of tool use capabilities]] , demonstrate a markedly greater ability to adapt to mistakes (as opposed to repeating unsuccessful actions), and perform much better at parts of tasks requiring logical reasoning or code generation. However, we noticed that AI agents still seem to struggle in intuitively \"messier\" environments- specifically, environments without clear feedback loops, or where the agent needs to proactively seek out relevant information. Table 3.3 shows the categ",
+  "quote_in_source": "models seem to have improved greatly in terms of tool use capabilities",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-horizons-2025/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-horizons-2025",
+  "index": 12,
+  "claim": "If future progress follows the faster 2024-2025 trend, one-month-horizon AI would arrive sooner, with half the probability in 2027 and even late 2026.",
+  "quote": "follows the 2024–2025 trend, 1-month AI would arrive sooner, with half the probability in 2027 and even late 2026.",
+  "locator": "5 Extrapolation",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "model",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   26883,
+   26997
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38209
+   ],
+   "source_chars": 126919
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement",
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim presents the 'faster 2024-2025 trend' scenario with 'half the probability in 2027 and even late 2026' and drops the surrounding caveat that 'our confidence in the 2024-2025 only trend is low because there are only seven frontier models in this time span'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "l distribution of baseline times. Note our confidence in the 2024-2025 only trend is low because there are only seven frontier models in this time span. Because our analysis puts low probability on the growth rate of time horizon on our tasks being much slower than one doubling every 8 months, the uncertainty in the extrapolated date of 1-month AI is fairly small (80% CI width about 2 years, central estimate mid-2029). If future progress instead [[follows the 2024-2025 trend, 1-month AI would arrive sooner, with half the probability in 2027 and even late 2026.]] It is possible that systematic biases and alternate methodologies have a greater impact on forecasts, and we discuss these in Appendix H. In addition, due to the inherent difficulty of predicting the future, real forecasts will have larger error than this naive extrapolation, which we discuss below. Task distribution limitations We note several differences between this task suite and realistic tasks in Appendix B.2: in short, realistic tasks ra",
+  "quote_in_source": "follows the 2024–2025 trend, 1-month AI would arrive sooner, with half the probability in 2027 and\neven late 2026.",
+  "quote_flags": [],
+  "status": "flagged"
+ }
+]

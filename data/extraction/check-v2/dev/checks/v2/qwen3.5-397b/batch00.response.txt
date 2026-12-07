@@ -1,0 +1,74 @@
+
+
+{
+  "results": [
+    {
+      "id": "s01",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the phrase 'these results do not imply that future models will not' which establishes the cautionary stance regarding the study's implications."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s18",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the classification as a 'low-reliability factor' and the assertion that it contributes to the slowdown."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s19",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the authors' classification of this metric as an 'unclear factor' related to 'issue scope' rather than productivity."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s20",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the framing that these are examples where results are 'consistent with... speedup' contrasting with the observed slowdown, and the conclusion about setting-specificity."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    }
+  ]
+}

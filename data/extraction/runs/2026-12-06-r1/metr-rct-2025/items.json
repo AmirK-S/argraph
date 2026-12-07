@@ -1,0 +1,661 @@
+[
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 0,
+  "claim": "In an RCT with 16 experienced open-source developers and 246 tasks, allowing early-2025 AI tools increased task completion time by 19% on average, i.e. a slowdown rather than a speed-up.",
+  "quote": "when developers use AI tools, they implement issues in 19% more time on average",
+  "locator": "3 Results",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   26158,
+   26237
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'RCT with 16 experienced open-source developers and 246 tasks' is not in the quote, and the surrounding text shows no figure of 16 developers; the quote only says 'when developers use AI tools, they implement issues in 19% more time on average'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "g other miscellaneous work. Each high-level label is further broken down into one of 27 fine-grained categories. Labels have a resolution of ∼ 10 seconds. Section G.8 describes the instructions and process used for labeling screen recordings. 3 Results Developers complete 136 issues with AI-allowed and 110 issues with AI-disallowed. Section G.7 shows the number of issues completed across repositories and developers, respectively. We find that [[when developers use AI tools, they implement issues in 19% more time on average]] (Figure 1), and nearly all quantiles of observed implementation time see AI-allowed issues taking longer (Figure 5). That is, developers are slower when using AI is allowed. Colloquially, we refer to this result that issues with AI-allowed take longer than issues with AI-disallowed as slowdown. 3.1 Forecasts Developer Forecasts and Post hoc Estimates Before developers complete each issue, they forecast how long they expect them to take with an",
+  "quote_in_source": "when developers use AI tools, they implement issues in 19% more time on average",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 1,
+  "claim": "Before starting tasks, developers forecast that allowing AI would cut completion time by 24%, the opposite of the measured outcome.",
+  "quote": "Before tasks are randomized, developers forecast that allowing AI will reduce completion time by 24%.",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   4358,
+   4459
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "stance_flip"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote is a developer forecast that allowing AI 'will reduce completion time by 24%', which points toward the speed-up in L1, yet the stance is labelled 'weakens'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ibute to. Each task is randomly assigned to allow or disallow AI usage, and we measure how long it takes developers to complete tasks in each condition1 . Developers, who typically have tens to hundreds of hours of prior experience using LLMs2 , use AI tools considered state-of-the-art during February-June 2025 (primarily Cursor Pro with Claude 3.5/3.7 Sonnet). We collect screen recordings as they work, providing a rich data source for analysis. [[Before tasks are randomized, developers forecast that allowing AI will reduce completion time by 24%.]] After study participation, developers estimate that allowing AI reduced completion time by 20%. Surprisingly, we find that allowing AI actually increases completion time by 19%- developers are slower when using AI tooling. Figure 1 displays this observed slowdown in contrast with forecasts and post-hoc developer estimates of speedup from AI. We also collect forecasts of speedup from machine learning and economics experts in academia and industry",
+  "quote_in_source": "Before tasks are randomized, developers forecast that allowing AI will reduce completion time by\n24%.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 2,
+  "claim": "The measured slowdown contradicts forecasts from economics experts (39% shorter) and ML experts (38% shorter), who overestimated AI speed-up on these tasks.",
+  "quote": "slowdown also contradicts predictions from experts in economics (39% shorter)",
+  "locator": "Abstract",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1214,
+   1291
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote names only 'experts in economics (39% shorter)', while the claim adds 'ML experts (38% shorter)', a figure that appears only in the text after the quote and not in the quote itself.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "early-2025 AI tools. When AI tools are allowed, developers primarily use Cursor Pro, a popular code editor, and Claude 3.5/3.7 Sonnet. Before starting tasks, developers forecast that allowing AI will reduce completion time by 24%. After completing the study, developers estimate that allowing AI reduced completion time by 20%. Surprisingly, we find that allowing AI actually increases completion time by 19%-AI tooling slowed developers down. This [[slowdown also contradicts predictions from experts in economics (39% shorter)]] and ML (38% shorter). To understand this result, we collect and evaluate evidence for 21 properties of our setting that a priori could contribute to the observed slowdown effect-for example, the size and quality standards of projects, or prior developer experience with AI tooling. Although the influence of experimental artifacts cannot be entirely ruled out, the robustness of the slowdown effect across our analyses suggests it is unlikely to pri",
+  "quote_in_source": "slowdown also contradicts predictions from experts in economics (39% shorter)",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 3,
+  "claim": "The authors report a large gap between perceived and actual AI impact on developer productivity, so self-reported or forecast speed-ups are unreliable guides.",
+  "quote": "Nonetheless, our results reveal a large disconnect between perceived and actual AI impact on developer productivity.",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7259,
+   7375
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation",
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote reports only 'a large disconnect between perceived and actual AI impact', while the claim adds the conclusion 'so self-reported or forecast speed-ups are unreliable guides' and drops the setting-specific limit of the study.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "many realistic, economically relevant settings. Furthermore, these results do not imply that future models will not speed up developers in this exact setting-this is a salient possibility given the rapid pace of progress in AI capabilities recently [2]. Finally, it remains possible that further improvements to current AI systems (e.g. better prompting/agent scaffolding, or domain-specific finetuning) could yield positive speedup in this setting. [[Nonetheless, our results reveal a large disconnect between perceived and actual AI impact on developer productivity.]] Despite widespread adoption of AI tools and confident predictions of positive speedup from both experts and developers, we observe that AI actually slows down experienced developers in this setting. 1.1 Background Speedup, but on synthetic tasks Literature on productivity improvements on software tasks due to AI usage broadly finds that AI tools increase productivity. Peng et al. [10] and Paradis et al. [11] find 56% and 21% speedups on coding",
+  "quote_in_source": "Nonetheless, our results reveal a large disconnect between perceived and actual AI impact on developer productivity.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 4,
+  "claim": "The authors caution that the result does not imply future models will not speed up developers in this exact setting, given rapid recent progress in AI capabilities.",
+  "quote": "speed up developers in this exact setting—this is a salient possibility given the rapid pace of progress",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   6925,
+   7029
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'speed up developers in this exact setting, this is a salient possibility given the rapid pace of progress' and the surrounding 'these results do not imply that future models will not' match the claim's caution as written.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "erience using the Cursor IDE. 2 imental artifacts, the slowdown effect appears broadly robust across a wide range of experimental design decisions. That said, many of the factors we find evidence for contributing to slowdown are specific to the setting we study-these results do not imply that current AI systems are not useful in many realistic, economically relevant settings. Furthermore, these results do not imply that future models will not [[speed up developers in this exact setting-this is a salient possibility given the rapid pace of progress]] in AI capabilities recently [2]. Finally, it remains possible that further improvements to current AI systems (e.g. better prompting/agent scaffolding, or domain-specific finetuning) could yield positive speedup in this setting. Nonetheless, our results reveal a large disconnect between perceived and actual AI impact on developer productivity. Despite widespread adoption of AI tools and confident predictions of positive speedup from both experts",
+  "quote_in_source": "speed up developers in this exact setting—this is a salient possibility given the rapid pace of progress",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 5,
+  "claim": "The authors say the observed slowdown is some evidence that AI capabilities in real-world settings may be lower than commonly used benchmarks suggest.",
+  "quote": "This observed slowdown serves as some evidence that AI capabilities in the wild may be lower",
+  "locator": "4 Discussion",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   31663,
+   31755
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'serves as some evidence that AI capabilities in the wild may be lower' followed by 'than results on commonly used benchmarks may suggest' matches the claim, keeping 'some evidence' and 'may be'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ificant multiple comparisons when subsetting our data. This analysis is intended to provide speculative, suggestive evidence about the mechanisms behind slowdown. Appendix C discusses the evidence for/against each factor in Table 1. 4 Discussion We provide evidence that recent AI systems slow down experienced open-source developers with moderate AI experience completing real issues on large, popular repositories they are highly familiar with. [[This observed slowdown serves as some evidence that AI capabilities in the wild may be lower]] than results on commonly used benchmarks may suggest. Furthermore, we show that both experts and developers drastically overestimate the usefulness of AI on developer productivity, even after they have spent many hours using the tools. This underscores 10 Factors likely to contribute to slowdown Factor Type Relevant Observations Over-optimism about AI usefulness (C.1.1) Ý • Developers forecast AI will decrease implementation time by 24% •",
+  "quote_in_source": "This observed slowdown serves as some evidence that AI capabilities in the wild may be lower",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 6,
+  "claim": "Prior studies on synthetic coding tasks found speed-ups of 56% and 21% with AI assistance, though the authors note these tasks are artificial.",
+  "quote": "find 56% and 21% speedups on coding tasks when using AI assistance",
+  "locator": "1.1 Background",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7790,
+   7856
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'find 56% and 21% speedups on coding tasks when using AI assistance' is attributed to prior studies, and the surrounding text supports the synthetic-task caveat, which the claim adds as a restriction rather than an overstatement.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "I impact on developer productivity. Despite widespread adoption of AI tools and confident predictions of positive speedup from both experts and developers, we observe that AI actually slows down experienced developers in this setting. 1.1 Background Speedup, but on synthetic tasks Literature on productivity improvements on software tasks due to AI usage broadly finds that AI tools increase productivity. Peng et al. [10] and Paradis et al. [11] [[find 56% and 21% speedups on coding tasks when using AI assistance]] , and Weber et al. [18] finds a 65% increase in the rate of task requirements satisfied with AI tools. However, these studies use artificial/synthetic tasks that make it difficult to directly draw inferences about the real-world impact of AI tools. For example, Peng et al. [10] asks developers to implement a very basic HTTP server in JavaScript to satisfy several automatic test cases that are shown to the developers-this task is a) unrepresentati",
+  "quote_in_source": "find 56% and 21% speedups on coding tasks when using AI assistance",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 7,
+  "claim": "The authors note their results are consistent with substantial AI speed-up in small greenfield projects or unfamiliar codebases, so the slowdown is setting-specific.",
+  "quote": "projects or development in unfamiliar codebases seeing substantial speedup from AI assistance.",
+  "locator": "4.1 Key Caveats",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   36801,
+   36895
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says only that unfamiliar codebases see 'substantial speedup from AI assistance', and the claim's conclusion 'so the slowdown is setting-specific' is an inference the quote does not make.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ainst overgeneralizing on the basis of our results. The slowdown we observe does not imply that current AI tools do not often improve developer's productivity-we find evidence that the high developer familiarity with repositories and the size and maturity of the repositories both contribute to the observed slowdown, and these factors do not apply in many software development settings. For example, our results are consistent with small greenfield [[projects or development in unfamiliar codebases seeing substantial speedup from AI assistance.]] AI-specific factors We expect that AI systems that have higher fundamental reliability, lower latency, and/or are better elicited (e.g. via more inference compute/tokens, more skilled prompting/scaffolding, or explicit fine-tuning on repositories) could speed up developers in our setting (i.e. experienced open-source developers on large repositories). Agents can make meaningful progress on issues We have preliminary evidence (forthcoming) that f",
+  "quote_in_source": "projects or development in unfamiliar codebases seeing substantial speedup from AI assistance.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 8,
+  "claim": "The authors expect that AI systems with higher reliability, lower latency or better elicitation could speed up developers in the studied setting.",
+  "quote": "We expect that AI systems that have higher fundamental reliability, lower",
+  "locator": "4.1 Key Caveats",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   36916,
+   36989
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'We expect that AI systems that have higher fundamental reliability, lower' continues in the surrounding text as 'latency, and/or are better elicited ... could speed up developers in our setting', and the claim keeps the hedge 'could'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "not often improve developer's productivity-we find evidence that the high developer familiarity with repositories and the size and maturity of the repositories both contribute to the observed slowdown, and these factors do not apply in many software development settings. For example, our results are consistent with small greenfield projects or development in unfamiliar codebases seeing substantial speedup from AI assistance. AI-specific factors [[We expect that AI systems that have higher fundamental reliability, lower]] latency, and/or are better elicited (e.g. via more inference compute/tokens, more skilled prompting/scaffolding, or explicit fine-tuning on repositories) could speed up developers in our setting (i.e. experienced open-source developers on large repositories). Agents can make meaningful progress on issues We have preliminary evidence (forthcoming) that fully autonomous AI agents using Claude 3.7 Sonnet can often correctly implement the core funct",
+  "quote_in_source": "We expect that AI systems that have higher fundamental reliability, lower",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 9,
+  "claim": "The authors say preliminary evidence shows autonomous agents using Claude 3.7 Sonnet can often implement core functionality of issues, representing immense progress over 1-2 years, though not fully satisfying all requirements.",
+  "quote": "This represents immense progress relative to the state of AI just 1-2 years ago",
+  "locator": "4.1 Key Caveats",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   37694,
+   37773
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'immense progress relative to the state of AI just 1-2 years ago' and the surrounding 'preliminary evidence (forthcoming)' that agents 'can often correctly implement the core functionality' while failing 'to fully satisfy all requirements' match the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ies). Agents can make meaningful progress on issues We have preliminary evidence (forthcoming) that fully autonomous AI agents using Claude 3.7 Sonnet can often correctly implement the core functionality of issues on several repositories that are included in our study, although they fail to fully satisfy all requirements (typically leaving out important documentation, failing linting/styling rules, and leaving out key unit or integration tests). [[This represents immense progress relative to the state of AI just 1-2 years ago]] , and if progress continues apace (which is a priori at least plausible, although not guaranteed), we may soon see significant speedup in this setting. 5 Acknowledgments We thank the open-source developers who participated in this study. Your hard work, diligent record keeping, and excellent software made it a pleasure to work with you. Thanks to Aaron Diamond-Reivich, Alan Akbik, Domenic Denicola, Dens Sumesh, Jaden Fiotto-Kaufman, João Gant",
+  "quote_in_source": "This represents immense progress relative to the\nstate of AI just 1-2 years ago",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 10,
+  "claim": "Developers accepted fewer than 44% of AI generations, a low-reliability factor the authors list as likely contributing to the slowdown.",
+  "quote": "Developers accept <44% of AI generations",
+  "locator": "Table 1",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   32767,
+   32807
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'Developers accept <44% of AI generations' sits under 'Factors likely to contribute to slowdown' as 'Low AI reliability', matching the claim's 'fewer than 44%' and 'likely contributing'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ey are more familiar with • Developers report that their experience makes it difficult for AI to help them • Developers average 5 years experience and 1,500 commits on repositories High developer familiarity with repositories (C.1.2) Large and complex repositories (C.1.3) Æ • Developers report AI performs worse in large and complex environments • Repositories average 10 years old with >1,100,000 lines of code Low AI reliability (C.1.4) Æ • [[Developers accept <44% of AI generations]] • Majority report making major changes to clean up AI code • 9% of time spent reviewing/cleaning AI outputs Implicit repository context (C.1.5) Æ • Developers report AI doesn't utilize important tacit knowledge or context Factors with unclear effect on slowdown Factor Type Relevant Observations Experimentally driven overuse of AI (C.2.1) e • Developers sometimes report overuse due to experiment • Similar slowdown from developers reporti",
+  "quote_in_source": "Developers accept <44% of AI generations",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-rct-2025/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-rct-2025",
+  "index": 11,
+  "claim": "Developers wrote 47% more lines of code per forecasted hour in AI-allowed issues, which the authors treat as an unclear factor (possible scope increase) rather than a productivity gain.",
+  "quote": "47% more lines of code per forecasted hour in AI-allowed issues",
+  "locator": "Table 1",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   33590,
+   33653
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "d89eebdfd34f528c681f01d003e2ae25fda47fefe06d5c772aab597b75681292",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    39483
+   ],
+   "source_chars": 145142
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote gives '47% more lines of code per forecasted hour' and the surrounding text places it under an unclear scope-increase factor, but 'rather than a productivity gain' appears nowhere in the quote or surrounding text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "58cc5cb553ec0024279e89fe350536af344fcebf5bb3e63eb307857466c23681",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "of AI (C.2.1) e • Developers sometimes report overuse due to experiment • Similar slowdown from developers reporting overuse vs. normal use Unrepresentative (C.2.2) e • Developers report issues are standard but on the shorter side • Excludes non-programming tasks developers complete in normal work AI increasing issue scope (C.2.3) e • Developers who report scope creep see less slowdown • Mixed developer reports on AI's impact on scope • [[47% more lines of code per forecasted hour in AI-allowed issues]] Bias from issue completion order (C.2.4) e • Developers decide order post randomization Sampling bias in developer recruitment (C.2.5) e • Developers who rely heavily on AI may be less likely to participate Trading speed for ease (C.2.6) Ý • Some developers report using AI is less effortful • High developer retention on Cursor Low quality initial pull requests (C.2.7) Ý • Minor difference in mean post-review times between conditions",
+  "quote_in_source": "47% more lines of code per forecasted hour in AI-allowed issues",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "flagged"
+ }
+]

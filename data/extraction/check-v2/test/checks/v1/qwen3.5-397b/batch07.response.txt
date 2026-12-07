@@ -1,0 +1,40 @@
+
+
+{
+  "results": [
+    {
+      "id": "s14",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately summarizes the context surrounding the quote, resolving 'Such extrapolation' to the estimates and ranges described in the preceding sentences."
+    },
+    {
+      "id": "s21",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim matches the quote and the explicit conclusion in the surrounding text that labs can increase the quantity of experiments."
+    },
+    {
+      "id": "s22",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim asserts 'algorithmic progress did not slow' as a fact, whereas the text only implies this via the counterfactual 'would have slowed down'."
+    },
+    {
+      "id": "s25",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim is a direct paraphrase of the quote and the conditional context ('If there is an SIE... You could')."
+    },
+    {
+      "id": "s30",
+      "verdict": "not_entailed",
+      "errors": [
+        "quantifier_drift"
+      ],
+      "explanation": "The claim changes the text's 'One of the strongest objections' to 'The strongest objection', altering the quantifier."
+    }
+  ]
+}

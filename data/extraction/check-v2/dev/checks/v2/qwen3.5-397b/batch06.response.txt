@@ -1,0 +1,76 @@
+
+
+{
+  "results": [
+    {
+      "id": "s07",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately reflects the quote and context, with 'As of the paper' corresponding to 'Currently' in the source text."
+      },
+      "quote_alone": {
+        "answer": "yes",
+        "reason": "The quote contains all necessary temporal and capability details ('Currently', 'expert human-level capabilities') to support the claim."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim describes the current baseline of AI task capability, which is relevant evidence for the task speed-up link."
+      }
+    },
+    {
+      "id": "s12",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim combines the quote with the preceding context sentence ('One researcher hypothesized...') accurately."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the attribution ('One researcher hypothesized') and the condition ('after readily available advances are exploited') found in the preceding sentence."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim addresses a limit on capability progress from research (algorithmic improvements), which bears directly on the capability gains link."
+      }
+    },
+    {
+      "id": "s28",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately reflects the quote and the context label ('Researcher #4')."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the attribution ('Researcher #4') and the context that this is an estimate within a scenario."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim provides a specific estimate of task speed-up, which is direct evidence for the task speed-up link."
+      }
+    },
+    {
+      "id": "s30",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim combines the premise from the context ('constrained by coding time') with the conclusion from the quote accurately."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the premise that experiments are currently limited by coding time, which justifies the 'Because' clause in the claim."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim describes the impact of task speed-up on research throughput (L2), rather than evidence that task speed-up will occur (L1)."
+      }
+    }
+  ]
+}

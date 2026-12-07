@@ -1,0 +1,161 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "c00",
+  "claim": "METR's earlier study, using data from February to June 2025, found that AI tools caused a 20% slowdown in task completion among experienced open-source developers.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025.",
+  "context": "Copy Link Citation BibTeX Citation × @misc{metr-2026-uplift-update, title = {We are Changing our Developer Productivity Experiment Design}, author = {Joel Becker, Nate Rush, Tom Cunningham, David Rein, Khalid Mahamud}, howpublished = {\\url{https://metr.org/blog/2026-02-24-uplift-update/}}, year = {2026}, month = {02}, } Copy [[METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025.]] To understand how AI is impacting developer productivity over time, we started a new experiment in August 2025 with a larger pool of developers using the latest AI tools. Unfortunately, given participant feedback and surveys, we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not"
+ },
+ {
+  "id": "c01",
+  "claim": "METR believes its new experiment (started August 2025) gives an unreliable signal of the current productivity effect of AI tools, mainly because developers who do not want to work without AI are opting out, which likely biases the estimated speedup downwards.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI",
+  "context": "Copy METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025. To understand how AI is impacting developer productivity over time, we started a new experiment in August 2025 with a larger pool of developers using the latest AI tools. Unfortunately, given participant feedback and surveys, [[we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI]] , which likely biases downwards our estimate of AI-assisted speedup. We additionally believe there have been selection effects due to a lower pay rate (we reduced the pay from $150/hr to $50/hr), and that our measurements of time-spent on each task are unreliable for the fraction of developers who use multiple AI agents concurrently. Based on conversations with study participants, we believe it is likely that developers are more sped up from AI"
+ },
+ {
+  "id": "c02",
+  "claim": "Based on conversations with participants, METR believes developers are likely more sped up by AI tools in early 2026 than in early 2025, but says its data is only very weak evidence for the size of the increase.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase.",
+  "context": "ticipate in the study because they do not wish to work without AI, which likely biases downwards our estimate of AI-assisted speedup. We additionally believe there have been selection effects due to a lower pay rate (we reduced the pay from $150/hr to $50/hr), and that our measurements of time-spent on each task are unreliable for the fraction of developers who use multiple AI agents concurrently. Based on conversations with study participants, [[we believe it is likely that developers are more sped up from AI tools now - in early 2026 - compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase.]] Our raw results show some evidence for speedup. Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%. Ho"
+ },
+ {
+  "id": "c03",
+  "claim": "For the subset of original developers in the later study, METR estimates a speedup of -18% (CI -38% to +9%); among newly recruited developers the estimate is -4% (CI -15% to +9%), compared with 19% longer tasks (CI +2% to +39%) in the early 2025 study.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.",
+  "context": "are unreliable for the fraction of developers who use multiple AI agents concurrently. Based on conversations with study participants, we believe it is likely that developers are more sped up from AI tools now - in early 2026 - compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase. Our raw results show some evidence for speedup. [[Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.]] However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable. Due to the severity of these selection effects, we are working on changes to the design of our study. Below, we provide further detail and describe our plans for other means of studying the impa"
+ },
+ {
+  "id": "c04",
+  "claim": "The true speedup could be much higher among the developers and tasks selected out of the experiment, and some developers self-report very high speedups, though such self-reports can be quite unreliable.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable.",
+  "context": "e. Our raw results show some evidence for speedup. Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%. [[However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable.]] Due to the severity of these selection effects, we are working on changes to the design of our study. Below, we provide further detail and describe our plans for other means of studying the impact of AI on developer productivity. Wider adoption of AI has made it more difficult to measure task-level productivity Our second study, starting in August, consisted of 10 developers from the original study, plus a new set of 47 developers recruited f"
+ },
+ {
+  "id": "c05",
+  "claim": "30% to 50% of surveyed developers said they chose not to submit some tasks because they did not want to do them without AI, implying the study systematically misses tasks with high expected uplift from AI.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI.",
+  "context": "ortant effects in our study: Recruitment and retention of developers has become more difficult. An increased share of developers say they would not want to do 50% of their work without AI, even though our study pays them $50/hour to work on tasks of their own choosing. Our study is thus systematically missing developers who have the most optimistic expectations about AI's value. Developers have become more selective in which tasks they submit. [[When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI.]] Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias. However we are likely missing data on the most active adopters of AI, who may be of most interest. As AI capabilities continue to increase and developers' expectations grow as well, th"
+ },
+ {
+  "id": "c06",
+  "claim": "METR judges that selection effects make its estimate likely a lower bound on the true productivity effect of AI on these developers, though the effects touch only a minority of developers and tasks, which limits the bias.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias.",
+  "context": "k on tasks of their own choosing. Our study is thus systematically missing developers who have the most optimistic expectations about AI's value. Developers have become more selective in which tasks they submit. When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI. [[Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias.]] However we are likely missing data on the most active adopters of AI, who may be of most interest. As AI capabilities continue to increase and developers' expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design. Based on our interviews and surveys we believe the increase in selection is primarily due to higher expectation of AI-driven uplift by our developers. However the second s"
+ },
+ {
+  "id": "c07",
+  "claim": "METR says time-differences within the study may not represent value-differences, because developers using agentic AI shift to different types of tasks that lean on AI's strengths.",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "reported",
+  "quote": "the time-differences within the study may not represent value-differences, due to the substitution in task-type.",
+  "context": "te, $50/hour instead of $150/hour in the original study, and this also likely contributed to the higher selection. We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of tasks they attempted were different with agentic AI, leaning on the strengths of AI. This has two effects (a) the task-selection will be different between those in our study and those outside it; (b) [[the time-differences within the study may not represent value-differences, due to the substitution in task-type.]] Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create. Some developers were less likely to complete tasks that they submitted if they were assigned to the AI-disallowed condition. One developer did not complete any of the tasks that were assigned to the AI-di"
+ },
+ {
+  "id": "c08",
+  "claim": "Developers reported that work quality for a given task differed between AI-allowed and AI-disallowed conditions, for example in subjective code quality or the amount of documentation and tests.",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "reported",
+  "quote": "Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create.",
+  "context": "We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of tasks they attempted were different with agentic AI, leaning on the strengths of AI. This has two effects (a) the task-selection will be different between those in our study and those outside it; (b) the time-differences within the study may not represent value-differences, due to the substitution in task-type. [[Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create.]] Some developers were less likely to complete tasks that they submitted if they were assigned to the AI-disallowed condition. One developer did not complete any of the tasks that were assigned to the AI-disallowed condition. Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work. Altogethe"
+ },
+ {
+  "id": "c09",
+  "claim": "Developers using agentic tools often work on an unrelated task while the agent runs, making time-spent per task hard to report and measure.",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "reported",
+  "quote": "Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work.",
+  "context": "d us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create. Some developers were less likely to complete tasks that they submitted if they were assigned to the AI-disallowed condition. One developer did not complete any of the tasks that were assigned to the AI-disallowed condition. [[Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work.]] Altogether, these issues make it challenging to interpret our central estimate, and we believe it is likely a bad proxy for the real productivity impact of AI tools on these developers. Selected developer quotes \"I'm torn. I'd like to help provide updated data on this question but also I really like using AI!\" - a developer from the original study early-2025 when asked to participate in the late-2025 study. \"I found I am actually heavily bia"
+ },
+ {
+  "id": "c10",
+  "claim": "METR states that the impact of AI tools on developer productivity is an important input to AI R&D acceleration.",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "The impact of AI tools on developer productivity is an important input to AI R&D acceleration",
+  "context": "wed.\" - a developer from the new study noting selection effects when choosing what tasks to include in the study. \"my head's going to explode if I try to do too much the old fashioned way because it's like trying to get across the city walking when all of a sudden I was more used to taking an Uber.\" - a developer from the new study noting selection effects when choosing what tasks to include in the study. Other means of measuring productivity [[The impact of AI tools on developer productivity is an important input to AI R&D acceleration]] , and so we plan to continue exploring the following lines of research: More intensive experiments. The selection issues would be alleviated if we had higher compliance, which could be achieved if we run shorter intense experiments, and possibly pay higher rates. Observational data. There are many rich data sources on AI use in software development - from aggregate statistics (e.g. approximately 4% of GitHub commits are authored by Claude Code)"
+ },
+ {
+  "id": "c11",
+  "claim": "Roughly 4% of GitHub commits are authored by Claude Code, an aggregate indicator of agentic AI adoption in software development.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "approximately 4% of GitHub commits are authored by Claude Code",
+  "context": "loper productivity is an important input to AI R&D acceleration, and so we plan to continue exploring the following lines of research: More intensive experiments. The selection issues would be alleviated if we had higher compliance, which could be achieved if we run shorter intense experiments, and possibly pay higher rates. Observational data. There are many rich data sources on AI use in software development - from aggregate statistics (e.g. [[approximately 4% of GitHub commits are authored by Claude Code]] ) to fine-grained transcripts (e.g. Sarkar (2025)). We intend to continue observation of our pool of open-source developers to understand how AI is used. Questionnaires. Despite the difficulty of interpreting self-reported productivity counterfactuals, and thus their potential biases, we are optimistic that careful choice of survey questions, along with time-use studies, could produce useful signals. Fixed-task experiments. Our original study w"
+ },
+ {
+  "id": "c12",
+  "claim": "METR expects that as AI capabilities and developer expectations grow, selection effects will become more dramatic and further limit the validity of this study design.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "As AI capabilities continue to increase and developers’ expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.",
+  "context": "implies we are systematically missing tasks which have high expected uplift from AI. Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias. However we are likely missing data on the most active adopters of AI, who may be of most interest. [[As AI capabilities continue to increase and developers' expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.]] Based on our interviews and surveys we believe the increase in selection is primarily due to higher expectation of AI-driven uplift by our developers. However the second study also had a lower pay rate, $50/hour instead of $150/hour in the original study, and this also likely contributed to the higher selection. We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of"
+ },
+ {
+  "id": "c13",
+  "claim": "A METR survey of 349 technical workers found a median 1.4 to 2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "A survey of 349 technical workers finds a median 1.4–2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.",
+  "context": "the most advanced AI agents to understand whether their developers are on track to lose control of them. Subscribe to our newsletter for updates. Subscribe Want to contribute to this work? METR is hiring: View open roles Featured research METR's research measures what AI agents can do on a computer, and whether they might take actions no human intended. Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity [[A survey of 349 technical workers finds a median 1.4-2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.]] Read more Early Work on Monitorability Evaluations We show preliminary results on a prototype evaluation that tests monitors' ability to catch AI agents doing side tasks, and AI agents' ability to bypass this monitoring. Read more How Does Time Horizon Vary Across Domains? We build on our time-horizon work and analyze 9 benchmarks for scientific reasoning, math, robotics, computer use, and self-driving in terms of time-horizon tr"
+ },
+ {
+  "id": "c14",
+  "claim": "METR's time-horizon analysis across 9 benchmarks observes generally similar rates of improvement to the 7-month doubling time in its original time-horizon work.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work.",
+  "context": "Read more Early Work on Monitorability Evaluations We show preliminary results on a prototype evaluation that tests monitors' ability to catch AI agents doing side tasks, and AI agents' ability to bypass this monitoring. Read more How Does Time Horizon Vary Across Domains? We build on our time-horizon work and analyze 9 benchmarks for scientific reasoning, math, robotics, computer use, and self-driving in terms of time-horizon trends; [[we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work.]] Read more"
+ }
+]

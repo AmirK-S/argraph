@@ -1,0 +1,65 @@
+
+
+{
+  "results": [
+    {
+      "id": "s07",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "Claim lists specific robustness checks (post-2020, DeepMind only, etc.) not enumerated in the provided text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote lacks the specific check details and results (substitutes/complements) found outside the brackets."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "Claim concerns economic model robustness (L2), not capability progress rates (L3)."
+      }
+    },
+    {
+      "id": "s12",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "Claim specifies 'four frontier AI firms' and 'baseline' which are not in the provided text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote cuts off before stating the implication (substitutable) and lacks firm count."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "Claim concerns input elasticity (L2), not capability progress rates (L3)."
+      }
+    },
+    {
+      "id": "s16",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote cuts off before specifying 'intelligence explosion' or 'recursive self-improvement'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    }
+  ]
+}

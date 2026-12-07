@@ -1,0 +1,6 @@
+{
+ "prompt_id": "check-v2",
+ "template_sha256": "9d88ebed97be3aa7ac133d043eefa296833c60587410f8bc121f200c3d70a2f9",
+ "frozen_at": "2026-12-06T20:27:01+00:00",
+ "note": "The template is the one first written, before the test-set annotators ran, and it was run once on the development set with no revision. Before this record was written, an early 'score' call printed aggregate counts for the test set from two annotators (errors by majority, check-v1 caught and kappa). No item-level label on the test set had been read, and the template was not changed afterwards."
+}

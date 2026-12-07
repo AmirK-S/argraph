@@ -1,0 +1,26 @@
+
+
+{
+  "results": [
+    {
+      "id": "s13",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "quantifier_drift",
+          "extrapolation"
+        ],
+        "reason": "The claim specifies 'five interviewed researchers' and '900-fold more cognitive labor' while the text only says 'the researchers' and 'the discussed scenario'."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject 'five interviewed researchers', the scenario detail '900-fold', and the uncertainty caveat found in the surrounding text."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim addresses the rate of AI progress (L3) and the 2x lower bound supports the thesis of doubling."
+      }
+    }
+  ]
+}

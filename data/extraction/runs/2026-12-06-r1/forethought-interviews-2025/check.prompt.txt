@@ -1,0 +1,161 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "c00",
+  "claim": "The five interviewed researchers estimated that the overall pace of AI progress might be between 2 and 20 times faster in the scenario with 900-fold more cognitive labor, while stressing high uncertainty.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario.",
+  "context": "riments to run. AI cognitive labor could probably extract significantly more research insights out of limited compute. AI could increase efficiency by improving experimental design, high-level research directions, and project prioritization. Other strategies include running experiments at smaller scales, generating higher-quality synthetic data, or prioritizing algorithmic improvements that do not require large experiments (e.g., scaffolding). [[The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario.]] However, the researchers emphasized their high degree of uncertainty. Abundant AI labor might significantly improve experiment design and implementation. This includes eliminating subtle bugs, stopping experiments early, constantly monitoring and analyzing experiments, and making every experiment as informative and efficient as the best experiments are today. Some researchers thought this effect would be small, but others thought it could be ve"
+ },
+ {
+  "id": "c01",
+  "claim": "Researchers expect compute for experiments to be a bottleneck, so that even with abundant cognitive labor AI progress would be limited by how long experiments take to run.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "Even with abundant cognitive labor, AI progress would be constrained by the time needed for these experiments to run.",
+  "context": "und the setting, we stipulated that each employee is replaced by 30 digital copies with the same skill set and the ability to think 30 times faster than a human. This represents a 900-fold increase in the cognitive labor that AI companies direct towards advancing AI capabilities. Our key takeaways are: Compute for experiments will likely be a bottleneck. Finding better algorithms often requires running computationally expensive ML experiments. [[Even with abundant cognitive labor, AI progress would be constrained by the time needed for these experiments to run.]] AI cognitive labor could probably extract significantly more research insights out of limited compute. AI could increase efficiency by improving experimental design, high-level research directions, and project prioritization. Other strategies include running experiments at smaller scales, generating higher-quality synthetic data, or prioritizing algorithmic improvements that do not require large experiments (e.g., scaffolding). The overall pac"
+ },
+ {
+  "id": "c02",
+  "claim": "Researcher #3 estimated that 60 years of AI capabilities progress without automation would happen in 3 years with automation.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "60 years of AI capabilities progress without automation happens in 3 years with automation",
+  "context": "up Tweaks to optimizers: 2x speed-up Researcher #3: Speed-up of individual project: They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up (a project that took 8 months in real life would have taken 3 or 4 weeks in the thought experiment), but they said there is also a chance that the speed-up would be much faster (taking only 2 to 7 days instead). Pace of overall research over various timelines: [[60 years of AI capabilities progress without automation happens in 3 years with automation]] No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 4x speed-up Experiments done at smaller scales whenever possible: 10x speed-up Resources being better prioritized: 10x to 100x speed-up to the entire project, but very wide distribution of possibilities Researcher #4: Speed-up of individual project: 10x speed-up Pace of overall research over various timelines: 3 years of AI capabilities progress without aut"
+ },
+ {
+  "id": "c03",
+  "claim": "Researcher #1 estimated that 10 years of progress without automation would take 4 or 5 years with automation, roughly a 2x to 2.5x speed-up.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "10 years of AI capabilities progress without automation happens in 4 or 5 years with automation",
+  "context": "o experiments have bugs\" would mean that the experiments are completed twice as fast in terms of time in the real world, but not necessarily that the overall project is completed twice as fast. Researcher #1: Speed-up of individual project: Thought experiment would cause major AI project to go 50% faster Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 2 years with automation [[10 years of AI capabilities progress without automation happens in 4 or 5 years with automation]] 30 years of AI capabilities progress without automation happens in 10 years with automation No experiments have bugs: 30% speed-up Better designed experiments: 15% speed-up Experiments done at smaller scales whenever possible: 5% speed-up Resources being better prioritized: 20% speed-up to the entire project Researcher #2: Speed-up of individual project: Thought experiment would cause a 2x to 10x speedup in major AI project Pace of overa"
+ },
+ {
+  "id": "c04",
+  "claim": "Researcher #4 estimated that 10 years of progress without automation would take 3 or 4 years with automation, while noting very wide uncertainty bars.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "10 years of AI capabilities progress without automation happens in 3 or 4 years with automation",
+  "context": "Better designed experiments: 2x to 4x speed-up Experiments done at smaller scales whenever possible: 10x speed-up Resources being better prioritized: 10x to 100x speed-up to the entire project, but very wide distribution of possibilities Researcher #4: Speed-up of individual project: 10x speed-up Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 3/10 of a year with automation [[10 years of AI capabilities progress without automation happens in 3 or 4 years with automation]] Researcher noted that they had \"very wide bars\" with their estimates No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 5x speed-up Experiments done at smaller scales whenever possible: \"massively speeds things up\" Resources being better prioritized: \"Doesn't matter very much\" Researcher #5: Speed-up of individual project: Did not give a specific estimate Pace of overall research over various timelines:"
+ },
+ {
+  "id": "c05",
+  "claim": "Researcher #5 estimated that 10 years of progress without automation would take 1 or 2 years with automation.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "10 years of AI capabilities progress without automation happens in 1 or 2 years with automation",
+  "context": "r have bugs: 2x to 5x speed-up Better designed experiments: 2x to 5x speed-up Experiments done at smaller scales whenever possible: \"massively speeds things up\" Resources being better prioritized: \"Doesn't matter very much\" Researcher #5: Speed-up of individual project: Did not give a specific estimate Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 1 year with automation [[10 years of AI capabilities progress without automation happens in 1 or 2 years with automation]] No experiments ever have bugs: 5% speed-up Better designed experiments: 10% to 15% speed-up Experiments done at smaller scales whenever possible: 15% to 20% speed-up Resources being better prioritized: 5% speed-up to the entire project Citations Search Search for articles..."
+ },
+ {
+  "id": "c06",
+  "claim": "Researcher #1 thought the scenario would make a major AI project only 50% faster, a modest project-level speed-up.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "Thought experiment would cause major AI project to go 50% faster",
+  "context": "estimates given by each researcher. Unless otherwise specified, speed-ups from specific factors refer to the experimental parts of a project taking less time to complete. For instance, a 2x speedup from \"No experiments have bugs\" would mean that the experiments are completed twice as fast in terms of time in the real world, but not necessarily that the overall project is completed twice as fast. Researcher #1: Speed-up of individual project: [[Thought experiment would cause major AI project to go 50% faster]] Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 2 years with automation 10 years of AI capabilities progress without automation happens in 4 or 5 years with automation 30 years of AI capabilities progress without automation happens in 10 years with automation No experiments have bugs: 30% speed-up Better designed experiments: 15% speed-up Experiments done at smaller scales"
+ },
+ {
+  "id": "c07",
+  "claim": "Researcher #4 estimated a 10x speed-up of an individual AI project in the scenario.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "Speed-up of individual project: 10x speed-up",
+  "context": "Pace of overall research over various timelines: 60 years of AI capabilities progress without automation happens in 3 years with automation No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 4x speed-up Experiments done at smaller scales whenever possible: 10x speed-up Resources being better prioritized: 10x to 100x speed-up to the entire project, but very wide distribution of possibilities Researcher #4: [[Speed-up of individual project: 10x speed-up]] Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 3/10 of a year with automation 10 years of AI capabilities progress without automation happens in 3 or 4 years with automation Researcher noted that they had \"very wide bars\" with their estimates No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 5x speed-up Experiments done at smaller scales w"
+ },
+ {
+  "id": "c08",
+  "claim": "Researcher #3 gave a conservative estimate of an 8x to 11x speed-up of an individual project, with a chance of a much larger one.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up",
+  "context": "tter designed experiments: \"Less than fixing all bugs, but still a boost\" Experiments done at smaller scales whenever possible: \"I'd rank this above fixing all bugs\" Resources being better prioritized: \"About as significant as no bugs\" Other gains: Mixed-precision training: 2x speed-up Tweaks to architecture: 2x speed-up Tweaks to data curation: 2x speed-up Tweaks to optimizers: 2x speed-up Researcher #3: Speed-up of individual project: [[They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up]] (a project that took 8 months in real life would have taken 3 or 4 weeks in the thought experiment), but they said there is also a chance that the speed-up would be much faster (taking only 2 to 7 days instead). Pace of overall research over various timelines: 60 years of AI capabilities progress without automation happens in 3 years with automation No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 4x speed-u"
+ },
+ {
+  "id": "c09",
+  "claim": "One researcher warned that scaling the number of AI researchers might not yield linear gains in research output because of coordination overhead.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "It might not be the case that you get linear scaling, where more researchers means more research projects.",
+  "context": "ld still add very large amounts of value besides just speeding up the project. \"I do expect that the code would be very high quality with unit tests, for example, and very well documented, with readme files and everything. And they could maybe write a research log of all the experiments that have been tried: why some experiments were run, what was learned from the experiments, and so on.\" Scaling issues while there is abundant cognitive labor. \" [[It might not be the case that you get linear scaling, where more researchers means more research projects.]] Maybe it's just really hard to divide up the work between them or they just create more work for each other, like they're all having to review each other's pull requests for code, and just like in real-world organizations, this whole pace of development actually slows down the more engineers you add to a project.\" On improving efficiency through real-world data. \"I feel like the correct way to spend the cognition is going to be improving your a"
+ },
+ {
+  "id": "c10",
+  "claim": "One researcher hypothesized that after readily available advances are exploited, further algorithmic improvements would show diminishing returns without more compute.",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "further algorithmic improvements would yield diminishing returns without commensurate increases in computational power",
+  "context": "ic data. Combining these effects could lead to better utilization of existing compute. Overall Pace of AI Capabilities Advancement Researchers estimated that the overall pace of AI progress might be between 2 and 20 times faster in this scenario (over the discussed timeframes), although they emphasized their high degree of uncertainty. See more details in Appendix C. One researcher hypothesized that after exploiting readily available advances, [[further algorithmic improvements would yield diminishing returns without commensurate increases in computational power]] . However, the researcher mentioned that there could still be improvements to data, architectures, optimizers, loss functions, and different aspects of training. Another researcher thought that progress would speed up because there would probably be a paradigm shift, similar to the discovery of transformers, over the next 3-10 years, which would encourage exploratory work. Abundant cognitive labor would significantly accelerate the speed of this"
+ },
+ {
+  "id": "c11",
+  "claim": "As of the paper, AI systems could complete some AI R&D tasks but had not surpassed expert humans on 8-hour AI R&D coding tasks.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "reported",
+  "quote": "Currently, AI systems can complete some tasks related to AI R&D, but they have not surpassed expert human-level capabilities on 8-hour AI R&D coding tasks",
+  "context": "cution Elimination of subtle bugs Improved resource allocation Faster analysis of experimental results Rapid iteration on research ideas Table 1: A summary of our main takeaways. Introduction Recent advances in large language models (LLMs) have enabled novel ways for AI to accelerate the work of AI researchers. Coding copilots enable quick generation of short snippets of code, augmenting the work of software engineers (Ziegler et al., 2022). [[Currently, AI systems can complete some tasks related to AI R&D, but they have not surpassed expert human-level capabilities on 8-hour AI R&D coding tasks]] (Wijk et al., 2024). Capabilities related to accelerating AI R&D are an important consideration for accurately modeling AI capabilities progress. Some have suggested that AI automating a large fraction of AI research could result in rapid increases in AI capabilities (Davidson, 2023), potentially leading to an intelligence explosion (OpenAI, 2023). Such scenarios are highlighted as potentially dangerous in the safety frameworks of OpenAI (OpenA"
+ },
+ {
+  "id": "c12",
+  "claim": "Because small-scale experiments are limited by coding time, significantly faster coding could allow many more cheap small experiments.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas.",
+  "context": "her researcher claimed that experiments are probably on a power law distribution of value, and the proposed scenario might sample disproportionately from the higher end of the power law. Running Many Small Experiments Researchers noted that small-scale experiments are already standard practice in model training. These smaller experiments are typically constrained by coding time, both for the experiment itself and for implementing new features. [[Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas.]] A researcher explained that the value of many small experiments would be limited if the results did not translate to larger scales. The researcher emphasized that some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute (e.g. Generative Adversarial Networks). For example, Reinforcement Learning from Human Feedback may not improve GPT-2 or GPT-1, even though it works with GPT-3 or GPT-4"
+ },
+ {
+  "id": "c13",
+  "claim": "A researcher cautioned that some techniques only work at larger scales, so many small experiments might not substitute for large ones.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute",
+  "context": "standard practice in model training. These smaller experiments are typically constrained by coding time, both for the experiment itself and for implementing new features. Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas. A researcher explained that the value of many small experiments would be limited if the results did not translate to larger scales. The researcher emphasized that [[some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute]] (e.g. Generative Adversarial Networks). For example, Reinforcement Learning from Human Feedback may not improve GPT-2 or GPT-1, even though it works with GPT-3 or GPT-4. This could be partially mitigated by carefully choosing the scale to obtain the maximum amount of information at the smallest scale possible. Better Allocation of Human and Compute Resources Opinions diverged on the potential for improved resource allocation. One perspective s"
+ },
+ {
+  "id": "c14",
+  "claim": "The authors say their interviewees are most representative of researchers expecting relatively quick AI progress over the next decade, so the estimates may be biased upward.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "We think our interviewees’ views are most representative of researchers who expect AI progress to be relatively quick over the next decade.",
+  "context": "ompany would not be in a vacuum, and it would not be limited to using human-level AI for research purposes. Thus, the interactions between the AI company and the rest of society complicate the scenario. Limitations Small and biased sample of interviewees. We only interviewed five AI researchers who we contacted through our existing professional networks. We do not consider their views to perfectly rep- resent the broader AI research community. [[We think our interviewees' views are most representative of researchers who expect AI progress to be relatively quick over the next decade.]] Limitations with the hypothetical scenario. These include: Compute will not be constant over time: While the scenario assumed that the amount of compute will continue to increase at a similar rate, researchers suggested that large increases in available cognitive labor would likely be used to increase the amount of compute available and improve chip design. Furthermore, a researcher mentioned that these AI-powered researchers could use their a"
+ }
+]

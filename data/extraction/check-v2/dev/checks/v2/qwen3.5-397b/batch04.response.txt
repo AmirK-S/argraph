@@ -1,0 +1,46 @@
+
+
+{
+  "results": [
+    {
+      "id": "s05",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The passage describes the statistic as 'AI use' while the claim specifies 'agentic AI adoption' without textual support."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the surrounding text identifying the statistic as an 'aggregate indicator' of 'AI use in software development'."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim reports AI adoption statistics whereas Link L1 concerns task speed-up."
+      }
+    },
+    {
+      "id": "s17",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately reflects the passage's assertion and attribution."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote refers to 'these effects' without explicitly naming them as 'selection effects', which appears in the preceding sentence."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim concerns the validity of the study design due to selection effects rather than direct evidence of task speed-up."
+      }
+    }
+  ]
+}

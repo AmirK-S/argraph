@@ -1,0 +1,161 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "c00",
+  "claim": "In a Feb-Apr 2026 survey of 349 technical workers, participants self-reported a median 1.4-2x change in the value of their work due to AI tools.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools.",
+  "context": "t. We provide more detail on the distinction between value and speed gains in our previous research. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. [[Participants self-reported a median 1.4-2x change in the value in their work due to AI tools.]] The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is su"
+ },
+ {
+  "id": "c01",
+  "claim": "The median self-reported speed change from AI tools was 3x, which the authors expect to be higher than the value change.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "The median self-reported speed change (which we expect to be higher than value change) is 3x.",
+  "context": "earch. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. [[The median self-reported speed change (which we expect to be higher than value change) is 3x.]] Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of resp"
+ },
+ {
+  "id": "c02",
+  "claim": "Respondents retrospectively estimated 1.3x value uplift in March 2025 and 2x in March 2026, and forecast 2.5x for March 2027.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.",
+  "context": "rvey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, [[respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.]] Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of ga"
+ },
+ {
+  "id": "c03",
+  "claim": "The authors caution that survey results are not necessarily grounded in reality.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "Importantly, survey results are not necessarily grounded in reality.",
+  "context": "ere are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of gaps between perceived and actual AI-driven productivity. Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated. See detailed results here. [[Importantly, survey results are not necessarily grounded in reality.]] There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average. More broadly, public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments. However, it is difficul"
+ },
+ {
+  "id": "c04",
+  "claim": "METR's earlier 2025 study found people overestimated AI's effect on their time spent on tasks by 40 percentage points on average, a reason to doubt self-reported gains.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "our study in early 2025 found that people overestimated AI’s effect on their time spent on tasks by 40 percentage points on average.",
+  "context": "d past findings of gaps between perceived and actual AI-driven productivity. Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated. See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, [[our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average.]] More broadly, public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments. However, it is difficult to determine the extent to which surveys overestimate productivity gains relative to experimental data.2 Nevertheless, we think that surveys provide a useful source of information about the true impact of AI on productivity. Surveys complement other evidence on AI capabil"
+ },
+ {
+  "id": "c05",
+  "claim": "Public survey estimates of productivity impacts have tended to be greater than those from field experiments or quasi-experiments.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "reported",
+  "quote": "public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments.",
+  "context": "hat especially high change in value estimates are overstated. See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average. More broadly, [[public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments.]] However, it is difficult to determine the extent to which surveys overestimate productivity gains relative to experimental data.2 Nevertheless, we think that surveys provide a useful source of information about the true impact of AI on productivity. Surveys complement other evidence on AI capabilities - benchmarks, RCTs, data from wide deployment - each with different blind spots (more detail here). Surveys are cheap, broad, and straightforward"
+ },
+ {
+  "id": "c06",
+  "claim": "METR staff gave the lowest value-change answers of any subgroup studied, possibly because they have in mind past findings of gaps between perceived and actual productivity.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "METR staff give the lowest change in value answers of any subgroup we study.",
+  "context": "the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. [[METR staff give the lowest change in value answers of any subgroup we study.]] We expect that this might be due to METR staff having in mind past findings of gaps between perceived and actual AI-driven productivity. Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated. See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questio"
+ },
+ {
+  "id": "c07",
+  "claim": "Early qualitative review of public outputs suggests that especially high value-change estimates are plausibly overstated.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated.",
+  "context": "ons between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of gaps between perceived and actual AI-driven productivity. [[Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated.]] See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average. More broadly, public estimates of productivity impacts from surveys have te"
+ },
+ {
+  "id": "c08",
+  "claim": "The authors expect speed-change reports to typically overstate value changes, so speed speed-ups may not translate one-for-one into value.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "we expect that speed changes would typically overstate value changes.",
+  "context": "r data, which would have taken significantly longer without AI but isn't that important for their project. We provide more detail on the distinction between value and speed gains in our previous research. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and [[we expect that speed changes would typically overstate value changes.]] See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations b"
+ },
+ {
+  "id": "c09",
+  "claim": "The authors consider value as defined in the survey materially closer than speed to a multiplier on employee contribution to AI R&D progress.",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "We think value as defined in this survey is materially closer to what we care about – a multiplier on employee contribution to AI R&D progress.",
+  "context": "borate on the distinction between value and speed gains in previous research. Speed measures may differ from value measures by, for example: Being inflated by individuals doing additional tasks which AI can do well or quickly but which would otherwise not have been worth prioritizing (substitution). Failing to capture ways in which AI makes higher-value tasks possible. Not accounting for decreasing or increasing returns to completing tasks. [[We think value as defined in this survey is materially closer to what we care about - a multiplier on employee contribution to AI R&D progress.]] Speed measures are likely biased upwards with respect to value measures; however, value is also more opaque and harder for respondents to think about.67 Another innovation is attempting to triangulate the truth using measures of internal consistency. We use multiple measures and check for consistency.8 However, these checks are not decisive, and, more fundamentally, even when reporting on the internal consistency of perceptions we have little m"
+ },
+ {
+  "id": "c10",
+  "claim": "The authors say value gains are only a proxy for whether AI is causing additional AI progress overall, not just for individual researchers.",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "this still is only a proxy answer for the question we really care about, which is whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers",
+  "context": "r (ii), which leads them to overestimate productivity improvements (after they substitute into higher-uplift, lower-value tasks). ↩︎ Hopefully our survey also gets people thinking more concretely about their work and uses measures that better track what we care about , but our work to validate this is limited, and in feedback people report survey fatigue, which pushes against this. ↩︎ Further, even if we did succeed in capturing value gains, [[this still is only a proxy answer for the question we really care about, which is whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers]] (e.g. incorporating change in organizational structure, and autonomous AI research contributions). ↩︎ There are other consistency analyses we could perform with existing survey materials, for example mapping plausible ranges of uplift given work time allocation and AI usage intensity by work time category. ↩︎ In particular, selection for people who start and finish surveys, perhaps because they have thought a lot about the topic in question,"
+ },
+ {
+  "id": "c11",
+  "claim": "The authors say they do not know how to map respondent-level productivity data to how much faster AI capabilities progress as a result of AI.",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "The deeper problem is that we do not know how to map respondent-level data to the larger question we care about – how much faster AI capabilities progress is going as a result of AI capabilities.",
+  "context": "age intensity by work time category. ↩︎ In particular, selection for people who start and finish surveys, perhaps because they have thought a lot about the topic in question, or have unusual views on AI usage. ↩︎ Note that it is not obvious which summary statistic is most appropriate. One justification for geometric mean as a summary statistic for our data might be that participants have multiplicative response errors, which seems plausible. [[The deeper problem is that we do not know how to map respondent-level data to the larger question we care about - how much faster AI capabilities progress is going as a result of AI capabilities.]] ↩︎ In fact, we are surprised that the gap between speed and value measures is not larger. We expected many cases where people were substituting into very different tasks (e.g. academics using AI web development capabilities to make small websites) which would provide small increases in value but naively suggest dramatic time savings (e.g. the website might have taken 30x as long, which would mean that if you later spent 4 hours of your working"
+ },
+ {
+  "id": "c12",
+  "claim": "Because of a convenience sample with very low response rates, the survey results plausibly suffer from significant selection bias.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "so our results plausibly suffer from significant selection bias.",
+  "context": "consistency of perceptions we have little means to test whether perceptions match reality. Participants come from a convenience sample. They were largely sourced from GitHub, academics via institutional or conference directories, METR, METR staff's professional networks, and X (formerly twitter). Response rates are typically low - approximately 2% for respondents we email, although very significantly higher among METR staff and their networks - [[so our results plausibly suffer from significant selection bias.]] 9 Approximately 70% of participants were paid to take the survey (per-hour or fixed payment); of participants who were paid, average pay is $200. Respondents averaged 12 years programming, 19 months using AI for programming, and 7 months using agentic AI coding tools. 48% are US-based. 50% regularly use Claude Code. Academics and PhD students represent 37% of the sample. Around half of respondents are based in the US and one-quarter in Europe."
+ },
+ {
+  "id": "c13",
+  "claim": "Perceived value gains were higher among respondents who use AI more, have more experience with AI tools, or use Claude Code or Codex.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "we find higher perceived value gains among respondents who use AI more, who have more experience using AI tools, or who use Claude Code or Codex.",
+  "context": "n respondent retrospectively claims that their uplift was around 1.3x in March 2025; they expect 2.5x in 2027. We think that averages this high are plausible estimates of typical participant beliefs. The values for March 202512 and today13 are consistent with past self-reports in public research, and we find that participants are at least moderately self-consistent in their survey answers. Productivity gains by subgroups As would be expected, [[we find higher perceived value gains among respondents who use AI more, who have more experience using AI tools, or who use Claude Code or Codex.]] On the other hand, METR employees tend to report lower value gains. We think that there are many possible hypotheses which could explain this result, including but not limited to: METR staff are more familiar with METR's previous findings on gaps between perceived and actual AI-driven uplift, which causes them to downgrade their estimates closer to the 'true' value. METR staff overindex on METR's previous findings on gaps between perceived an"
+ },
+ {
+  "id": "c14",
+  "claim": "The median participant claimed they would sacrifice 29% of their salary to keep AI tool access for one month, though the authors consider this evidence weak.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.",
+  "context": "d anticipated future value uplift compares with self-reported present value uplift in future. Appendix Exact phrasings of key questions Willingness-to-accept analysis If real in some sense, perceived changes in value of work due to AI on the order of 2x would appear to have major implications for revealed preferences. For instance, naively it seems like workers should be willing to make large sacrifices to retain access to AI tools. Indeed, [[the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.]] Although we interpret this finding as suggesting broad consistency between average answers among our survey participants, we consider the evidence to be weak. First, we have many uncertainties about data quality. Our salary estimates come from Claude Opus 4.6 making a best estimate of base pay given the participants' employer and location; we have done some validation of these numbers, but not nearly enough to feel confident about their accura"
+ }
+]

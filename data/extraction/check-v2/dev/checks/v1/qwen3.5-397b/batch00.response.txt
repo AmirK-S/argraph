@@ -1,0 +1,30 @@
+
+
+{
+  "results": [
+    {
+      "id": "s01",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately reflects the authors' caution and the reasoning regarding rapid progress found in the quote and context."
+    },
+    {
+      "id": "s18",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim matches the statistic and the authors' categorization of the factor as contributing to slowdown, supported by the context symbols and headers."
+    },
+    {
+      "id": "s19",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim correctly reports the measured statistic and the authors' treatment of it as an unclear factor related to scope rather than productivity."
+    },
+    {
+      "id": "s20",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately summarizes the authors' note on consistency with speedup in other settings and the setting-specific nature of the slowdown."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+
+
+{
+  "results": [
+    {
+      "id": "s02",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The text lists environment differences as part of a discussion on 'over- or under-estimate' without explicitly linking them to 'overestimate'."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote cuts off before 'objectives and shorter feedback loops' and lacks the context about overestimation."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim addresses the generalizability of the evaluation to real research throughput."
+      }
+    },
+    {
+      "id": "s09",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "quantifier_drift"
+        ],
+        "reason": "The claim drops the quantifier 'some' and the adverb 'inevitably' from the text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the modifier 'limited' and the context 'coverage of AI R&D'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim highlights evaluation gaps that weaken confidence in research throughput projections."
+      }
+    },
+    {
+      "id": "s21",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "scope_loss"
+        ],
+        "reason": "The claim generalizes 'o1-preview and Claude 3.5 Sonnet' to 'Agents''."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote specifies model names while the claim generalizes to 'Agents''."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim describes the performance profile over time relevant to task speed-up."
+      }
+    },
+    {
+      "id": "s22",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The claim adds an inference about limiting advantages that the text does not state."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote cuts off before '8 hours'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim describes the speed and returns to time budget relevant to task speed-up."
+      }
+    },
+    {
+      "id": "s25",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "attribution_error"
+        ],
+        "reason": "The text attributes the view to 'The concern' with citations, while the claim presents it as the authors' own statement."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote is a sentence fragment missing the subject and main verb."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim supports the link regarding acceleration of capability progress."
+      }
+    }
+  ]
+}

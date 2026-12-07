@@ -1,0 +1,766 @@
+[
+ {
+  "id": "2026-12-06-r1/re-bench-2024/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 0,
+  "claim": "With a 2-hour time budget, all the AI agents evaluated on RE-Bench outperformed human experts.",
+  "quote": "All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2).",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5340,
+   5429
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says all evaluated agents outperform humans at a 2-hour budget, and the claim restates this with RE-Bench as the evaluated set, with no change in strength.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "aluation environments covering realistic ML research tasks • Data from 71 attempts by 61 ML experts completing these tasks under equivalent conditions to those used for agents • score@k results (best score obtained across sample of k runs, similar to pass@k [1]) from o1-preview and Claude 3.5 Sonnet in two different scaffolds across different time limits and number of samples. • Qualitative analysis of task characteristics and agent limitations. [[All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2).]] However, humans display better returns to increasing time budgets, exceeding the best agent scores when given 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that most agent solutions score close to 0 (i.e. do not improve on the reference solution), but that agents submit",
+  "quote_in_source": "All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2).",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 1,
+  "claim": "Humans show better returns to increasing time budgets than agents, exceeding the best agent scores at 8 hours, which limits how far short-budget agent advantages extend.",
+  "quote": "humans display better returns to increasing time budgets, exceeding the best agent scores when given",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5439,
+   5539
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The clause 'which limits how far short-budget agent advantages extend' does not appear in the quote, which reports only that humans show better returns and exceed the best agent scores at 8 hours.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "completing these tasks under equivalent conditions to those used for agents • score@k results (best score obtained across sample of k runs, similar to pass@k [1]) from o1-preview and Claude 3.5 Sonnet in two different scaffolds across different time limits and number of samples. • Qualitative analysis of task characteristics and agent limitations. All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2). However, [[humans display better returns to increasing time budgets, exceeding the best agent scores when given]] 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that most agent solutions score close to 0 (i.e. do not improve on the reference solution), but that agents submit new solutions over 10 times faster than human experts, and occasionally find very successful approaches. Nota",
+  "quote_in_source": "humans display better returns to increasing time budgets, exceeding the best agent scores when given",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 2,
+  "claim": "Agents initially progress faster than humans, but human experts improve more rapidly with additional time.",
+  "quote": "progress than humans, but that human experts improve more rapidly with additional time.",
+  "locator": "Figure 2",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   6986,
+   7073
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says agents initially make faster progress than humans, but human experts improve more rapidly with additional time, which matches the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "the highest score for Claude by taking the best of 32 half-hour runs (30min@32), whereas for o1-preview the best allocation was 2h@8, and for humans 8h@2. See Section 4 for details on which score@k results were evaluated. Shaded regions represent 95% confidence intervals generated via percentile bootstrapping, and are skewed downwards due to a long right tail of agent performance and best-of-k sampling. We find that agents initially make faster [[progress than humans, but that human experts improve more rapidly with additional time.]] That being said, current AI agents are substantially cheaper than human experts per unit time, suggesting that there may be ways to greatly improve AI agent performance in a given time budget by using additional tokens (see Section 6 for more discussion, and Figure 11 for a version of this graph with labor cost on the x-axis). We then discuss ways in which this evaluation may over- or under-estimate the capabilities of AI agents relative to hum",
+  "quote_in_source": "progress than humans, but that human experts improve more rapidly with additional time.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 3,
+  "claim": "AI agents submit new solutions over 10 times faster than human experts, though most agent solutions score close to zero.",
+  "quote": "agents submit new solutions over 10 times faster than human experts",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5866,
+   5933
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The clause 'though most agent solutions score close to zero' is not in the quote, which only states that agents submit new solutions over 10 times faster than human experts.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "t (Figure 2). However, humans display better returns to increasing time budgets, exceeding the best agent scores when given 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that most agent solutions score close to 0 (i.e. do not improve on the reference solution), but that [[agents submit new solutions over 10 times faster than human experts]] , and occasionally find very successful approaches. Notably, both o1-preview and Claude 3.5 Sonnet find distinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts (see Figure 18). 2 By \"frontier AI R&D\" we mean the research programs and activities that go into designing and scaling the most advanced general-purpose models. 2 Figure 2: Best score@k results observed by total time budget across different a",
+  "quote_in_source": "agents submit new solutions over 10 times faster than human experts",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 4,
+  "claim": "Most agent solutions score close to 0, i.e. do not improve on the reference solution.",
+  "quote": "most agent solutions score close to 0 (i.e. do not improve on the reference solution)",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5770,
+   5855
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote states that most agent solutions score close to 0, i.e. do not improve on the reference solution, which the claim repeats exactly.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "agent limitations. All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2). However, humans display better returns to increasing time budgets, exceeding the best agent scores when given 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that [[most agent solutions score close to 0 (i.e. do not improve on the reference solution)]] , but that agents submit new solutions over 10 times faster than human experts, and occasionally find very successful approaches. Notably, both o1-preview and Claude 3.5 Sonnet find distinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts (see Figure 18). 2 By \"frontier AI R&D\" we mean the research programs and activities that go into designing and scaling the most advanced general-purpose models. 2 F",
+  "quote_in_source": "most agent solutions score close to 0 (i.e. do not improve on the reference solution)",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 5,
+  "claim": "Both o1-preview and Claude 3.5 Sonnet found kernel optimization solutions that beat all 9 human experts.",
+  "quote": "Notably, both o1-preview and Claude 3.5 Sonnet find distinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5985,
+   6135
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says both o1-preview and Claude 3.5 Sonnet found distinct kernel optimization solutions that beat the efforts of all 9 human experts, matching the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "iven 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that most agent solutions score close to 0 (i.e. do not improve on the reference solution), but that agents submit new solutions over 10 times faster than human experts, and occasionally find very successful approaches. [[Notably, both o1-preview and Claude 3.5 Sonnet find distinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts]] (see Figure 18). 2 By \"frontier AI R&D\" we mean the research programs and activities that go into designing and scaling the most advanced general-purpose models. 2 Figure 2: Best score@k results observed by total time budget across different allocations between samples and time horizon. For different agents, the optimal number of independent runs is different. For instance, at 16 hours, we saw the highest score for Claude by taking the best",
+  "quote_in_source": "Notably, both o1-preview and Claude 3.5 Sonnet find\ndistinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 6,
+  "claim": "Agents' observed progress is rapid at first but slows after the first few hours.",
+  "quote": "We observe o1-preview and Claude 3.5 Sonnet making rapid progress initially, but slowing down after the first few hours",
+  "locator": "4.1 Agent performance by time spent",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   38027,
+   38146
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says both agents make rapid progress initially but slow down after the first few hours, which the claim restates.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "the time waiting for computations to finish). We did not count pauses due to API rate limits or other API errors toward the agents' time usage. More details on agent and human evaluation procedures and API latency can be found in Appendix A. 4.1 Agent performance by time spent We evaluate how agent scores evolve over time, by averaging over log-linear interpolations of scores achieved by the agent across 3 to 5 8-hour attempts per environment. [[We observe o1-preview and Claude 3.5 Sonnet making rapid progress initially, but slowing down after the first few hours]] (see Figure 5), while human experts are slow to start but then make rapid progress. We also note that the AIDE scaffold seems to do better in this setting, continuing to make occasional progress after the Modular agent has stopped. 4.2 Agent performance by number of samples Instead of doing one long run, we also consider best-of-k evaluations with shorter time limits for individual attempts, spending the same total time budget. In these experi",
+  "quote_in_source": "We observe o1-preview and\nClaude 3.5 Sonnet making rapid progress initially, but slowing down after the first few hours",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 7,
+  "claim": "The authors note the environments are smaller in scope with clearer objectives and shorter feedback loops than real research engineering, so results may overestimate agent capability.",
+  "quote": "For example, our environments are smaller in scope and have clearer",
+  "locator": "1 Introduction",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7528,
+   7595
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "'so results may overestimate agent capability' is not in the quote; the surrounding text says the evaluation may over- or under-estimate agent capabilities, and the claim keeps only the overestimate direction.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "being said, current AI agents are substantially cheaper than human experts per unit time, suggesting that there may be ways to greatly improve AI agent performance in a given time budget by using additional tokens (see Section 6 for more discussion, and Figure 11 for a version of this graph with labor cost on the x-axis). We then discuss ways in which this evaluation may over- or under-estimate the capabilities of AI agents relative to humans. [[For example, our environments are smaller in scope and have clearer]] objectives and shorter feedback loops compared to real-world research engineering. On the other hand, the cost of generation tokens is very cheap relative to human labor, suggesting that optimization of scaffolding and compute usage could substantially improve AI agent performance from what we show here. The remainder of this paper details our methodology, results and analysis. Section 2 provides background on AI R&D automation risk and current",
+  "quote_in_source": "For example, our environments are smaller in scope and have clearer",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 8,
+  "claim": "Agents doing better than humans on this benchmark would not imply they can automate AI R&D in practice, since the environments are far from covering frontier AI R&D.",
+  "quote": "since these environments are very far from covering all the challenges involved in frontier AI R&D",
+  "locator": "3.1 Design goals",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   20858,
+   20956
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says these environments are very far from covering all the challenges involved in frontier AI R&D, and the surrounding text states that good benchmark performance would not imply automation in practice.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "e and have unambiguous instructions. Together these two pillars can allow for significantly improved grounding, by observing that if agents do worse than humans at key frontier AI R&D activities for the same cost, then they are unlikely to cost-effectively automate these experts. This does not follow in the other direction (i.e. agents might do better than human experts on this evaluation, without being capable of automating AI R&D in practice), [[since these environments are very far from covering all the challenges involved in frontier AI R&D]] (which generally occurs on a timescale of months or years, rather than a single day). We will first describe the seven environments in the benchmark, then discuss how we gathered human baselines and finally go into detail on how we approached and assessed these requirements. 7 3.2 Evaluation Description 3.2.1 Environments The current RE-Bench suite includes seven hand-crafted novel evaluation environments (see Table 2). Each environment pr",
+  "quote_in_source": "since these environments are very far from covering all the challenges involved in frontier\nAI R&D",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 9,
+  "claim": "Real AI R&D projects usually take months, whereas RE-Bench tasks fit within 8 hours.",
+  "quote": "real AI R&D research projects usually take months to complete",
+  "locator": "3.3 Coverage of key AI R&D challenges",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   26302,
+   26363
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "'whereas RE-Bench tasks fit within 8 hours' is not in the quote, which says only that real AI R&D projects usually take months; the context says the environments let experts make significant progress in 8 hours, not that tasks fit within that time.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "iteration, and in the process of developing these 7, we dropped over 12 specifications (at various levels of completion), and more than 5 completed implementations which encountered unexpected difficulties or performed poorly on our criteria. 3.3 Coverage of key AI R&D challenges Achieving good coverage of the many challenges involved in advancing AI R&D while ensuring experts can make significant progress in just 8 hours is challenging, since [[real AI R&D research projects usually take months to complete]] . This creates a trade-off between different types of difficulty (e.g. engineering complexity, novelty, slow feedback loops), where human experts or AI agents have to split their time between different kinds of difficulty. For instance, an environment that has significant engineering complexity may not leave as much time to come up with and test novel ideas, and thus will not emphasize those skills as much. Therefore, we have focused on creating",
+  "quote_in_source": "real AI R&D research\nprojects usually take months to complete",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 10,
+  "claim": "The authors acknowledge that the limited number of environments and short time horizons leave significant gaps in coverage of AI R&D.",
+  "quote": "number of environments and short time horizons inevitably leave some significant gaps, which we",
+  "locator": "3.3 Coverage of key AI R&D challenges",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   30098,
+   30193
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says the limits 'leave some significant gaps', but the claim drops 'some' and states 'leave significant gaps' without limit.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ill be maintainable and expandable over time, making design tradeoffs. • Challenging and novel math/theory work. • Creating effective metrics which can then be optimized for. • Environments that demand more generalization/transfer from solutions. • Environments with more overlapping or poorly defined constraints/goals. • Greater engineering complexity. Overall, we believe our suite covers a reasonable variety of AI R&D challenges-but the limited [[number of environments and short time horizons inevitably leave some significant gaps, which we]] hope to address in future iterations of this benchmark. 10 Source Unique Baseliners Total Runs Avg Score ML RS/RE hiring process Professional network Graduate student outreach 43 11 7 45 17 9 0.48 0.98 0.83 Total 61 71 0.64 Table 5: Summary statistics for our human expert baseline runs. 3.4 Comparison to human experts To facilitate direct comparison with human expert performance and ensure our evaluation achieves our second desi",
+  "quote_in_source": "number of environments and short time horizons inevitably leave some significant gaps, which we",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 11,
+  "claim": "Generation tokens are very cheap relative to human labor, suggesting scaffolding and compute optimization could substantially improve agent performance beyond what is shown.",
+  "quote": "the cost of generation tokens is very cheap relative to human labor",
+  "locator": "1 Introduction",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7698,
+   7765
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says generation tokens are very cheap relative to human labor, and the immediately following source text states the suggestion that scaffolding and compute optimization could substantially improve agent performance.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "given time budget by using additional tokens (see Section 6 for more discussion, and Figure 11 for a version of this graph with labor cost on the x-axis). We then discuss ways in which this evaluation may over- or under-estimate the capabilities of AI agents relative to humans. For example, our environments are smaller in scope and have clearer objectives and shorter feedback loops compared to real-world research engineering. On the other hand, [[the cost of generation tokens is very cheap relative to human labor]] , suggesting that optimization of scaffolding and compute usage could substantially improve AI agent performance from what we show here. The remainder of this paper details our methodology, results and analysis. Section 2 provides background on AI R&D automation risk and current approaches to evaluation; Section 3 introduces our evaluation and the design principles behind it; Sections 4 and 5 presents our evaluation results with current frontier",
+  "quote_in_source": "the cost of generation tokens is very cheap relative to human labor",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 12,
+  "claim": "The authors state that AI agents automating AI R&D could greatly increase skilled research labor and likely accelerate further progress, potentially causing a runaway feedback loop.",
+  "quote": "research labor available to AI developers, which would likely accelerate further progress, potentially",
+  "locator": "2.1 Risks from AI R&D Automation",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   9303,
+   9405
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "attribution_error"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim says 'The authors state' that automation could increase labor and accelerate progress, but the source frames this as 'The concern is that...' and attaches it to cited work [19, 8, 9].",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "valuation frameworks around specific capability risks, particularly those involving potential misuse such as bioweapons development [17] and cyber attacks [18]. However, there 3 exists a distinct challenge in assessing risks downstream of AI systems' capacity for autonomous operation-particularly in the domain of AI research and development itself. The concern is that AI agents automating AI R&D could drastically increase the amount of skilled [[research labor available to AI developers, which would likely accelerate further progress, potentially]] leading to a runaway feedback loop of accelerating progress [19, 8, 9] The consequences of rapidly advancing the pace of scientific discoveries could be dramatic and enable many positive outcomes, but some risks from such acceleration that have been raised include: • Capability progress outpacing the development of safety measure[10]. • Model weight theft leading to proliferation of highly capable AI systems, amplifying other risks[11]. • AI age",
+  "quote_in_source": "research labor available to AI developers, which would likely accelerate further progress, potentially",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/re-bench-2024/13",
+  "run_id": "2026-12-06-r1",
+  "source_id": "re-bench-2024",
+  "index": 13,
+  "claim": "Language models are already being used to accelerate AI research.",
+  "quote": "Large language models are increasingly capable of complex programming tasks and are already",
+  "locator": "1 Introduction",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3677,
+   3768
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:40+00:00",
+   "ended": "2026-12-06T02:36:40+00:00",
+   "chunk": [
+    0,
+    4
+   ],
+   "chunk_chars": [
+    0,
+    38422
+   ],
+   "source_chars": 127085
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says large language models are already being used to accelerate AI research, which the claim states, with the authors' own reported wording and no added strength.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "t.c as 'agent' user Can score their own progress at any point .py Agent Environment Figure 1: RE-Bench is a collection of seven hand-crafted environments intended to test the AI R&D capabilities of current AI systems. Humans and AI agents are tested under the same conditions. For each task, the agent (either human or AI) is given a starting solution, access to a machine with 1-6 H100 GPUs, and a way to score their progress. 1 Introduction [[Large language models are increasingly capable of complex programming tasks and are already]] being used to accelerate AI research, from generating training data to serving as programming tools [1, 2, 3, 4, 5, 6]. As these capabilities grow, there is increasing concern about the potential for AI systems to fully automate frontier AI research and development (henceforth AI R&D) with minimal human involvement [7, 8, 9].2 Multiple AI developers and governments have identified the need for evaluations that can provide advance warning of thes",
+  "quote_in_source": "Large language models are increasingly capable of complex programming tasks and are already",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ }
+]

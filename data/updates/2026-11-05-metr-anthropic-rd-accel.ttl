@@ -1,0 +1,755 @@
+@prefix ag: <https://amirks.eu/ns/argraph#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://amirks.eu/data/thesis#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# Update to data/thesis.ttl: METR, "Independent Assessment of AI R&D Acceleration at Anthropic in
+# October 2026", published 5 November 2026 (page update log: 25 November 2026).
+# Held out of the base on purpose (docs/source-notes.md) and added here as new evidence.
+# Applied on top of the base graph; it adds triples and never changes the base file.
+# Every item is ag:Proposed. Analysis and choices: docs/live-update.md.
+#
+# What the source measures: an index of benchmark scores (AECI, Anthropic's version of the Epoch
+# Capabilities Index) for one lab's models, internal ones included, fitted with one breakpoint
+# (7 October 2025): 1.9 times the earlier rate, 95% interval 1.5 to 2.8, 1.1 to 2.9 across link
+# functions. The rest is judgement: attribution to AI (about 80%), no bottleneck in 12 months.
+# Who measured: four METR authors (2.5 full-time equivalents), unpaid, on data and documents that
+# Anthropic chose to share, mostly through two staff, with Claude used in most of the analysis.
+# Anthropic could redact any non-public information and redacted a majority of the evidence METR
+# found most informative, including its forecast for a future model.
+#
+# How it enters: a new, direct line of support for the main claim that does not depend on full
+# automation. It does not answer a10: the expert forecasts in L3 stay conditional and undated.
+# The new line faces five objections. Three have a reply from the same report (one lab, well-specified
+# tasks, attribution); the fourth, persistence until 2030, has one too. The fifth, that the report's
+# baseline (the lab's own March 2024 to October 2025 rate) is not the 2020 to 2024 trend the claim
+# names, has no reply in any source, so the new line is defeated. Redaction is a modelling choice,
+# stated in ex:redactionChoice with its alternative encoding. One more argument goes to the reply on
+# compute bottlenecks (a4) and changes no status there.
+
+
+########## New line of support for the main claim: a measured acceleration at one lab ##########
+
+ex:measuredDoubling a ag:DefeasibleInference ;
+    rdfs:label "One lab's progress, measured at about twice its earlier rate and mostly due to AI, shows the doubling." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:main ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m01, ex:m02, ex:m03, ex:m04 ;
+    ag:rationale "The only direct measurement in the base of a change in the rate of capability progress. It does not rest on full automation: the assessors were told the acceleration comes mainly from AI assistance. Its limits are encoded as five objections: one lab, not the frontier; scores on well-specified tasks; attribution to AI; a baseline that is the lab's own March 2024 to October 2025 rate, not the 2020 to 2024 trend the claim names; and a rate measured for one year that the claim needs until 2030. The stated range of 1.3 to 3 times puts the central estimate on the claim's threshold. Redaction is not encoded as an objection; that choice and its effect are recorded in the curator note on this line." ;
+    ag:scheme ex:measuredCase4 .
+
+ex:m01 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m01Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: As of October 2026, Anthropic is likely improving the capabilities of their models on well-specified tasks at around twice the rate they did between March 2024 and October 2025." .
+
+ex:m01Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Executive summary, first conclusion on risk" ;
+    ag:quote "As of October 2026, Anthropic is likely improving the capabilities of their models on well-specified tasks at around twice the rate they did between March 2024 and October 2025." .
+
+ex:m02 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m02Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We guess that a majority (perhaps ≈80%) of the current (October 2026) acceleration is due to AI." .
+
+ex:m02Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Our subjective conclusions on risk, Attribution to AI" ;
+    ag:quote "We guess that a majority (perhaps ≈80%) of the current (October 2026) acceleration is due to AI." .
+
+ex:m03 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:SelfReport ;
+    ag:fromPassage ex:m03Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We were told that R&D is accelerated primarily via AI assistance rather than fully autonomous contributions" .
+
+ex:m03Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Executive summary, third key finding" ;
+    ag:quote "We were told that R&D is accelerated primarily via AI assistance rather than fully autonomous contributions" .
+
+ex:m04 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m04Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We are confident that the acceleration was not due to an acceleration in the scaling of training compute." .
+
+ex:m04Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Executive summary, second key finding (supporting evidence redacted)" ;
+    ag:quote "We are confident that the acceleration was not due to an acceleration in the scaling of training compute." .
+
+
+########## Objection 1 and reply: is one lab's rate the frontier's? ##########
+
+ex:a11 a ag:Conflict ;
+    ag:title "One lab's rate may not be the frontier's" ;
+    ag:settledBy "The same acceleration analysis run on all frontier labs' models, with internal models dated the same way." ;
+    ag:watch "Epoch Capabilities Index (Epoch AI): one capability score for models from all labs over time. Its data files are updated as new models and benchmark results come in (last on 6 December 2026). It covers released models only, so it shows whether the frontier as a whole sped up after late 2025, not what happens inside one lab." ;
+    ag:watchUrl "https://epoch.ai/eci"^^xsd:anyURI ;
+    ag:comment "CQ for a generalisation from one case: is one lab representative of the frontier the main claim is about? (The comparison with the claim's own baseline is a separate question, raised by the next objection on this line.)" ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:measuredDoubling ;
+    ag:conflicting ex:frontierGap ;
+    ag:raisesQuestion ex:cqExample2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:frontierGap a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The main claim is about the frontier. The report's own frontier-wide comparison gives a lower figure, and one of its two readings puts it at 1.4 times." ;
+    ag:text "Measured against all frontier models, the acceleration is below a doubling: the one-lab figure is inflated by that lab's slow progress before late 2025." .
+
+ex:frontierComparison a ag:DefeasibleInference ;
+    rdfs:label "With all frontier models in the fit the measured acceleration is lower, and on one reading the lab's earlier progress was understated, giving 1.4 times." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:frontierGap ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m05, ex:m06 ;
+    ag:rationale "The authors offer this as the first of two readings and do not choose between them." ;
+    ag:scheme ex:unrepresentativeSample2 .
+
+ex:m05 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:m05Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: If we take our main AECI results and plot all frontier models instead of just Anthropic models, we estimate a lower degree of acceleration." .
+
+ex:m05Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Appendix, Benchmark scores (AECI), Robustness: AECI shows less acceleration when we include non-Anthropic models" ;
+    ag:quote "If we take our main AECI results and plot all frontier models instead of just Anthropic models, we estimate a lower degree of acceleration." .
+
+ex:m06 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:m06Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: [first of two readings] Anthropic models were subfrontier in 2025, so Anthropic’s historical progress up to 2025 was understated. Therefore, the 1.9x acceleration numbers in the rest of the report are overstated, and 1.4x is more accurate." .
+
+ex:m06Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Appendix, Benchmark scores (AECI), same robustness section, first interpretation" ;
+    ag:quote "Anthropic models were subfrontier in 2025, so Anthropic’s historical progress up to 2025 was understated. Therefore, the 1.9x acceleration numbers in the rest of the report are overstated, and 1.4x is more accurate." .
+
+ex:a12 a ag:Conflict ;
+    ag:title "The one-lab figure may be the better estimate" ;
+    ag:settledBy "The same estimate as above; the objection and the reply read one comparison two ways." ;
+    ag:watch "Epoch Capabilities Index (Epoch AI): one capability score for models from all labs over time. Its data files are updated as new models and benchmark results come in (last on 6 December 2026). It covers released models only, so it shows whether the frontier as a whole sped up after late 2025, not what happens inside one lab." ;
+    ag:watchUrl "https://epoch.ai/eci"^^xsd:anyURI ;
+    ag:comment "CQ for the objection: which reading of the frontier-wide comparison is right? The authors give both and choose neither, so no preference is set." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:frontierGap ;
+    ag:conflicting ex:oneLabReply ;
+    ag:raisesQuestion ex:cqSample2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:oneLabReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The second reading in the same section of the report." ;
+    ag:text "The one-lab figure of about 1.9 times is closer to the frontier's acceleration; the frontier-wide figure is held down by other labs' earlier models scoring high on benchmarks they were tuned to." .
+
+ex:otherReading a ag:DefeasibleInference ;
+    rdfs:label "On the second reading, other labs' earlier models were more fitted to benchmarks, so the frontier-wide figure is understated." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:oneLabReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m07 ;
+    ag:rationale "A conditional reading, as is the objection's. Neither is backed by a measurement of how much each lab's models were tuned to benchmarks." ;
+    ag:scheme ex:evidenceToHypothesis1 .
+
+ex:m07 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:m07Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: [second of two readings: if Anthropic models are less benchmark-optimized than others,] the 1.4x acceleration in the graph above is understated and the 1.9x we quote elsewhere is closer to accurate" .
+
+ex:m07Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Appendix, Benchmark scores (AECI), same robustness section, second interpretation" ;
+    ag:quote "the 1.4x acceleration in the graph above is understated and the 1.9x we quote elsewhere is closer to accurate" .
+
+
+########## Objection 2 and reply: is a benchmark index the capability the claim is about? ##########
+
+ex:a13 a ag:Conflict ;
+    ag:title "Well-specified tasks may overstate the acceleration" ;
+    ag:settledBy "Acceleration measured on hard-to-grade, open-ended research tasks over the same period." ;
+    ag:watch "Epoch Automation Reports (Epoch AI): human-graded scores on open-ended tasks from Epoch's own work, with results added as new models are released. Over several model generations it would show whether messy work speeds up as fast as benchmark scores. The tasks are not frontier-lab research." ;
+    ag:watchUrl "https://epoch.ai/benchmarks/epoch-automation-reports"^^xsd:anyURI ;
+    ag:comment "CQ for an extrapolation: is the quantity measured, scores on well-specified and easily graded tasks, the one the conclusion is about, frontier capability?" ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:measuredDoubling ;
+    ag:conflicting ex:cleanTasks ;
+    ag:raisesQuestion ex:cqMeasuredQuantity ;
+    ag:curationStatus ag:Proposed .
+
+ex:cleanTasks a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored from the report's own list of ways it may overestimate. Epoch's report (update of 8 October 2026) says the same of benchmarks in general; adding it as a second argument would change no status." ;
+    ag:text "The measured acceleration overstates the acceleration of capability in general, because it was measured on well-specified tasks that are easy to grade, which may have grown faster than messier work." .
+
+ex:cleanTaskLimit a ag:DefeasibleInference ;
+    rdfs:label "Most of the evidence measures well-specified, easily graded tasks; if those grew faster than messy ones, the acceleration is overstated." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:cleanTasks ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m08, ex:m09 ;
+    ag:rationale "The authors list this under ways they may overestimate. It is a conditional, not a finding: they did not measure growth on messy tasks." ;
+    ag:scheme ex:quantityMismatch2 .
+
+ex:m08 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:m08Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Much of the evidence we looked at measures performance on well-specified tasks that are easy to grade automatically or with a language model." .
+
+ex:m08Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Limitations, Acceleration could be lower than this report estimates" ;
+    ag:quote "Much of the evidence we looked at measures performance on well-specified tasks that are easy to grade automatically or with a language model." .
+
+ex:m09 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:AuthorSpeculation ;
+    ag:fromPassage ex:m09Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: If recent models have been growing more quickly on “clean” tasks than on “messy” tasks (relative to historical relative growth rates), then we may be overstating the acceleration in real-world impact." .
+
+ex:m09Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Limitations, Acceleration could be lower than this report estimates" ;
+    ag:quote "If recent models have been growing more quickly on “clean” tasks than on “messy” tasks (relative to historical relative growth rates), then we may be overstating the acceleration in real-world impact." .
+
+ex:a14 a ag:Conflict ;
+    ag:title "Benchmarks may understate real-world gains" ;
+    ag:settledBy "The same measurement as above; the report argues both directions from one gap in its data." ;
+    ag:watch "Epoch Automation Reports (Epoch AI): human-graded scores on open-ended tasks from Epoch's own work, with results added as new models are released. Over several model generations it would show whether messy work speeds up as fast as benchmark scores. The tasks are not frontier-lab research." ;
+    ag:watchUrl "https://epoch.ai/benchmarks/epoch-automation-reports"^^xsd:anyURI ;
+    ag:comment "CQ for the objection: does a benchmark index overstate or understate real-world gains? The same limitations section argues both, so no preference is set." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:cleanTasks ;
+    ag:conflicting ex:understateReply ;
+    ag:raisesQuestion ex:cqMismatch1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:understateReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored from the report's own list of ways it may underestimate." ;
+    ag:text "The benchmark index does not overstate the acceleration of capability: real-world impact can jump when capability thresholds are crossed, so the index may understate it." .
+
+ex:thresholdImpact a ag:DefeasibleInference ;
+    rdfs:label "Math benchmark scores did not accelerate much while long-open math problems were solved; impact can follow thresholds that models pass suddenly." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:understateReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m10, ex:m11 ;
+    ag:rationale "One example from mathematics and a stated possibility. The authors call their data on how benchmark scores relate to real-world impact sparse." ;
+    ag:scheme ex:evidenceToHypothesis2 .
+
+ex:m10 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    ag:fromPassage ex:m10Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: ECI scores on math have not accelerated substantially, but we are now seeing the resolution of Millennium Prize Problems that have evaded decades of human effort." .
+
+ex:m10Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Limitations, Acceleration could be higher than this report estimates" ;
+    ag:quote "ECI scores on math have not accelerated substantially, but we are now seeing the resolution of Millennium Prize Problems that have evaded decades of human effort." .
+
+ex:m11 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:AuthorSpeculation ;
+    ag:fromPassage ex:m11Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Real-world impacts may be downstream of capability thresholds that models suddenly pass, leading to sudden impacts that are hard to predict." .
+
+ex:m11Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Limitations, Acceleration could be higher than this report estimates" ;
+    ag:quote "Real-world impacts may be downstream of capability thresholds that models suddenly pass, leading to sudden impacts that are hard to predict." .
+
+
+########## Objection 3 and reply: is the acceleration due to AI? ##########
+
+ex:a15 a ag:Conflict ;
+    ag:title "The share due to AI is not established" ;
+    ag:settledBy "A published breakdown of the acceleration into AI use, hiring, compute and data, with the data behind it." ;
+    ag:watch "Anthropic's Risk Reports, section on risks from automated R&D, each reviewed by METR (Anthropic, published in February and August 2026): the lab states whether its 2x acceleration threshold was crossed and how much of the acceleration it puts down to AI. One lab, and partly redacted." ;
+    ag:watchUrl "https://www.anthropic.com/responsible-scaling-policy"^^xsd:anyURI ;
+    ag:comment "CQ for cause to effect: is the acceleration caused by AI systems doing research, as the main claim requires, or by other factors?" ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:measuredDoubling ;
+    ag:conflicting ex:attributionOpen ;
+    ag:raisesQuestion ex:cqMeasuredCause ;
+    ag:curationStatus ag:Proposed .
+
+ex:attributionOpen a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The main claim needs the doubling to come from AI systems doing research. Beyond ruling out training compute, the report says no consensus and no decisive evidence." ;
+    ag:text "The share of the acceleration caused by AI is not established: the lab's own staff disagree, the evidence is not decisive, and non-AI factors drove part of it." .
+
+ex:noConsensus a ag:DefeasibleInference ;
+    rdfs:label "Staff did not agree on the causes, the assessors found no decisive evidence, and non-AI factors likely shaped the late-2025 acceleration." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:attributionOpen ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m12, ex:m13 ;
+    ag:rationale "Both premises are the assessors' own statements. The details of the non-AI factors were redacted." ;
+    ag:scheme ex:evidenceToHypothesis2 .
+
+ex:m12 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m12Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: [beyond ruling out training compute,] there was not a consensus among Anthropic’s own staff and we did not find decisive evidence." .
+
+ex:m12Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Our subjective conclusions on risk, Attribution to AI" ;
+    ag:quote "Beyond that, there was not a consensus among Anthropic’s own staff and we did not find decisive evidence." .
+
+ex:m13 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m13Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: The acceleration in late 2025 was likely influenced by non-AI factors." .
+
+ex:m13Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Our subjective conclusions on risk, Attribution to AI" ;
+    ag:quote "The acceleration in late 2025 was likely influenced by non-AI factors." .
+
+ex:a16 a ag:Conflict ;
+    ag:title "AI may explain most of the sustained acceleration" ;
+    ag:settledBy "The same breakdown as above; the objection and the reply weigh one body of partly redacted evidence." ;
+    ag:watch "Anthropic's Risk Reports, section on risks from automated R&D, each reviewed by METR (Anthropic, published in February and August 2026): the lab states whether its 2x acceleration threshold was crossed and how much of the acceleration it puts down to AI. One lab, and partly redacted." ;
+    ag:watchUrl "https://www.anthropic.com/responsible-scaling-policy"^^xsd:anyURI ;
+    ag:comment "CQ for the objection: do the other factors explain the sustained acceleration? The assessors judge not, with substantial uncertainty, so no preference is set." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:attributionOpen ;
+    ag:conflicting ex:aiMostReply ;
+    ag:raisesQuestion ex:cqEvidence3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:aiMostReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The assessors' overall judgement, given with substantial uncertainty." ;
+    ag:text "Most of the sustained acceleration is caused by AI: its contribution has grown, and the other factors examined do not explain it." .
+
+ex:aiGrowing a ag:DefeasibleInference ;
+    rdfs:label "The assessors judge that AI's contribution has grown and that the other factors they examined do not explain the sustained acceleration." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:aiMostReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m02, ex:m14 ;
+    ag:rationale "Critical question of expert opinion that applies: is the assertion backed by evidence the reader can check? Here mostly not: the detailed estimates of AI's contribution were redacted." ;
+    ag:scheme ex:expertOpinion2 .
+
+ex:m14 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m14Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We believe AI’s contribution has grown relatively more important over time, and do not think the other factors we investigated would explain the sustained acceleration." .
+
+ex:m14Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Our subjective conclusions on risk, Attribution to AI" ;
+    ag:quote "We believe AI’s contribution has grown relatively more important over time, and do not think the other factors we investigated would explain the sustained acceleration." .
+
+
+########## Objection 4, unanswered: the baseline is not the one the claim names ##########
+
+ex:a17 a ag:Conflict ;
+    ag:title "The lab's earlier rate is not the 2020 to 2024 trend" ;
+    ag:settledBy "The lab's rate after October 2025 compared with the frontier's 2020 to 2024 trend on one index, or the lab's own 2020 to 2024 rate on the same index." ;
+    ag:watch "Epoch Capabilities Index (Epoch AI): one capability score for models from all labs over time. Its data files are updated as new models and benchmark results come in (last on 6 December 2026). It covers released models only, so it shows whether the frontier as a whole sped up after late 2025, not what happens inside one lab." ;
+    ag:watchUrl "https://epoch.ai/eci"^^xsd:anyURI ;
+    ag:comment "CQ for a generalisation from one measured case: is the measurement compared with the baseline the conclusion names? The report compares the lab with its own rate from March 2024 to October 2025; the main claim compares with the 2020 to 2024 trend." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:measuredDoubling ;
+    ag:conflicting ex:baselineGap ;
+    ag:raisesQuestion ex:cqMeasuredBaseline ;
+    ag:curationStatus ag:Proposed .
+
+ex:baselineGap a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The main claim names the 2020 to 2024 trend as its comparator; the report's historical rate is the lab's own rate before a breakpoint it detected in October 2025, and the report warns that a low earlier rate would overstate the ratio. No source in the base relates the two baselines, so the objection has no reply. The time-horizon trend (doubling about every seven months since 2019, possibly faster since 2024) is not a reply: it is frontier-wide and on another index, and the same report says the lab's earlier rate was below the frontier's, so the direction of the gap is unknown." ;
+    ag:text "The measured ratio compares the lab with its own rate from March 2024 to October 2025, not with the 2020 to 2024 trend the main claim names, and no source in the base relates the two." .
+
+ex:baselineMismatch a ag:DefeasibleInference ;
+    rdfs:label "The report's baseline is the lab's rate before a breakpoint detected in October 2025, and the report says a low earlier rate would overstate the ratio; the claim's baseline is 2020 to 2024." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:baselineGap ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m01, ex:m16, ex:m17 ;
+    ag:rationale "The report states its comparison window and how it defines the historical rate; the claim's comparator comes from the question. The objection asks for a link between the two that no source gives." ;
+    ag:scheme ex:baselineMismatch3 .
+
+ex:m16 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:m16Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Historical growth rate: the growth rate prior to a detected trend change." .
+
+ex:m16Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Appendices, Methodology, the three growth rates" ;
+    ag:quote "Historical growth rate: the growth rate prior to a detected trend change." .
+
+ex:m17 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:AuthorSpeculation ;
+    ag:fromPassage ex:m17Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Our acceleration numbers could be overstated if the historical rate of growth was unusually low." .
+
+ex:m17Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Limitations, Acceleration could be lower than this report estimates, third point" ;
+    ag:quote "Our acceleration numbers could be overstated if the historical rate of growth was unusually low." .
+
+
+########## Objection 5 and reply: does the rate last until 2030? ##########
+
+ex:a18 a ag:Conflict ;
+    ag:title "The measured rate may not last until 2030" ;
+    ag:settledBy "The same acceleration measured again over later periods, through 2027 and beyond, with the same method." ;
+    ag:watch "Anthropic's Risk Reports, section on risks from automated R&D, each reviewed by METR (Anthropic, published in February and August 2026): the lab states whether its 2x acceleration threshold was crossed and how much of the acceleration it puts down to AI. One lab, and partly redacted." ;
+    ag:watchUrl "https://www.anthropic.com/responsible-scaling-policy"^^xsd:anyURI ;
+    ag:comment "CQ for a generalisation from one measured case: does the measured change hold over the period the conclusion covers? The report fits one breakpoint, measures about one year after it and looks 12 months ahead; the main claim runs to 2030." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:measuredDoubling ;
+    ag:conflicting ex:durationGap ;
+    ag:raisesQuestion ex:cqMeasuredDuration ;
+    ag:curationStatus ag:Proposed .
+
+ex:durationGap a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The main claim is read as needing the doubled rate in place by 2030, so a doubling reached in 2026 counts only if it lasts. The report's own horizon for bottlenecks is 12 months, and it says that sustaining a growth rate needs inputs that keep growing." ;
+    ag:text "The doubled rate is measured for about one year and the report looks 12 months ahead; the main claim needs it to hold until 2030, and sustaining it needs inputs that keep growing." .
+
+ex:durationLimit a ag:DefeasibleInference ;
+    rdfs:label "No bottleneck is visible for the next 12 months, and a sustained growth rate needs sustained growth in inputs; nothing in the report covers 2027 to 2030." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:durationGap ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m15, ex:m18 ;
+    ag:rationale "The first premise also supports the reply on compute bottlenecks; here only its horizon, 12 months, is used." ;
+    ag:scheme ex:durationLimit2 .
+
+ex:m18 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:m18Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Sustaining a particular growth rate in outputs like model capabilities generally requires a similarly sustained growth in inputs like labor and/or labor productivity to overcome diminishing returns." .
+
+ex:m18Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Key findings, Interviews and surveys are consistent with AI usage driving this doubling, note after the self-reported uplift data" ;
+    ag:quote "Sustaining a particular growth rate in outputs like model capabilities generally requires a similarly sustained growth in inputs like labor and/or labor productivity to overcome diminishing returns." .
+
+ex:a19 a ag:Conflict ;
+    ag:title "The change looks lasting, not one-off" ;
+    ag:settledBy "The same measurement as above; the objection and the reply read one year of data two ways." ;
+    ag:watch "Anthropic's Risk Reports, section on risks from automated R&D, each reviewed by METR (Anthropic, published in February and August 2026): the lab states whether its 2x acceleration threshold was crossed and how much of the acceleration it puts down to AI. One lab, and partly redacted." ;
+    ag:watchUrl "https://www.anthropic.com/responsible-scaling-policy"^^xsd:anyURI ;
+    ag:comment "CQ for the objection: is there evidence that the change lasts rather than being one-off? The report says new models favour a permanent slope change and that redacted evidence supports sustained acceleration, so no preference is set." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:durationGap ;
+    ag:conflicting ex:lastingReply ;
+    ag:raisesQuestion ex:cqDurationEvidence ;
+    ag:curationStatus ag:Proposed .
+
+ex:lastingReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored from the report. It answers whether the change is lasting, not whether it lasts until 2030; half of its support is redacted evidence the reader cannot check." ;
+    ag:text "The acceleration is a lasting change in trend, not a one-time jump, so it does not need new inputs to show up again each year." .
+
+ex:trendChange a ag:DefeasibleInference ;
+    rdfs:label "New internal models fit a permanent slope change better than a one-time jump, and redacted evidence supports sustained acceleration." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:lastingReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m19, ex:m20 ;
+    ag:rationale "The first premise rests on the benchmark index for a few recent models; the second on evidence that was redacted." ;
+    ag:scheme ex:evidenceToHypothesis2 .
+
+ex:m19 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m19Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: New internal models make a permanent slope change look more plausible than a one-time jump at Mythos Preview." .
+
+ex:m19Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Appendix, Benchmark scores (AECI), heading after the robustness section on non-Anthropic models" ;
+    ag:quote "New internal models make a permanent slope change look more plausible than a one-time jump at Mythos Preview." .
+
+ex:m20 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m20Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Additional redacted evidence was sometimes hard to interpret, but supports sustained and potentially increasing acceleration." .
+
+ex:m20Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Key findings, heading of the last finding (supporting evidence redacted)" ;
+    ag:quote "Additional redacted evidence was sometimes hard to interpret, but supports sustained and potentially increasing acceleration." .
+
+
+########## A modelling choice stated: redaction is not encoded as an objection ##########
+
+ex:redactionChoice a ag:CuratorNote ;
+    prov:wasAttributedTo ex:curator ;
+    ag:about ex:measuredDoubling ;
+    ag:noteKind ag:ModellingChoice ;
+    ag:title "Redaction is not encoded as an objection" ;
+    ag:body "Most of the evidence the assessors found most informative was redacted, so the reader has to rely on their judgement. I did not encode that as an objection to this line: redaction makes the judgement uncheckable, but it is not a reason that the measured acceleration is false, and the benchmark index, the one measurement, is the least redacted part. The alternative encoding, an unanswered objection that discounts redacted evidence, is kept in a separate file, and every build computes what it would change." ;
+    ag:cites ex:redactionPassage, ex:relyPassage ;
+    ag:alternative "variants/2026-11-05-metr-redaction-as-objection.ttl" ;
+    ag:curationStatus ag:Proposed .
+
+ex:redactionPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Redaction summary, before the executive summary" ;
+    ag:quote "Anthropic redacted a majority of the evidence we found most informative for these conclusions." .
+
+ex:relyPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Redaction summary, second paragraph" ;
+    ag:quote "As a consequence, the public has to rely on METR’s judgment much more than would be ideal, given the weight of the questions answered here." .
+
+########## Step 2: one more argument for the reply on compute bottlenecks (no status changes) ##########
+
+ex:noBottleneckSeen a ag:DefeasibleInference ;
+    rdfs:label "At one lab, the assessors saw no evidence of a significant bottleneck in experiment compute, training compute, algorithms or data for the next 12 months." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:computeReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:m15 ;
+    ag:rationale "Absence of evidence over 12 months at one lab, not a measurement of substitution. The authors say their view of bottlenecks changed several times and the analysis of specific bottlenecks was redacted. One interviewee in the same report says the work is now bottlenecked on ideas and compute. The conflict with the bottleneck objection keeps no preference, so this argument changes no status." ;
+    ag:scheme ex:lackOfEvidence1 .
+
+ex:m15 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:m15Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We did not see evidence for significant bottlenecks which would prevent further capabilities progress due to limits on algorithmic progress, training compute, experiment compute, or data in the next 12 months." .
+
+ex:m15Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Executive summary, fourth key finding" ;
+    ag:quote "We did not see evidence for significant bottlenecks which would prevent further capabilities progress due to limits on algorithmic progress, training compute, experiment compute, or data in the next 12 months." .
+
+
+########## Schemes added by this update ##########
+
+ex:measuredCase4 a ag:Scheme ;
+    rdfs:label "argument from example (generalisation from one measured case)" ;
+    ag:criticalQuestion ex:cqExample2, ex:cqMeasuredQuantity, ex:cqMeasuredCause, ex:cqMeasuredBaseline, ex:cqMeasuredDuration ;
+    ag:arity 4 ;
+    ag:curationStatus ag:Proposed .
+
+ex:unrepresentativeSample2 a ag:Scheme ;
+    rdfs:label "objection from an unrepresentative sample (a critical question of argument from example)" ;
+    ag:criticalQuestion ex:cqSample1, ex:cqSample2 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:quantityMismatch2 a ag:Scheme ;
+    rdfs:label "objection that the measured quantity is not the one concluded about (a critical question of extrapolation, not a Walton scheme)" ;
+    ag:criticalQuestion ex:cqMismatch1 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:lackOfEvidence1 a ag:Scheme ;
+    rdfs:label "argument from lack of evidence (Walton's argument from ignorance)" ;
+    ag:criticalQuestion ex:cqIgnorance1, ex:cqIgnorance2 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+
+ex:baselineMismatch3 a ag:Scheme ;
+    rdfs:label "objection that the measured baseline is not the one the conclusion names (a critical question of argument from example, not a Walton scheme)" ;
+    ag:criticalQuestion ex:cqBaselineSource ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:durationLimit2 a ag:Scheme ;
+    rdfs:label "objection that a measured change may not last over the period concluded about (a critical question of argument from example, not a Walton scheme)" ;
+    ag:criticalQuestion ex:cqDurationEvidence ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:cqMeasuredQuantity a ag:CriticalQuestion ;
+    ag:question "Is the quantity measured the one the conclusion is about?" ;
+    ag:questionOrigin "curator, adapted from the critical questions of argument from example in Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqMeasuredCause a ag:CriticalQuestion ;
+    ag:question "Is the cause of the measured change the one the conclusion names?" ;
+    ag:questionOrigin "curator, adapted from the critical questions of argument from example in Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqMeasuredBaseline a ag:CriticalQuestion ;
+    ag:question "Is the measurement compared with the baseline the conclusion names?" ;
+    ag:questionOrigin "curator, adapted from the critical questions of argument from example in Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqMeasuredDuration a ag:CriticalQuestion ;
+    ag:question "Does the measured change hold over the period the conclusion covers?" ;
+    ag:questionOrigin "curator, adapted from the critical questions of argument from example in Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqMismatch1 a ag:CriticalQuestion ;
+    ag:question "Has the gap between the measured and the concluded quantity been measured, and in which direction?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqBaselineSource a ag:CriticalQuestion ;
+    ag:question "Does any source relate the measured baseline to the one the conclusion names?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqDurationEvidence a ag:CriticalQuestion ;
+    ag:question "Is there evidence that the change lasts rather than being one-off?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqIgnorance1 a ag:CriticalQuestion ;
+    ag:question "How thorough was the search?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqIgnorance2 a ag:CriticalQuestion ;
+    ag:question "Would the evidence have been found if it existed?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+
+########## Source and extraction ##########
+
+ex:metr-anthropic-rd-accel-2026-11 a ag:SourceDocument ;
+    dcterms:creator "Cunningham, Rush, Whitfill and Wijk (METR)" ;
+    dcterms:date "2026-11-05" ;
+    dcterms:source "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" ;
+    dcterms:title "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../../sources-raw/metr-anthropic-rd-accel-2026-11-refetch-2026-12-06.txt" ;
+    ag:sha256 "543a39a94679ff8d8983dcb65eac294f188c810248c32e2c87b44c94358aec89" ;
+    ag:version "2026-11-05, page update log 2026-11-25 (page text fetched 2026-12-06)" .
+
+ex:updateExtraction a ag:Extraction ;
+    rdfs:comment "Quotes added by the live update of 6 December 2026. Each was located in the refetched raw text by script and is written as the exact raw substring." ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Claude Opus 5.5, update pass, quotes located by script" ;
+    ag:promptId "thesis-update-v1" ;
+    ag:runId "2026-12-06-thesis-update" .

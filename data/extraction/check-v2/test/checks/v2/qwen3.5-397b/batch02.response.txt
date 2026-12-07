@@ -1,0 +1,97 @@
+
+
+{
+  "results": [
+    {
+      "id": "s04",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately paraphrases the quote and attribution found in the context."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote does not mention Dario Amodei, which is in the claim and surrounding text."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim provides evidence on the frequency and size of algorithmic gains, which supports the capability progress link."
+      }
+    },
+    {
+      "id": "s08",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately reflects the author's suspicion and the context defines mid-scale experiments as those at leading labs."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote does not specify 'leading labs', which is in the claim and surrounding context."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim discusses experiment scale sufficiency, not task speed-ups translating to throughput."
+      }
+    },
+    {
+      "id": "s10",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim combines the quote and the following sentence accurately to represent the authors' view."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the explanation about compute-independent advances being found with less compute, found in the following sentence."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim supports the link by affirming that algorithmic research drives capability progress independent of hardware."
+      }
+    },
+    {
+      "id": "s11",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately paraphrases the quote and attribution without changing strength or scope."
+      },
+      "quote_alone": {
+        "answer": "yes",
+        "reason": "The quote contains all the information needed to support the claim."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim bears on the link by specifying which types of advances drive timeline speed."
+      }
+    },
+    {
+      "id": "s27",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "overstatement"
+        ],
+        "reason": "The claim uses 'can' while the quote uses 'might', dropping a hedge."
+      },
+      "quote_alone": {
+        "answer": "yes",
+        "reason": "The quote contains the relevant text, though the claim paraphrased the modal verb."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim discusses human research methodology, not AI task speed-ups affecting throughput."
+      }
+    }
+  ]
+}

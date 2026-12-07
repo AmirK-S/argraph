@@ -1,0 +1,33 @@
+{
+ "source_id": "whitfill-wu-2025",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "whitfill-wu-2025.txt",
+ "raw_sha256": "e6c3fd69be50f8a486a0ee18ac7637bbd2c8c6e206713cda0f69c806fccc8438",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "825cc2e131a7d4124e2891f140cacce5f1650b3713e7d4c30c8416748124a618",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:41+00:00",
+  "ended": "2026-12-06T02:36:41+00:00",
+  "chunk": [
+   0,
+   1
+  ],
+  "chunk_chars": [
+   0,
+   29671
+  ],
+  "source_chars": 29671
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "fa56654df7b3fb77e163f904551f81e152066ac5aba57621d565ee9ff0cd6fd0",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

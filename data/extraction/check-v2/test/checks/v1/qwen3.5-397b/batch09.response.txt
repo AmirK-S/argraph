@@ -1,0 +1,15 @@
+
+
+{
+  "results": [
+    {
+      "id": "s29",
+      "verdict": "not_entailed",
+      "errors": [
+        "quantifier_drift",
+        "extrapolation"
+      ],
+      "explanation": "The claim generalizes 'Some developers' to 'developers' and adds the detail 'lean on AI's strengths' which is not in the quote."
+    }
+  ]
+}

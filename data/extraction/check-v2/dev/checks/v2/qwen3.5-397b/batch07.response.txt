@@ -1,0 +1,80 @@
+
+
+{
+  "results": [
+    {
+      "id": "s10",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject identifying the model and the end of the sentence specifying 'increases in compute capacity'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s11",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote does not specify that this conclusion is implied by 'The authors' model', starting instead with 'Therefore'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s14",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The claim explicitly links the bottleneck to 'research throughput' and 'faster cognitive work', which are link terms inferred from the text's 'binding bottleneck' and 'cognitive labor'."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote is a mid-sentence fragment missing the subject 'If progress', the word 'bottleneck', and the rest of the clause."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s23",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The claim interprets the parameter 'ϕ > 1' as 'ideas not getting harder to find', a definition not provided in the passage."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote relies on surrounding text for the condition 'σ < 1', the definition of 'this condition', and the authors' plausibility assessment."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim addresses the plausibility of an 'intelligence explosion', which is a higher threshold than the link's claim of 'doubling the rate', so ruling out the former does not weaken the latter."
+      }
+    }
+  ]
+}

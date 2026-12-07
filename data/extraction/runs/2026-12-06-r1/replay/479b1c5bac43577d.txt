@@ -1,0 +1,17 @@
+{"results": [
+{"id": "c00", "verdict": "entailed", "errors": [], "explanation": "The quote says frontier models perform reliably on well-defined tasks and fail on the open-ended aspects that prevent full automation, which is what the claim states."},
+{"id": "c01", "verdict": "entailed", "errors": [], "explanation": "The claim restates the quote that computer use was far more capable than the authors expected, with no change in strength or scope."},
+{"id": "c02", "verdict": "entailed", "errors": [], "explanation": "The quote states the authors removed a graphic design task since Fable 5.1 produced an Epoch-quality output, matching the claim's causal wording 'because'."},
+{"id": "c03", "verdict": "entailed", "errors": [], "explanation": "The quote 'We now largely automate this step in our own work' matches the claim, with 'this step' resolved to chart restyling in the preceding text."},
+{"id": "c04", "verdict": "entailed", "errors": [], "explanation": "The claim repeats the quote word for word: none of the frontier closed-weight models made factual errors in their data insights."},
+{"id": "c05", "verdict": "not_entailed", "errors": ["extrapolation"], "explanation": "The quote says 'These models consistently missed implicit conventions', but the claim adds 'despite ample reference material', which appears only in the neighbouring sentence and not in the quote."},
+{"id": "c06", "verdict": "entailed", "errors": [], "explanation": "The quote's 'Their research judgment was also weak' with the same struggles and flawed-setup findings is restated, with 'Their' resolved to the models under discussion."},
+{"id": "c07", "verdict": "entailed", "errors": [], "explanation": "The claim restates the quote: models can identify promising research directions but lack judgment to successfully follow through."},
+{"id": "c08", "verdict": "entailed", "errors": [], "explanation": "The claim matches the quote 'models sometimes recognize these mistakes, but treat the flawed results as key findings that drive the rest of the proposal'."},
+{"id": "c09", "verdict": "entailed", "errors": [], "explanation": "The quote 'We find that it cannot yet replace workers, at least not at Epoch' supports the claim that the authors conclude this, including the Epoch qualifier."},
+{"id": "c10", "verdict": "not_entailed", "errors": ["extrapolation"], "explanation": "The quote only says 'models often converge on similar ideas', while the claim adds that this 'may limit the diversity of research directions explored', an inference the quote does not make."},
+{"id": "c11", "verdict": "entailed", "errors": [], "explanation": "The claim restates the quote that existing benchmarks may overstate progress if a model has been optimized to score well on them, keeping the hedge 'may'."},
+{"id": "c12", "verdict": "entailed", "errors": [], "explanation": "The quote 'This capability gap is larger than existing benchmark scores suggest' matches the claim, with 'realistic open-ended tasks' taken from the referent in the surrounding text."},
+{"id": "c13", "verdict": "entailed", "errors": [], "explanation": "The claim restates the quote that the frontier is evolving rapidly but gaps remain in the more open-ended parts of work."},
+{"id": "c14", "verdict": "not_entailed", "errors": ["scope_loss", "extrapolation"], "explanation": "The quote's qualifier 'across all work tasks' is dropped, and the claim adds 'small, Epoch-specific task suite run once per model', which comes from the limitations section and not from the quote."}
+]}

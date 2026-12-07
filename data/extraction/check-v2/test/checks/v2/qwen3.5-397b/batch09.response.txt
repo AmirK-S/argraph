@@ -1,0 +1,24 @@
+
+
+{
+  "results": [
+    {
+      "id": "s29",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the source text in strength, attribution, and content."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "errors": [],
+        "reason": "The quote lacks the phrases 'developers using agentic AI' and 'lean on AI's strengths' found in the claim."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim evaluates the translation of time savings to value, which directly bears on research throughput."
+      }
+    }
+  ]
+}

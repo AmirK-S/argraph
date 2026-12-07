@@ -1,0 +1,29 @@
+
+
+{
+  "results": [
+    {
+      "id": "s26",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim matches the quote verbatim regarding the factors and their effects, with 'The authors expect' supported by the context 'In this paper, we proposed' and 'time horizon trend' resolved by the surrounding text."
+    },
+    {
+      "id": "s27",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds a specific comparison baseline ('than on the cleaner tasks in the suite') that is not explicitly stated in the quote, which only says performance is 'much lower' without defining what it is lower than."
+    },
+    {
+      "id": "s29",
+      "verdict": "not_entailed",
+      "errors": [
+        "scope_loss",
+        "quantifier_drift"
+      ],
+      "explanation": "The claim drops the limiting condition 'parts of tasks requiring' and changes the logical operator from 'or' in the quote to 'and' in the claim."
+    }
+  ]
+}

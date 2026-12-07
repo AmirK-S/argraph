@@ -1,0 +1,18 @@
+
+
+{
+  "results": [
+    {
+      "id": "s04",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately paraphrases the quote's assertion about value gains being a proxy for AI progress without changing meaning or attribution."
+    },
+    {
+      "id": "s15",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim correctly reflects the authors' statement about not knowing how to map respondent data to capability progress."
+    }
+  ]
+}

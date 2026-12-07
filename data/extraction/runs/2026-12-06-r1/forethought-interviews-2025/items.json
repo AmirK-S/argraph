@@ -1,0 +1,818 @@
+[
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 0,
+  "claim": "The five interviewed researchers estimated that the overall pace of AI progress might be between 2 and 20 times faster in the scenario with 900-fold more cognitive labor, while stressing high uncertainty.",
+  "quote": "The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario.",
+  "locator": "Executive Summary",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2086,
+   2183
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim attributes the 2 to 20 estimate to 'The five interviewed researchers', but the quote says only 'The overall pace of AI progress might be between 2 and 20 times faster' with no subject count.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "riments to run. AI cognitive labor could probably extract significantly more research insights out of limited compute. AI could increase efficiency by improving experimental design, high-level research directions, and project prioritization. Other strategies include running experiments at smaller scales, generating higher-quality synthetic data, or prioritizing algorithmic improvements that do not require large experiments (e.g., scaffolding). [[The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario.]] However, the researchers emphasized their high degree of uncertainty. Abundant AI labor might significantly improve experiment design and implementation. This includes eliminating subtle bugs, stopping experiments early, constantly monitoring and analyzing experiments, and making every experiment as informative and efficient as the best experiments are today. Some researchers thought this effect would be small, but others thought it could be ve",
+  "quote_in_source": "The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 1,
+  "claim": "Researchers expect compute for experiments to be a bottleneck, so that even with abundant cognitive labor AI progress would be limited by how long experiments take to run.",
+  "quote": "Even with abundant cognitive labor, AI progress would be constrained by the time needed for these experiments to run.",
+  "locator": "Executive Summary",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1534,
+   1651
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote states that even with abundant cognitive labor AI progress would be constrained by the time needed for experiments to run, which matches 'compute ... a bottleneck' and 'limited by how long experiments take to run'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "und the setting, we stipulated that each employee is replaced by 30 digital copies with the same skill set and the ability to think 30 times faster than a human. This represents a 900-fold increase in the cognitive labor that AI companies direct towards advancing AI capabilities. Our key takeaways are: Compute for experiments will likely be a bottleneck. Finding better algorithms often requires running computationally expensive ML experiments. [[Even with abundant cognitive labor, AI progress would be constrained by the time needed for these experiments to run.]] AI cognitive labor could probably extract significantly more research insights out of limited compute. AI could increase efficiency by improving experimental design, high-level research directions, and project prioritization. Other strategies include running experiments at smaller scales, generating higher-quality synthetic data, or prioritizing algorithmic improvements that do not require large experiments (e.g., scaffolding). The overall pac",
+  "quote_in_source": "Even with abundant cognitive labor, AI progress would be constrained by the time needed for these experiments to run.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 2,
+  "claim": "Researcher #3 estimated that 60 years of AI capabilities progress without automation would happen in 3 years with automation.",
+  "quote": "60 years of AI capabilities progress without automation happens in 3 years with automation",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   35134,
+   35224
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote gives '60 years of AI capabilities progress without automation happens in 3 years with automation', which matches the claim, and the context places it under Researcher #3.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "up Tweaks to optimizers: 2x speed-up Researcher #3: Speed-up of individual project: They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up (a project that took 8 months in real life would have taken 3 or 4 weeks in the thought experiment), but they said there is also a chance that the speed-up would be much faster (taking only 2 to 7 days instead). Pace of overall research over various timelines: [[60 years of AI capabilities progress without automation happens in 3 years with automation]] No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 4x speed-up Experiments done at smaller scales whenever possible: 10x speed-up Resources being better prioritized: 10x to 100x speed-up to the entire project, but very wide distribution of possibilities Researcher #4: Speed-up of individual project: 10x speed-up Pace of overall research over various timelines: 3 years of AI capabilities progress without aut",
+  "quote_in_source": "60 years of AI capabilities progress without automation happens in 3 years with automation",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 3,
+  "claim": "Researcher #1 estimated that 10 years of progress without automation would take 4 or 5 years with automation, roughly a 2x to 2.5x speed-up.",
+  "quote": "10 years of AI capabilities progress without automation happens in 4 or 5 years with automation",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   33592,
+   33687
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote gives '10 years ... happens in 4 or 5 years with automation' under Researcher #1, and 10 divided by 5 and by 4 gives the stated 2x to 2.5x range.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "o experiments have bugs\" would mean that the experiments are completed twice as fast in terms of time in the real world, but not necessarily that the overall project is completed twice as fast. Researcher #1: Speed-up of individual project: Thought experiment would cause major AI project to go 50% faster Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 2 years with automation [[10 years of AI capabilities progress without automation happens in 4 or 5 years with automation]] 30 years of AI capabilities progress without automation happens in 10 years with automation No experiments have bugs: 30% speed-up Better designed experiments: 15% speed-up Experiments done at smaller scales whenever possible: 5% speed-up Resources being better prioritized: 20% speed-up to the entire project Researcher #2: Speed-up of individual project: Thought experiment would cause a 2x to 10x speedup in major AI project Pace of overa",
+  "quote_in_source": "10 years of AI capabilities progress without automation happens in 4 or 5 years with automation",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 4,
+  "claim": "Researcher #4 estimated that 10 years of progress without automation would take 3 or 4 years with automation, while noting very wide uncertainty bars.",
+  "quote": "10 years of AI capabilities progress without automation happens in 3 or 4 years with automation",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   35725,
+   35820
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote gives '10 years ... happens in 3 or 4 years with automation' under Researcher #4, and the context says the researcher noted 'very wide bars'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Better designed experiments: 2x to 4x speed-up Experiments done at smaller scales whenever possible: 10x speed-up Resources being better prioritized: 10x to 100x speed-up to the entire project, but very wide distribution of possibilities Researcher #4: Speed-up of individual project: 10x speed-up Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 3/10 of a year with automation [[10 years of AI capabilities progress without automation happens in 3 or 4 years with automation]] Researcher noted that they had \"very wide bars\" with their estimates No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 5x speed-up Experiments done at smaller scales whenever possible: \"massively speeds things up\" Resources being better prioritized: \"Doesn't matter very much\" Researcher #5: Speed-up of individual project: Did not give a specific estimate Pace of overall research over various timelines:",
+  "quote_in_source": "10 years of AI capabilities progress without automation happens in 3 or 4 years with automation",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 5,
+  "claim": "Researcher #5 estimated that 10 years of progress without automation would take 1 or 2 years with automation.",
+  "quote": "10 years of AI capabilities progress without automation happens in 1 or 2 years with automation",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   36360,
+   36455
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote gives '10 years ... happens in 1 or 2 years with automation' under Researcher #5, which matches the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "r have bugs: 2x to 5x speed-up Better designed experiments: 2x to 5x speed-up Experiments done at smaller scales whenever possible: \"massively speeds things up\" Resources being better prioritized: \"Doesn't matter very much\" Researcher #5: Speed-up of individual project: Did not give a specific estimate Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 1 year with automation [[10 years of AI capabilities progress without automation happens in 1 or 2 years with automation]] No experiments ever have bugs: 5% speed-up Better designed experiments: 10% to 15% speed-up Experiments done at smaller scales whenever possible: 15% to 20% speed-up Resources being better prioritized: 5% speed-up to the entire project Citations Search Search for articles...",
+  "quote_in_source": "10 years of AI capabilities progress without automation happens in 1 or 2 years with automation",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 6,
+  "claim": "Researcher #1 thought the scenario would make a major AI project only 50% faster, a modest project-level speed-up.",
+  "quote": "Thought experiment would cause major AI project to go 50% faster",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   33385,
+   33449
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says only 'would cause major AI project to go 50% faster', so the claim's evaluative words 'only' and 'a modest project-level speed-up' are not in the quote.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "estimates given by each researcher. Unless otherwise specified, speed-ups from specific factors refer to the experimental parts of a project taking less time to complete. For instance, a 2x speedup from \"No experiments have bugs\" would mean that the experiments are completed twice as fast in terms of time in the real world, but not necessarily that the overall project is completed twice as fast. Researcher #1: Speed-up of individual project: [[Thought experiment would cause major AI project to go 50% faster]] Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 2 years with automation 10 years of AI capabilities progress without automation happens in 4 or 5 years with automation 30 years of AI capabilities progress without automation happens in 10 years with automation No experiments have bugs: 30% speed-up Better designed experiments: 15% speed-up Experiments done at smaller scales",
+  "quote_in_source": "Thought experiment would cause major AI project to go 50% faster",
+  "quote_flags": [
+   "truncated_at_line_break"
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 7,
+  "claim": "Researcher #4 estimated a 10x speed-up of an individual AI project in the scenario.",
+  "quote": "Speed-up of individual project: 10x speed-up",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   35532,
+   35576
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote 'Speed-up of individual project: 10x speed-up' sits under Researcher #4, matching 'a 10x speed-up of an individual AI project'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Pace of overall research over various timelines: 60 years of AI capabilities progress without automation happens in 3 years with automation No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 4x speed-up Experiments done at smaller scales whenever possible: 10x speed-up Resources being better prioritized: 10x to 100x speed-up to the entire project, but very wide distribution of possibilities Researcher #4: [[Speed-up of individual project: 10x speed-up]] Pace of overall research over various timelines: 3 years of AI capabilities progress without automation happens in 3/10 of a year with automation 10 years of AI capabilities progress without automation happens in 3 or 4 years with automation Researcher noted that they had \"very wide bars\" with their estimates No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 5x speed-up Experiments done at smaller scales w",
+  "quote_in_source": "Speed-up of individual project: 10x speed-up",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 8,
+  "claim": "Researcher #3 gave a conservative estimate of an 8x to 11x speed-up of an individual project, with a chance of a much larger one.",
+  "quote": "They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up",
+  "locator": "Compilation of Quantitative Estimates",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   34771,
+   34870
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says 'a conservative estimate was that the thought experiment would cause an 8x-11x speed-up', and the context adds the chance of a much faster speed-up.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "tter designed experiments: \"Less than fixing all bugs, but still a boost\" Experiments done at smaller scales whenever possible: \"I'd rank this above fixing all bugs\" Resources being better prioritized: \"About as significant as no bugs\" Other gains: Mixed-precision training: 2x speed-up Tweaks to architecture: 2x speed-up Tweaks to data curation: 2x speed-up Tweaks to optimizers: 2x speed-up Researcher #3: Speed-up of individual project: [[They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up]] (a project that took 8 months in real life would have taken 3 or 4 weeks in the thought experiment), but they said there is also a chance that the speed-up would be much faster (taking only 2 to 7 days instead). Pace of overall research over various timelines: 60 years of AI capabilities progress without automation happens in 3 years with automation No experiments ever have bugs: 2x to 5x speed-up Better designed experiments: 2x to 4x speed-u",
+  "quote_in_source": "They thought a conservative estimate was that the thought experiment would cause an 8x-11x speed-up",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 9,
+  "claim": "One researcher warned that scaling the number of AI researchers might not yield linear gains in research output because of coordination overhead.",
+  "quote": "It might not be the case that you get linear scaling, where more researchers means more research projects.",
+  "locator": "Interview Quotes",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   25999,
+   26105
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says 'It might not be the case that you get linear scaling', and the surrounding text gives the coordination overhead reason ('divide up the work', 'create more work for each other').",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ld still add very large amounts of value besides just speeding up the project. \"I do expect that the code would be very high quality with unit tests, for example, and very well documented, with readme files and everything. And they could maybe write a research log of all the experiments that have been tried: why some experiments were run, what was learned from the experiments, and so on.\" Scaling issues while there is abundant cognitive labor. \" [[It might not be the case that you get linear scaling, where more researchers means more research projects.]] Maybe it's just really hard to divide up the work between them or they just create more work for each other, like they're all having to review each other's pull requests for code, and just like in real-world organizations, this whole pace of development actually slows down the more engineers you add to a project.\" On improving efficiency through real-world data. \"I feel like the correct way to spend the cognition is going to be improving your a",
+  "quote_in_source": "It might not be the case that you get linear scaling, where more researchers means more research projects.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 10,
+  "claim": "One researcher hypothesized that after readily available advances are exploited, further algorithmic improvements would show diminishing returns without more compute.",
+  "quote": "further algorithmic improvements would yield diminishing returns without commensurate increases in computational power",
+  "locator": "Overall Pace of AI Capabilities Advancement",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   9831,
+   9949
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim says 'without more compute', but the quote says 'without commensurate increases in computational power', so the proportionality condition is dropped.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ic data. Combining these effects could lead to better utilization of existing compute. Overall Pace of AI Capabilities Advancement Researchers estimated that the overall pace of AI progress might be between 2 and 20 times faster in this scenario (over the discussed timeframes), although they emphasized their high degree of uncertainty. See more details in Appendix C. One researcher hypothesized that after exploiting readily available advances, [[further algorithmic improvements would yield diminishing returns without commensurate increases in computational power]] . However, the researcher mentioned that there could still be improvements to data, architectures, optimizers, loss functions, and different aspects of training. Another researcher thought that progress would speed up because there would probably be a paradigm shift, similar to the discovery of transformers, over the next 3-10 years, which would encourage exploratory work. Abundant cognitive labor would significantly accelerate the speed of this",
+  "quote_in_source": "further algorithmic improvements would yield diminishing returns without commensurate increases in computational power",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 11,
+  "claim": "As of the paper, AI systems could complete some AI R&D tasks but had not surpassed expert humans on 8-hour AI R&D coding tasks.",
+  "quote": "Currently, AI systems can complete some tasks related to AI R&D, but they have not surpassed expert human-level capabilities on 8-hour AI R&D coding tasks",
+  "locator": "Introduction",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3756,
+   3910
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "attribution_error"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote is followed by the citation '(Wijk et al., 2024)', so the finding belongs to cited work, yet the claim presents it as 'As of the paper'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "cution Elimination of subtle bugs Improved resource allocation Faster analysis of experimental results Rapid iteration on research ideas Table 1: A summary of our main takeaways. Introduction Recent advances in large language models (LLMs) have enabled novel ways for AI to accelerate the work of AI researchers. Coding copilots enable quick generation of short snippets of code, augmenting the work of software engineers (Ziegler et al., 2022). [[Currently, AI systems can complete some tasks related to AI R&D, but they have not surpassed expert human-level capabilities on 8-hour AI R&D coding tasks]] (Wijk et al., 2024). Capabilities related to accelerating AI R&D are an important consideration for accurately modeling AI capabilities progress. Some have suggested that AI automating a large fraction of AI research could result in rapid increases in AI capabilities (Davidson, 2023), potentially leading to an intelligence explosion (OpenAI, 2023). Such scenarios are highlighted as potentially dangerous in the safety frameworks of OpenAI (OpenA",
+  "quote_in_source": "Currently, AI systems can complete some tasks related to AI R&D, but they have not surpassed expert human-level capabilities on 8-hour AI R&D coding tasks",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 12,
+  "claim": "Because small-scale experiments are limited by coding time, significantly faster coding could allow many more cheap small experiments.",
+  "quote": "Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas.",
+  "locator": "Running Many Small Experiments",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   13003,
+   13117
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says 'if coding were significantly expedited, many more small experiments could inexpensively test research ideas', and the context states small experiments are 'typically constrained by coding time'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "her researcher claimed that experiments are probably on a power law distribution of value, and the proposed scenario might sample disproportionately from the higher end of the power law. Running Many Small Experiments Researchers noted that small-scale experiments are already standard practice in model training. These smaller experiments are typically constrained by coding time, both for the experiment itself and for implementing new features. [[Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas.]] A researcher explained that the value of many small experiments would be limited if the results did not translate to larger scales. The researcher emphasized that some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute (e.g. Generative Adversarial Networks). For example, Reinforcement Learning from Human Feedback may not improve GPT-2 or GPT-1, even though it works with GPT-3 or GPT-4",
+  "quote_in_source": "Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/13",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 13,
+  "claim": "A researcher cautioned that some techniques only work at larger scales, so many small experiments might not substitute for large ones.",
+  "quote": "some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute",
+  "locator": "Running Many Small Experiments",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   13282,
+   13398
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "overstatement",
+    "scope_loss"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says 'some techniques may be ineffective at smaller scales but effective ... with more compute', so the claim's 'only work at larger scales' drops 'may' and 'with more compute'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "standard practice in model training. These smaller experiments are typically constrained by coding time, both for the experiment itself and for implementing new features. Thus, if coding were significantly expedited, many more small experiments could inexpensively test research ideas. A researcher explained that the value of many small experiments would be limited if the results did not translate to larger scales. The researcher emphasized that [[some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute]] (e.g. Generative Adversarial Networks). For example, Reinforcement Learning from Human Feedback may not improve GPT-2 or GPT-1, even though it works with GPT-3 or GPT-4. This could be partially mitigated by carefully choosing the scale to obtain the maximum amount of information at the smallest scale possible. Better Allocation of Human and Compute Resources Opinions diverged on the potential for improved resource allocation. One perspective s",
+  "quote_in_source": "some techniques may be ineffective at smaller scales but effective when attempted at larger scales with more compute",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/forethought-interviews-2025/14",
+  "run_id": "2026-12-06-r1",
+  "source_id": "forethought-interviews-2025",
+  "index": 14,
+  "claim": "The authors say their interviewees are most representative of researchers expecting relatively quick AI progress over the next decade, so the estimates may be biased upward.",
+  "quote": "We think our interviewees’ views are most representative of researchers who expect AI progress to be relatively quick over the next decade.",
+  "locator": "Limitations",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   17874,
+   18013
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "725fb19ed6da94467ddf0ec296d06e80a77078bead7babe655aea97366a2f4ed",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    36737
+   ],
+   "source_chars": 36737
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says only that the interviewees' views are most representative of researchers expecting quick progress, and 'so the estimates may be biased upward' is an inference the quote does not make.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "56afbea0eafaec6e684a74c133be8ec9844784fd9e815118470b320f1e5fbf2d",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ompany would not be in a vacuum, and it would not be limited to using human-level AI for research purposes. Thus, the interactions between the AI company and the rest of society complicate the scenario. Limitations Small and biased sample of interviewees. We only interviewed five AI researchers who we contacted through our existing professional networks. We do not consider their views to perfectly rep- resent the broader AI research community. [[We think our interviewees' views are most representative of researchers who expect AI progress to be relatively quick over the next decade.]] Limitations with the hypothetical scenario. These include: Compute will not be constant over time: While the scenario assumed that the amount of compute will continue to increase at a similar rate, researchers suggested that large increases in available cognitive labor would likely be used to increase the amount of compute available and improve chip design. Furthermore, a researcher mentioned that these AI-powered researchers could use their a",
+  "quote_in_source": "We think our interviewees’ views are most representative of researchers who expect AI progress to be relatively quick over the next decade.",
+  "quote_flags": [],
+  "status": "flagged"
+ }
+]

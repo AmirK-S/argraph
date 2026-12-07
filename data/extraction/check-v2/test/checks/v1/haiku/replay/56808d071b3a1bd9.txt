@@ -1,0 +1,1 @@
+{"results": [{"id": "s29", "verdict": "not_entailed", "errors": ["quantifier_drift"], "explanation": "The claim's \"because developers using agentic AI shift to different types of tasks\" drops the source's \"Some developers told us\", so a shift that only some developers reported becomes a general fact about developers."}]}

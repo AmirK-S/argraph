@@ -1,0 +1,59 @@
+
+
+{
+  "results": [
+    {
+      "id": "s26",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject 'The authors' and the specific modifier 'time horizon' for 'trend'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s27",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "The claim specifies 'cleaner tasks' as the comparison baseline, which is not explicitly stated in the text."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject 'Current AI systems' and the comparator 'than on the cleaner tasks in the suite'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s29",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote only mentions tool use, lacking the claims about adapting to mistakes and logical reasoning/code generation, and the method (transcript review)."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    }
+  ]
+}

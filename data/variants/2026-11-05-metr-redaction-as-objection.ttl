@@ -1,0 +1,87 @@
+@prefix ag: <https://amirks.eu/ns/argraph#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://amirks.eu/data/thesis#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# Alternative encoding, NOT part of the published graph. It is the choice rejected in the curator note
+# ex:redactionChoice (data/updates/2026-11-05-metr-anthropic-rd-accel.ttl): a reader who discounts
+# redacted evidence completely adds an unanswered objection to the METR line. The site build solves
+# the graph with this file added and shows the difference next to the note. Applied on top of the base
+# graph and both update files; it only adds triples. Self-contained for verify-sources: the passages,
+# document and extraction below are identical to the ones in the METR update file.
+
+ex:aRedaction a ag:Conflict ;
+    ag:title "The decisive evidence was redacted" ;
+    ag:settledBy "Publication of the redacted evidence, or a second assessment with access to it." ;
+    ag:comment "CQ for a generalisation from one measured case: can the reader check the measurement and the attribution? Mostly not: the evidence the assessors found most informative was redacted." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:measuredDoubling ;
+    ag:conflicting ex:redactionGap ;
+    ag:curationStatus ag:Proposed .
+
+ex:redactionGap a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored, alternative encoding. It treats uncheckable evidence as no evidence." ;
+    ag:text "The measured acceleration and its attribution to AI cannot be checked by the reader, because most of the evidence behind them was redacted." .
+
+ex:redactionUncheckable a ag:DefeasibleInference ;
+    rdfs:label "Most of the most informative evidence was redacted, so the public has to rely on the assessors' judgement." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:redactionGap ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:mr1, ex:mr2 ;
+    ag:rationale "Both premises are the assessors' own statements about the redactions." ;
+    ag:scheme ex:evidenceToHypothesis2 .
+
+ex:mr1 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:redactionPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Anthropic redacted a majority of the evidence we found most informative for these conclusions." .
+
+ex:mr2 a ag:Proposition ;
+    prov:wasGeneratedBy ex:updateExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:relyPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: As a consequence, the public has to rely on METR’s judgment much more than would be ideal, given the weight of the questions answered here." .
+
+ex:redactionPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Redaction summary, before the executive summary" ;
+    ag:quote "Anthropic redacted a majority of the evidence we found most informative for these conclusions." .
+
+ex:relyPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-anthropic-rd-accel-2026-11 ;
+    ag:locator "Redaction summary, second paragraph" ;
+    ag:quote "As a consequence, the public has to rely on METR’s judgment much more than would be ideal, given the weight of the questions answered here." .
+
+ex:metr-anthropic-rd-accel-2026-11 a ag:SourceDocument ;
+    dcterms:creator "Cunningham, Rush, Whitfill and Wijk (METR)" ;
+    dcterms:date "2026-11-05" ;
+    dcterms:source "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" ;
+    dcterms:title "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../../sources-raw/metr-anthropic-rd-accel-2026-11-refetch-2026-12-06.txt" ;
+    ag:sha256 "543a39a94679ff8d8983dcb65eac294f188c810248c32e2c87b44c94358aec89" ;
+    ag:version "2026-11-05, page update log 2026-11-25 (page text fetched 2026-12-06)" .
+
+ex:updateExtraction a ag:Extraction ;
+    rdfs:comment "Quotes added by the live update of 6 December 2026. Each was located in the refetched raw text by script and is written as the exact raw substring." ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Claude Opus 5.5, update pass, quotes located by script" ;
+    ag:promptId "thesis-update-v1" ;
+    ag:runId "2026-12-06-thesis-update" .

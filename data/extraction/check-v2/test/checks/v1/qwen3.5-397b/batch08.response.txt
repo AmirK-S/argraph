@@ -1,0 +1,34 @@
+
+
+{
+  "results": [
+    {
+      "id": "s15",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately reflects the quote's content regarding the 3x speed change and the authors' expectation relative to value change."
+    },
+    {
+      "id": "s18",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds specific survey dates and sample size ('Feb-Apr 2026 survey of 349 technical workers') not present in the quote or provided context."
+    },
+    {
+      "id": "s23",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim matches the quote's figures, dates, and distinction between retrospective estimates and forecasts."
+    },
+    {
+      "id": "s24",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim includes the authors' assessment that evidence is weak, which appears in the surrounding context but not in the quote itself."
+    }
+  ]
+}

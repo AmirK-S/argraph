@@ -1,0 +1,809 @@
+[
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 0,
+  "claim": "METR's earlier study, using data from February to June 2025, found that AI tools caused a 20% slowdown in task completion among experienced open-source developers.",
+  "quote": "METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025.",
+  "locator": "unknown",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1415,
+   1603
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote states the 20% slowdown among experienced open-source developers and the February to June 2025 data window, matching the claim exactly.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Copy Link Citation BibTeX Citation × @misc{metr-2026-uplift-update, title = {We are Changing our Developer Productivity Experiment Design}, author = {Joel Becker, Nate Rush, Tom Cunningham, David Rein, Khalid Mahamud}, howpublished = {\\url{https://metr.org/blog/2026-02-24-uplift-update/}}, year = {2026}, month = {02}, } Copy [[METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025.]] To understand how AI is impacting developer productivity over time, we started a new experiment in August 2025 with a larger pool of developers using the latest AI tools. Unfortunately, given participant feedback and surveys, we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not",
+  "quote_in_source": "METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 1,
+  "claim": "METR believes its new experiment (started August 2025) gives an unreliable signal of the current productivity effect of AI tools, mainly because developers who do not want to work without AI are opting out, which likely biases the estimated speedup downwards.",
+  "quote": "we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI",
+  "locator": "unknown",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   1832,
+   2124
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'likely biases the estimated speedup downwards' is not in the quote; the downward bias wording comes from the surrounding sentence, not from the quoted text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Copy METR previously published a paper which found the use of AI tools caused a 20% slowdown in completing tasks among experienced open-source developers, using data from February to June 2025. To understand how AI is impacting developer productivity over time, we started a new experiment in August 2025 with a larger pool of developers using the latest AI tools. Unfortunately, given participant feedback and surveys, [[we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI]] , which likely biases downwards our estimate of AI-assisted speedup. We additionally believe there have been selection effects due to a lower pay rate (we reduced the pay from $150/hr to $50/hr), and that our measurements of time-spent on each task are unreliable for the fraction of developers who use multiple AI agents concurrently. Based on conversations with study participants, we believe it is likely that developers are more sped up from AI",
+  "quote_in_source": "we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools. The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 2,
+  "claim": "Based on conversations with participants, METR believes developers are likely more sped up by AI tools in early 2026 than in early 2025, but says its data is only very weak evidence for the size of the increase.",
+  "quote": "we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase.",
+  "locator": "unknown",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2509,
+   2772
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says developers are likely more sped up in early 2026 than early 2025 and that the data is only very weak evidence for the size of the increase, and 'based on conversations' is the source of that belief in the surrounding text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ticipate in the study because they do not wish to work without AI, which likely biases downwards our estimate of AI-assisted speedup. We additionally believe there have been selection effects due to a lower pay rate (we reduced the pay from $150/hr to $50/hr), and that our measurements of time-spent on each task are unreliable for the fraction of developers who use multiple AI agents concurrently. Based on conversations with study participants, [[we believe it is likely that developers are more sped up from AI tools now - in early 2026 - compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase.]] Our raw results show some evidence for speedup. Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%. Ho",
+  "quote_in_source": "we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 3,
+  "claim": "For the subset of original developers in the later study, METR estimates a speedup of -18% (CI -38% to +9%); among newly recruited developers the estimate is -4% (CI -15% to +9%), compared with 19% longer tasks (CI +2% to +39%) in the early 2025 study.",
+  "quote": "Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.",
+  "locator": "unknown",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2822,
+   3218
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "All figures (19% longer with CI +2% to +39%, -18% with CI -38% to +9%, -4% with CI -15% to +9%) match the quote.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "are unreliable for the fraction of developers who use multiple AI agents concurrently. Based on conversations with study participants, we believe it is likely that developers are more sped up from AI tools now - in early 2026 - compared to our estimates from early 2025. However, because of the selection effects in our experiment, our data is only very weak evidence for the size of this increase. Our raw results show some evidence for speedup. [[Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.]] However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable. Due to the severity of these selection effects, we are working on changes to the design of our study. Below, we provide further detail and describe our plans for other means of studying the impa",
+  "quote_in_source": "Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 4,
+  "claim": "The true speedup could be much higher among the developers and tasks selected out of the experiment, and some developers self-report very high speedups, though such self-reports can be quite unreliable.",
+  "quote": "However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable.",
+  "locator": "unknown",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3220,
+   3472
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'could be much higher' and 'can be quite unreliable' hedges are preserved in the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "e. Our raw results show some evidence for speedup. Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%. For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%. [[However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable.]] Due to the severity of these selection effects, we are working on changes to the design of our study. Below, we provide further detail and describe our plans for other means of studying the impact of AI on developer productivity. Wider adoption of AI has made it more difficult to measure task-level productivity Our second study, starting in August, consisted of 10 developers from the original study, plus a new set of 47 developers recruited f",
+  "quote_in_source": "However the true speedup could be much higher among the developers and tasks which are selected out of the experiment. Some developers self-report very high speedups, though as we documented in our earlier study those estimates can be quite unreliable.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 5,
+  "claim": "30% to 50% of surveyed developers said they chose not to submit some tasks because they did not want to do them without AI, implying the study systematically misses tasks with high expected uplift from AI.",
+  "quote": "When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI.",
+  "locator": "Wider adoption of AI has made it more difficult to measure task-level productivity",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5059,
+   5294
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote gives 30% to 50% of surveyed developers and states 'This implies we are systematically missing tasks which have high expected uplift from AI', matching the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ortant effects in our study: Recruitment and retention of developers has become more difficult. An increased share of developers say they would not want to do 50% of their work without AI, even though our study pays them $50/hour to work on tasks of their own choosing. Our study is thus systematically missing developers who have the most optimistic expectations about AI's value. Developers have become more selective in which tasks they submit. [[When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI.]] Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias. However we are likely missing data on the most active adopters of AI, who may be of most interest. As AI capabilities continue to increase and developers' expectations grow as well, th",
+  "quote_in_source": "When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 6,
+  "claim": "METR judges that selection effects make its estimate likely a lower bound on the true productivity effect of AI on these developers, though the effects touch only a minority of developers and tasks, which limits the bias.",
+  "quote": "Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias.",
+  "locator": "Wider adoption of AI has made it more difficult to measure task-level productivity",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5296,
+   5559
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'likely ... a lower-bound' and 'a minority share' wording matches the claim's 'likely a lower bound' and 'limits the bias'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "k on tasks of their own choosing. Our study is thus systematically missing developers who have the most optimistic expectations about AI's value. Developers have become more selective in which tasks they submit. When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI. This implies we are systematically missing tasks which have high expected uplift from AI. [[Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias.]] However we are likely missing data on the most active adopters of AI, who may be of most interest. As AI capabilities continue to increase and developers' expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design. Based on our interviews and surveys we believe the increase in selection is primarily due to higher expectation of AI-driven uplift by our developers. However the second s",
+  "quote_in_source": "Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 7,
+  "claim": "METR says time-differences within the study may not represent value-differences, because developers using agentic AI shift to different types of tasks that lean on AI's strengths.",
+  "quote": "the time-differences within the study may not represent value-differences, due to the substitution in task-type.",
+  "locator": "Wider adoption of AI has made it more difficult to measure task-level productivity",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   6487,
+   6599
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The phrase 'developers using agentic AI shift to different types of tasks that lean on AI's strengths' goes beyond the quote's 'substitution in task-type', and the 'lean on AI's strengths' mechanism comes from the surrounding text.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "te, $50/hour instead of $150/hour in the original study, and this also likely contributed to the higher selection. We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of tasks they attempted were different with agentic AI, leaning on the strengths of AI. This has two effects (a) the task-selection will be different between those in our study and those outside it; (b) [[the time-differences within the study may not represent value-differences, due to the substitution in task-type.]] Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create. Some developers were less likely to complete tasks that they submitted if they were assigned to the AI-disallowed condition. One developer did not complete any of the tasks that were assigned to the AI-di",
+  "quote_in_source": "the time-differences within the study may not represent value-differences, due to the substitution in task-type.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 8,
+  "claim": "Developers reported that work quality for a given task differed between AI-allowed and AI-disallowed conditions, for example in subjective code quality or the amount of documentation and tests.",
+  "quote": "Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create.",
+  "locator": "Wider adoption of AI has made it more difficult to measure task-level productivity",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   6601,
+   6843
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says 'Some developers told us' the quality differed, but the claim changes 'Some developers' to 'Developers' with no qualifier.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of tasks they attempted were different with agentic AI, leaning on the strengths of AI. This has two effects (a) the task-selection will be different between those in our study and those outside it; (b) the time-differences within the study may not represent value-differences, due to the substitution in task-type. [[Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create.]] Some developers were less likely to complete tasks that they submitted if they were assigned to the AI-disallowed condition. One developer did not complete any of the tasks that were assigned to the AI-disallowed condition. Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work. Altogethe",
+  "quote_in_source": "Some developers told us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 9,
+  "claim": "Developers using agentic tools often work on an unrelated task while the agent runs, making time-spent per task hard to report and measure.",
+  "quote": "Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work.",
+  "locator": "Wider adoption of AI has made it more difficult to measure task-level productivity",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   7070,
+   7282
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote says 'Some developers reported' the difficulty, but the claim generalises this to 'Developers using agentic tools often work'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "d us the quality of the final work, for a given task, was different between AI-allowed and AI-disallowed conditions, e.g. differences in subjective code quality, or the amount of documentation or tests they chose to create. Some developers were less likely to complete tasks that they submitted if they were assigned to the AI-disallowed condition. One developer did not complete any of the tasks that were assigned to the AI-disallowed condition. [[Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work.]] Altogether, these issues make it challenging to interpret our central estimate, and we believe it is likely a bad proxy for the real productivity impact of AI tools on these developers. Selected developer quotes \"I'm torn. I'd like to help provide updated data on this question but also I really like using AI!\" - a developer from the original study early-2025 when asked to participate in the late-2025 study. \"I found I am actually heavily bia",
+  "quote_in_source": "Some developers reported it was challenging to report time-spent in completing tasks when they used agentic tools, because they would often work an unrelated task while waiting for the agent to complete its work.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 10,
+  "claim": "METR states that the impact of AI tools on developer productivity is an important input to AI R&D acceleration.",
+  "quote": "The impact of AI tools on developer productivity is an important input to AI R&D acceleration",
+  "locator": "Other means of measuring productivity",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   8355,
+   8448
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "link_mismatch"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote only says the impact of AI tools on developer productivity is an important input to AI R&D acceleration, which gives no evidence on whether task speed-ups translate into research throughput (L2).",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "wed.\" - a developer from the new study noting selection effects when choosing what tasks to include in the study. \"my head's going to explode if I try to do too much the old fashioned way because it's like trying to get across the city walking when all of a sudden I was more used to taking an Uber.\" - a developer from the new study noting selection effects when choosing what tasks to include in the study. Other means of measuring productivity [[The impact of AI tools on developer productivity is an important input to AI R&D acceleration]] , and so we plan to continue exploring the following lines of research: More intensive experiments. The selection issues would be alleviated if we had higher compliance, which could be achieved if we run shorter intense experiments, and possibly pay higher rates. Observational data. There are many rich data sources on AI use in software development - from aggregate statistics (e.g. approximately 4% of GitHub commits are authored by Claude Code)",
+  "quote_in_source": "The impact of AI tools on developer productivity is an important input to AI R&D acceleration",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 11,
+  "claim": "Roughly 4% of GitHub commits are authored by Claude Code, an aggregate indicator of agentic AI adoption in software development.",
+  "quote": "approximately 4% of GitHub commits are authored by Claude Code",
+  "locator": "Other means of measuring productivity",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   8835,
+   8897
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "link_mismatch"
+   ],
+   "unknown_codes": [],
+   "explanation": "The quote gives an approximately 4% share of GitHub commits authored by Claude Code, which describes adoption and says nothing about task speed-up (L1), so the 'supports' stance does not follow.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "loper productivity is an important input to AI R&D acceleration, and so we plan to continue exploring the following lines of research: More intensive experiments. The selection issues would be alleviated if we had higher compliance, which could be achieved if we run shorter intense experiments, and possibly pay higher rates. Observational data. There are many rich data sources on AI use in software development - from aggregate statistics (e.g. [[approximately 4% of GitHub commits are authored by Claude Code]] ) to fine-grained transcripts (e.g. Sarkar (2025)). We intend to continue observation of our pool of open-source developers to understand how AI is used. Questionnaires. Despite the difficulty of interpreting self-reported productivity counterfactuals, and thus their potential biases, we are optimistic that careful choice of survey questions, along with time-use studies, could produce useful signals. Fixed-task experiments. Our original study w",
+  "quote_in_source": "approximately 4% of GitHub commits are authored by Claude Code",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 12,
+  "claim": "METR expects that as AI capabilities and developer expectations grow, selection effects will become more dramatic and further limit the validity of this study design.",
+  "quote": "As AI capabilities continue to increase and developers’ expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.",
+  "locator": "Wider adoption of AI has made it more difficult to measure task-level productivity",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   5659,
+   5836
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says 'these effects will only get more dramatic, further limiting the validity of this study design' as capabilities and expectations grow, matching the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "implies we are systematically missing tasks which have high expected uplift from AI. Together, these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects of AI on these developers. The selection effects seem to affect a minority share of developers and of tasks, which limits the degree of bias. However we are likely missing data on the most active adopters of AI, who may be of most interest. [[As AI capabilities continue to increase and developers' expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.]] Based on our interviews and surveys we believe the increase in selection is primarily due to higher expectation of AI-driven uplift by our developers. However the second study also had a lower pay rate, $50/hour instead of $150/hour in the original study, and this also likely contributed to the higher selection. We also noticed some other problems, though we judged the magnitude of these to be less severe: Some developers told us the types of",
+  "quote_in_source": "As AI capabilities continue to increase and developers’ expectations grow as well, these effects will only get more dramatic, further limiting the validity of this study design.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/13",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 13,
+  "claim": "A METR survey of 349 technical workers found a median 1.4 to 2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.",
+  "quote": "A survey of 349 technical workers finds a median 1.4–2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.",
+  "locator": "Featured research",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   11674,
+   11871
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote gives a survey of 349 technical workers with a median 1.4-2x self-reported change, expected to grow over time, with reasons to be skeptical of the magnitude, matching the claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "the most advanced AI agents to understand whether their developers are on track to lose control of them. Subscribe to our newsletter for updates. Subscribe Want to contribute to this work? METR is hiring: View open roles Featured research METR's research measures what AI agents can do on a computer, and whether they might take actions no human intended. Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity [[A survey of 349 technical workers finds a median 1.4-2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.]] Read more Early Work on Monitorability Evaluations We show preliminary results on a prototype evaluation that tests monitors' ability to catch AI agents doing side tasks, and AI agents' ability to bypass this monitoring. Read more How Does Time Horizon Vary Across Domains? We build on our time-horizon work and analyze 9 benchmarks for scientific reasoning, math, robotics, computer use, and self-driving in terms of time-horizon tr",
+  "quote_in_source": "A survey of 349 technical workers finds a median 1.4–2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-uplift-2026-02/14",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-uplift-2026-02",
+  "index": 14,
+  "claim": "METR's time-horizon analysis across 9 benchmarks observes generally similar rates of improvement to the 7-month doubling time in its original time-horizon work.",
+  "quote": "we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work.",
+  "locator": "Featured research",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   12327,
+   12440
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    12458
+   ],
+   "source_chars": 12458
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote says 'generally similar rates of improvement to the 7-month doubling time' across the analysis, matching the claim's wording.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "Read more Early Work on Monitorability Evaluations We show preliminary results on a prototype evaluation that tests monitors' ability to catch AI agents doing side tasks, and AI agents' ability to bypass this monitoring. Read more How Does Time Horizon Vary Across Domains? We build on our time-horizon work and analyze 9 benchmarks for scientific reasoning, math, robotics, computer use, and self-driving in terms of time-horizon trends; [[we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work.]] Read more",
+  "quote_in_source": "we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work.",
+  "quote_flags": [],
+  "status": "verified"
+ }
+]

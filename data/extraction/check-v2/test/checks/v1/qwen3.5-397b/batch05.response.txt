@@ -1,0 +1,28 @@
+
+
+{
+  "results": [
+    {
+      "id": "s07",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim lists specific robustness checks (post-2020 sample, DeepMind only, etc.) that are not mentioned in the quote or surrounding text."
+    },
+    {
+      "id": "s12",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim specifies 'four frontier AI firms' which is not stated in the quote or surrounding text."
+    },
+    {
+      "id": "s16",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately reflects the quote and context regarding industry insiders' arguments about intelligence explosion and recursive self-improvement."
+    }
+  ]
+}

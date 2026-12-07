@@ -1,0 +1,53 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s07",
+  "claim": "Robustness checks (post-2020 sample, excluding 2024, DeepMind only, alternative wage or compute calculations) give qualitatively similar results: substitutes in the compute specification, complements in the frontier experiments specification.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "We get qualitatively similar results in all cases that we tried",
+  "context": "rontier experiments would result in 14 zero growth in algorithm quality. To get a visual understanding of these fits, figure 2 plots the regression result for the CES in compute specification. The slope of the fitted line corresponds to the estimated σ. Figure 2: Added-Variable Plot for the Baseline Model Figure 3 corresponds to the regression result for CES in frontier experiments. We also performed some basic robustness tests in Section A. [[We get qualitatively similar results in all cases that we tried]] (substitutes in the CES in compute specification, complements in the CES in frontier experiments specification). Intuitively, the two models are expected to yield different results. Figure 1 shows 15 Figure 3: Added-Variable Plot for the Frontier Experiments Model 16 that compute price decreases dramatically compare to the wage. A decrease in wage share means compute and labor are substitutes in the baseline model. But if instead of comput"
+ },
+ {
+  "id": "s12",
+  "claim": "In the baseline CES-in-compute specification the authors estimate an elasticity of substitution of 2.58 between research compute and cognitive labor at four frontier AI firms, implying highly substitutable inputs.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "In the CES in compute specification, we estimate σ = 2.58, which implies",
+  "context": "mn (1) uses a CES-in-compute specification. Column (2) includes ln(Ktrain ) to account for frontier experiment scale. All regressions include firm fixed effects. Standard errors in the paratheses are clustered at the firm level. Gamma estimates are constrained in closed form from first-order conditions. Monte Carlo standard errors are in the square brackets. Table 1 shows that the choice of model specification significantly affects the results. [[In the CES in compute specification, we estimate σ = 2.58, which implies]] research compute and cognitive labor are highly substitutable. However, in the frontier experiments case, we estimate σ = -.10. It is impossible in the economic model to have σ < 0, although this estimate is statistically indistinguishable from zero. Therefore, this result implies that frontier experiments and labor are highly complementary. Recall σ = 0 would denote perfect complements, where increasing cognitive labor without a corresponding i"
+ },
+ {
+  "id": "s16",
+  "claim": "The authors report that many industry insiders argue we are on the cusp of an intelligence explosion through recursive self-improvement.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "many industry insiders have argued that we are on the cusp of an",
+  "context": "elligence (AI) in domains such as coding and mathematics. Given that these skills are fundamental to AI research and development, this progress has raised the prospect of leveraging AI to accelerate AI research itself, a process termed recursive self-improvement (RSI). For example, Google Deepmind's AlphaEvolve is an LLMbased AI agent that discovered algorithmic advances that reduced LLM training time by 1% (Google DeepMind, 2025). Consequently, [[many industry insiders have argued that we are on the cusp of an]] intelligence explosion via recursive self-improvement - where AI perform AI research to train smarter models who do even more research to train even smarter models and so on. For example, the CEO of Meta described the prospect of an intelligence explosion as \"compelling\" (Patel, 2025). Similarly, the CEO of Anthropic noted that \"because AI systems can eventually help make even smarter AI systems, a temporary lead could be parlayed into a durable"
+ }
+]

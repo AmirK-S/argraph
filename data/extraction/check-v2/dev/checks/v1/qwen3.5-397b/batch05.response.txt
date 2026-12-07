@@ -1,0 +1,20 @@
+
+
+{
+  "results": [
+    {
+      "id": "s06",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately reflects the survey details, participants, and median estimate found in the quote and context."
+    },
+    {
+      "id": "s24",
+      "verdict": "not_entailed",
+      "errors": [
+        "attribution_error"
+      ],
+      "explanation": "The claim refers to 'The author' and 'he' (singular) while the quote and context use 'We' (plural)."
+    }
+  ]
+}

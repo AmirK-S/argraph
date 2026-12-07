@@ -1,0 +1,15 @@
+
+
+{
+  "results": [
+    {
+      "id": "s16",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation",
+        "overstatement"
+      ],
+      "explanation": "The claim adds the inference 'so takeoff pace depends on how hard they are to discover' not present in the quote and strengthens 'non-trivial' to 'hard'."
+    }
+  ]
+}

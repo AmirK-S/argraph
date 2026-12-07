@@ -1,0 +1,71 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s14",
+  "claim": "Davidson says economic estimates of the substitutability parameter rest on a narrow range of labour-to-capital ratios, so applying them to an intelligence explosion requires extreme extrapolation.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "Such extrapolation is truly heroic.",
+  "context": "e ρ<0\\rho < 0ρ<0 is flawed in the absolute limit. Cognitive labour can in principle fully substitute for compute! Takeaway: take values of ρ\\rhoρ right next to 0 as seriously as ones in the estimated range. Extrapolating very very far. Estimates of ρ\\rhoρ are often conducted in a setting where L/KL/KL/K only varies by ∼2×\\sim 2 \\times∼2×. But to make predictions about an SIE, we must extrapolate from this range by multiple orders of magnitude. [[Such extrapolation is truly heroic.]] The CES function wasn't designed to cover that range and it's never been tested in that range! (In addition, as far as I know, the specific functional form of CES isn't well justified empirically - rather, it's used because it has nice theoretical properties.) Takeaway: be very wary of using these estimates in the context of an SIE! Image The SIE involves inputs of cognitive labour rising by multiple orders of magnitude. But empirical measure"
+ },
+ {
+  "id": "s21",
+  "claim": "Davidson argues that more efficient algorithms let labs run proportionally more experiments, so the number of experiments is not a fixed input during an intelligence explosion.",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "when your AI algorithms become twice as efficient, you can run twice as many experiments",
+  "context": "imates don't speak to the effects of AI thinking speed increasing during an SIE. Takeaway: raise our estimate of ρ\\rhoρ. I'd expect the gains from \"more, smarter, faster workers\" to be less bottlenecked than the benefits from just \"more workers\". The bottleneck is not compute but 'number of experiments', and experiments can become more compute-efficient. The reason compute is needed for AI progress is that it allows you to run experiments. But [[when your AI algorithms become twice as efficient, you can run twice as many experiments]] (holding the capability level of AI in those experiments fixed). So during an SIE, labs can increase the quantity of both key inputs: cognitive labour and # experiments. This completely pulls the rug out from underneath the original sceptical argument, which assumed an essential input was held fixed. A smart SIE-sceptic might reply: Ah, but that only shows you can run more experiments at a fixed capability level. What really matters is the num"
+ },
+ {
+  "id": "s22",
+  "claim": "Davidson argues near-frontier experiments cannot be a binding bottleneck because their number has fallen significantly over ten years while algorithmic progress did not slow.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "Over the past ten years, the number of near-frontier experiments that the world has been able to run has significantly decreased!",
+  "context": "e number of 'near-frontier' experiments: experiments close in size to the largest training runs, e.g., experiments that use 1% of the lab's compute. And the number of near-frontier experiments is fixed. But this reply isn't convincing. Firstly, you might not need near-frontier experiments. You might instead be able to extrapolate from experiments that use increasingly small fractions of the lab's compute. Secondly, the argument proves too much. [[Over the past ten years, the number of near-frontier experiments that the world has been able to run has significantly decreased!]] Training run size has grown much faster than the world's total supply of AI compute. If these near-frontier experiments were truly a bottleneck on progress, AI algorithmic progress would have slowed down over the past 10 years. Takeaway: raise our estimate of ρ\\rhoρ. (Or keep ρ\\rhoρ the same, but replace 'compute' with '# experiments', which will weaken the case against SIE.) The implied 'max speed' for AI software progress implied by the econ"
+ },
+ {
+  "id": "s25",
+  "claim": "Davidson says an intelligence explosion could take AI from human-level to superintelligent in a few months or years.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "You could shoot from human-level to superintelligent AI in a few months or years",
+  "context": "'s a good chance that compute bottlenecks don't slow down a software intelligence explosion until its late stages. Intro I recently copublished a report arguing that there might be a software intelligence explosion (SIE) - once AI R&D is automated (i.e. automating OAI), the feedback loop of AI improving AI algorithms could accelerate more and more without needing more hardware. If there is an SIE, the consequences would obviously be massive. [[You could shoot from human-level to superintelligent AI in a few months or years]] ; by default society wouldn't have time to prepare for the many severe challenges that could emerge (AI takeover, AI-enabled human coups, societal disruption, dangerous new technologies, etc). The best objection to an SIE is that progress might be bottlenecked by compute. We discuss this in the report, but I want to go into much more depth because it's a powerful objection and has been recently raised by some smart critics (e.g. this post from"
+ },
+ {
+  "id": "s30",
+  "claim": "The strongest objection is that AI progress requires compute-heavy experiments, so beyond some point faster progress may be impossible without more compute.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "making progress requires compute-heavy experiments",
+  "context": "ing stock This is a rough research note - we're sharing it for feedback and to spark discussion. We're less confident in its methods and conclusions. Abstract Automating AI R&D might lead to a software intelligence explosion, where AI improving AI algorithms leads to accelerating progress without any additional hardware. One of the strongest objections to a software intelligence explosion is that AI progress could get bottlenecked by compute: [[making progress requires compute-heavy experiments]] , and perhaps beyond a certain point it won't be possible to accelerate any more without increasing the amount of compute available. In this post, I set out the reasons I don't ultimately find this objection convincing, and conclude that there's a good chance that compute bottlenecks don't slow down a software intelligence explosion until its late stages. Intro I recently copublished a report arguing that there might be a software intelligence"
+ }
+]

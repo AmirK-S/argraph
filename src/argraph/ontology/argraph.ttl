@@ -1,0 +1,244 @@
+@prefix ag:      <https://amirks.eu/ns/argraph#> .
+@prefix aif:     <http://www.arg.dundee.ac.uk/aif#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Small vocabulary for argument graphs with provenance. Placeholder namespace.
+# Alignment with the AIF (Argument Interchange Format) is by rdfs:subClassOf to
+# the four AIF node classes only. The AIF ontology is NOT imported, and the AIF
+# local names below were taken from the AIF specification (Dundee, 2011), not
+# checked against a released OWL file. No OWL reasoning is used anywhere.
+
+<https://amirks.eu/data/argraph> a owl:Ontology ;
+    rdfs:label "argraph vocabulary" ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:comment "Claims, inferences, conflicts, preferences, provenance and curation. Semantics: docs/DESIGN.md." .
+
+########## Argument structure (AIF-aligned) ##########
+
+ag:Proposition a owl:Class ;
+    rdfs:subClassOf aif:I-node , prov:Entity ;
+    rdfs:comment "An information node: one claim, a formula of the ASPIC+ language." .
+
+ag:Inference a owl:Class ;
+    rdfs:subClassOf aif:RA-node ;
+    rdfs:comment "A rule application: premises (all jointly needed) to one conclusion. Its IRI is the rule name n(r)." .
+
+ag:StrictInference a owl:Class ; rdfs:subClassOf ag:Inference ;
+    rdfs:comment "Strict rule: cannot be undercut and its conclusion cannot be rebutted." .
+
+ag:DefeasibleInference a owl:Class ; rdfs:subClassOf ag:Inference ;
+    rdfs:comment "Defeasible rule: can be undercut, and its conclusion can be rebutted." .
+
+ag:Conflict a owl:Class ;
+    rdfs:subClassOf aif:CA-node ;
+    rdfs:comment "A declared conflict. ag:Contradiction stands for the two AIF CA-node applications of a symmetric conflict; ag:Undercutter points at a defeasible inference." .
+
+ag:Preference a owl:Class ;
+    rdfs:subClassOf aif:PA-node ;
+    rdfs:comment "A strict preference between two defeasible inferences or two ordinary premises." .
+
+ag:Scheme a owl:Class ;
+    rdfs:comment "An inference scheme (pattern). Its arity is checked against the premises; its critical questions (ag:criticalQuestion) are what objections to it may raise. Neither enters solving." .
+
+ag:CriticalQuestion a owl:Class ;
+    rdfs:comment "A critical question of a scheme (Walton, Reed and Macagno 2008 where the scheme is theirs; curator-written for the objection patterns, which ag:questionOrigin says). A conflict that raises it points to it with ag:raisesQuestion. A question no conflict raises is a gap: no objection to it is recorded." .
+ag:criticalQuestion a owl:ObjectProperty ; rdfs:domain ag:Scheme ; rdfs:range ag:CriticalQuestion .
+ag:question a owl:DatatypeProperty ; rdfs:domain ag:CriticalQuestion ; rdfs:range xsd:string .
+ag:questionOrigin a owl:DatatypeProperty ; rdfs:domain ag:CriticalQuestion ; rdfs:range xsd:string ;
+    rdfs:comment "Where the wording comes from: a published scheme catalogue, or the curator." .
+ag:raisesQuestion a owl:ObjectProperty ; rdfs:domain ag:Conflict ; rdfs:range ag:CriticalQuestion ;
+    rdfs:comment "The critical question a conflict raises. An objection raises a question of the scheme of the inference it attacks; a reply raises a question of the scheme of the inference that concludes the objection it contradicts. Not used in solving." .
+
+ag:premise a owl:ObjectProperty ; rdfs:domain ag:Inference ; rdfs:range ag:Proposition .
+ag:conclusion a owl:ObjectProperty ; rdfs:domain ag:Inference ; rdfs:range ag:Proposition .
+ag:scheme a owl:ObjectProperty ; rdfs:domain ag:Inference ; rdfs:range ag:Scheme .
+ag:arity a owl:DatatypeProperty ; rdfs:domain ag:Scheme ; rdfs:range xsd:integer .
+ag:text a owl:DatatypeProperty ; rdfs:domain ag:Proposition ; rdfs:range xsd:string .
+
+ag:kbRole a owl:ObjectProperty ; rdfs:domain ag:Proposition ;
+    rdfs:comment "Absent: the proposition is only derivable. ag:Axiom cannot be attacked; ag:OrdinaryPremise can be undermined." .
+ag:Axiom a skos:Concept ; skos:inScheme ag:KbRoleScheme .
+ag:OrdinaryPremise a skos:Concept ; skos:inScheme ag:KbRoleScheme .
+ag:KbRoleScheme a skos:ConceptScheme .
+
+ag:conflicting a owl:ObjectProperty ; rdfs:domain ag:Conflict ; rdfs:range ag:Proposition ;
+    rdfs:comment "AIF 'conflicting element'." .
+ag:conflicted a owl:ObjectProperty ; rdfs:domain ag:Conflict ;
+    rdfs:comment "AIF 'conflicted element': a proposition (contradiction) or a defeasible inference (undercutter)." .
+ag:conflictKind a owl:ObjectProperty ; rdfs:domain ag:Conflict .
+ag:Contradiction a skos:Concept ; skos:inScheme ag:ConflictKindScheme .
+ag:Undercutter a skos:Concept ; skos:inScheme ag:ConflictKindScheme .
+ag:ConflictKindScheme a skos:ConceptScheme .
+
+ag:preferred a owl:ObjectProperty ; rdfs:domain ag:Preference .
+ag:dispreferred a owl:ObjectProperty ; rdfs:domain ag:Preference .
+ag:groundedIn a owl:ObjectProperty ; rdfs:domain ag:Preference ; rdfs:range ag:Proposition ;
+    rdfs:comment "A sourced proposition that gives the reason for a preference. The preference itself is an input to solving; its grounds are shown, not solved (attacks on preferences are out of scope)." .
+
+########## Provenance (PROV-O) ##########
+
+ag:SourceDocument a owl:Class ; rdfs:subClassOf prov:Entity .
+ag:Passage a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:comment "An exact quote at a locator inside one version of a document." .
+ag:Extraction a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:comment "The activity that produced a proposition from a passage (model, prompt id, run id)." .
+ag:Review a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:comment "A human review decision on a curated item." .
+ag:MergeProposal a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A proposal that two or more propositions say the same thing. Never applied without an approved review." .
+
+ag:fromPassage a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain ag:Proposition ; rdfs:range ag:Passage .
+ag:inDocument a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasQuotedFrom ;
+    rdfs:domain ag:Passage ; rdfs:range ag:SourceDocument .
+ag:quote a owl:DatatypeProperty ; rdfs:domain ag:Passage ; rdfs:range xsd:string .
+ag:locator a owl:DatatypeProperty ; rdfs:domain ag:Passage ; rdfs:range xsd:string .
+ag:version a owl:DatatypeProperty ; rdfs:domain ag:SourceDocument .
+ag:sha256 a owl:DatatypeProperty ; rdfs:domain ag:SourceDocument .
+ag:localCopy a owl:DatatypeProperty ; rdfs:domain ag:SourceDocument ;
+    rdfs:comment "Path of a local copy, relative to the data file, used by the quote and hash cross-check." .
+ag:model a owl:DatatypeProperty ; rdfs:domain ag:Extraction .
+ag:promptId a owl:DatatypeProperty ; rdfs:domain ag:Extraction .
+ag:runId a owl:DatatypeProperty ; rdfs:domain ag:Extraction .
+ag:rationale a owl:DatatypeProperty ;
+    rdfs:comment "Why a curator added an item that has no source passage." .
+
+# Categorical attributes. These are about the data, never about acceptability.
+ag:extractionCheck a owl:ObjectProperty ; rdfs:domain ag:Proposition ;
+    rdfs:comment "Did a check confirm the quote is in the stated document version?" .
+ag:ExtractionCheckScheme a skos:ConceptScheme .
+ag:Verified a skos:Concept ; skos:inScheme ag:ExtractionCheckScheme .
+ag:Unverified a skos:Concept ; skos:inScheme ag:ExtractionCheckScheme .
+ag:Failed a skos:Concept ; skos:inScheme ag:ExtractionCheckScheme .
+
+ag:sourceType a owl:ObjectProperty ; rdfs:domain ag:SourceDocument .
+ag:SourceTypeScheme a skos:ConceptScheme .
+ag:OfficialRecord a skos:Concept ; skos:inScheme ag:SourceTypeScheme .
+ag:PeerReviewed a skos:Concept ; skos:inScheme ag:SourceTypeScheme .
+ag:Preprint a skos:Concept ; skos:inScheme ag:SourceTypeScheme .
+ag:Testimony a skos:Concept ; skos:inScheme ag:SourceTypeScheme .
+ag:Correspondence a skos:Concept ; skos:inScheme ag:SourceTypeScheme .
+
+ag:evidenceKind a owl:ObjectProperty ; rdfs:domain ag:Proposition ;
+    rdfs:comment "What kind of evidence a source-derived proposition is, read from the source itself. One part of what this project calls confidence (docs/DESIGN.md, Confidence); never used in solving." .
+ag:EvidenceKindScheme a skos:ConceptScheme .
+ag:RandomisedTrial a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "A measurement from a randomised controlled trial." .
+ag:Experiment a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "A measurement from an experiment, a test run or an ablation, other than a randomised trial with people." .
+ag:ObservationalMeasurement a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "A quantity estimated from observed data, not from an experiment." .
+ag:BenchmarkResult a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "Scores on a benchmark or evaluation suite, or a trend fitted to them." .
+ag:SelfReport a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "What participants or staff say about their own work, speed or output." .
+ag:WitnessReport a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "What a witness reports having seen or heard, other than about their own work." .
+ag:ExpertJudgement a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "An expert's or the authors' assessment of the present state, not itself a measurement." .
+ag:ExpertForecast a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "An expert's or the authors' estimate about the future." .
+ag:ModelResult a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "The output of a quantitative or econometric model." .
+ag:Analysis a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "An argument, definition, method statement or interpretation by the authors." .
+ag:AuthorSpeculation a skos:Concept ; skos:inScheme ag:EvidenceKindScheme ;
+    skos:definition "A possibility or conditional the authors state and explicitly hedge." .
+
+########## Curation ##########
+
+ag:curationStatus a owl:ObjectProperty .
+ag:CurationScheme a skos:ConceptScheme .
+ag:Proposed a skos:Concept ; skos:inScheme ag:CurationScheme .
+ag:Approved a skos:Concept ; skos:inScheme ag:CurationScheme .
+ag:Declined a skos:Concept ; skos:inScheme ag:CurationScheme ;
+    rdfs:comment "Declined items are left out of solving." .
+ag:Withdrawn a skos:Concept ; skos:inScheme ag:CurationScheme ;
+    rdfs:comment "Asserted earlier and retracted by the curator. Left out of solving like ag:Declined, but the record stays visible with its rationale. A review with this decision needs ag:rationale." .
+ag:Hedged a skos:Concept ; skos:inScheme ag:CurationScheme ;
+    rdfs:comment "The original wording is narrowed: the curator no longer asserts it, and asserts a weaker proposition that points back with prov:wasRevisionOf. The original stays in the graph and is still solved, as a contested step. A review with this decision needs ag:rationale." .
+ag:reviews a owl:ObjectProperty ; rdfs:subPropertyOf prov:used ; rdfs:domain ag:Review .
+ag:decision a owl:ObjectProperty ; rdfs:domain ag:Review .
+ag:comment a owl:DatatypeProperty .
+
+########## Key steps ##########
+
+ag:keyOrder a owl:DatatypeProperty ; rdfs:domain ag:Proposition ; rdfs:range xsd:integer ;
+    rdfs:comment "Marks a key step of the argument. The integer gives the order, first step first (1, 2, ...). Used by the public page and the sensitivity analysis to name the steps." .
+ag:mainClaim a owl:DatatypeProperty ; rdfs:domain ag:Proposition ; rdfs:range xsd:boolean ;
+    rdfs:comment "True on the one proposition that is the main claim of the graph. It must also carry ag:keyOrder, and should have the highest one." .
+ag:mergeCandidate a owl:ObjectProperty ; rdfs:domain ag:MergeProposal ; rdfs:range ag:Proposition .
+ag:keep a owl:ObjectProperty ; rdfs:domain ag:MergeProposal ; rdfs:range ag:Proposition .
+
+########## Derived results (written only into run graphs) ##########
+
+ag:Run a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:comment "One solver run. Its IRI is also the name of the graph holding its results." .
+ag:Argument a owl:Class ; rdfs:comment "An ASPIC+ argument built by the solver." .
+ag:Attack a owl:Class ; rdfs:comment "An attack between arguments, with whether it succeeds as a defeat." .
+ag:Negation a owl:Class ; rdfs:comment "A negated literal created by transposition, not present in the source." .
+ag:TransposedRule a owl:Class ; rdfs:comment "A strict rule added by closure under transposition." .
+
+ag:ordering a owl:ObjectProperty ; rdfs:domain ag:Run .
+ag:WeakestLink a skos:Concept . ag:LastLink a skos:Concept .
+ag:transposition a owl:DatatypeProperty ; rdfs:domain ag:Run .
+ag:sourceGraph a owl:ObjectProperty ; rdfs:subPropertyOf prov:used ; rdfs:domain ag:Run .
+ag:warning a owl:DatatypeProperty ; rdfs:domain ag:Run .
+ag:concludes a owl:ObjectProperty ; rdfs:domain ag:Argument .
+ag:topRule a owl:ObjectProperty ; rdfs:domain ag:Argument .
+ag:directSub a owl:ObjectProperty ; rdfs:domain ag:Argument ; rdfs:range ag:Argument .
+ag:usesPremise a owl:ObjectProperty ; rdfs:domain ag:Argument ; rdfs:range ag:Proposition .
+ag:label a owl:ObjectProperty ; rdfs:domain ag:Argument .
+ag:In a skos:Concept . ag:Out a skos:Concept . ag:Undec a skos:Concept .
+ag:attacker a owl:ObjectProperty ; rdfs:domain ag:Attack ; rdfs:range ag:Argument .
+ag:attacked a owl:ObjectProperty ; rdfs:domain ag:Attack ; rdfs:range ag:Argument .
+ag:onSubArgument a owl:ObjectProperty ; rdfs:domain ag:Attack ; rdfs:range ag:Argument .
+ag:attackKind a owl:ObjectProperty ; rdfs:domain ag:Attack .
+ag:Rebut a skos:Concept . ag:Undermine a skos:Concept . ag:Undercut a skos:Concept .
+ag:isDefeat a owl:DatatypeProperty ; rdfs:domain ag:Attack ; rdfs:range xsd:boolean .
+ag:acceptance a owl:ObjectProperty ;
+    rdfs:comment "Status of a proposition in one run, derived from argument labels (DESIGN.md section 5)." .
+ag:AcceptanceScheme a skos:ConceptScheme .
+ag:Accepted a skos:Concept ; skos:inScheme ag:AcceptanceScheme .
+ag:Rejected a skos:Concept ; skos:inScheme ag:AcceptanceScheme .
+ag:Undecided a skos:Concept ; skos:inScheme ag:AcceptanceScheme .
+ag:Unsupported a skos:Concept ; skos:inScheme ag:AcceptanceScheme .
+ag:Inconsistent a skos:Concept ; skos:inScheme ag:AcceptanceScheme .
+ag:acceptanceDetail a owl:ObjectProperty ;
+    rdfs:comment "Which kind of unsupported: no argument concludes the proposition, or every argument for it is OUT." .
+ag:UnsupportedKindScheme a skos:ConceptScheme .
+ag:NoArgument a skos:Concept ; skos:inScheme ag:UnsupportedKindScheme ; skos:broader ag:Unsupported .
+ag:AllArgumentsDefeated a skos:Concept ; skos:inScheme ag:UnsupportedKindScheme ; skos:broader ag:Unsupported .
+ag:negationOf a owl:ObjectProperty ; rdfs:domain ag:Negation .
+ag:transposes a owl:ObjectProperty ; rdfs:domain ag:TransposedRule .
+
+# Curator-authored public descriptions of a conflict, a preference or a note.
+ag:title a owl:DatatypeProperty ; rdfs:range xsd:string .
+ag:settledBy a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "On a conflict or a preference: what evidence would settle it." .
+# A public indicator that would bear on the conflict, who publishes it and how often (or a statement that
+# none was found), and the page where it is published. Checked by fetching the page; not used in solving.
+ag:watch a owl:DatatypeProperty ; rdfs:domain ag:Conflict ; rdfs:range xsd:string .
+ag:watchUrl a owl:DatatypeProperty ; rdfs:domain ag:Conflict ; rdfs:range xsd:anyURI .
+
+########## Curator notes ##########
+
+ag:CuratorNote a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A curator's note on one item, with the passages it rests on. Not used in solving. A modelling choice names the alternative encoding it rejected (ag:alternative), so the effect of that choice can be computed." .
+ag:about a owl:ObjectProperty ; rdfs:domain ag:CuratorNote .
+ag:noteKind a owl:ObjectProperty ; rdfs:domain ag:CuratorNote .
+ag:NoteKindScheme a skos:ConceptScheme .
+ag:ModellingChoice a skos:Concept ; skos:inScheme ag:NoteKindScheme ;
+    skos:definition "A choice of encoding that a reader could reasonably make the other way." .
+ag:ObservationForAuthors a skos:Concept ; skos:inScheme ag:NoteKindScheme ;
+    skos:definition "An observation addressed to the authors of a source, worded as a question." .
+ag:body a owl:DatatypeProperty ; rdfs:domain ag:CuratorNote ; rdfs:range xsd:string .
+ag:cites a owl:ObjectProperty ; rdfs:domain ag:CuratorNote ; rdfs:range ag:Passage .
+ag:alternative a owl:DatatypeProperty ; rdfs:domain ag:CuratorNote ; rdfs:range xsd:string ;
+    rdfs:comment "Path of an update file, relative to the folder of the base data file, that encodes the alternative choice." .

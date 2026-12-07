@@ -1,0 +1,33 @@
+{
+ "source_id": "davidson-compute-bottlenecks",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "davidson-compute-bottlenecks.txt",
+ "raw_sha256": "1785369ae6635b2d1644104ae217c596f082239aa5eb6533bb084e4739563f7b",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "a56e616afd61bde354b1a02eceecfa3a1de7851d8f7655cac56fa6e871e39e5f",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:41+00:00",
+  "ended": "2026-12-06T02:36:41+00:00",
+  "chunk": [
+   0,
+   1
+  ],
+  "chunk_chars": [
+   0,
+   21777
+  ],
+  "source_chars": 21777
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "a7f1c900c07b46e831085499f66bd0169547275dec15a8ef097bc47931c93986",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

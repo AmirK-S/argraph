@@ -1,0 +1,567 @@
+{
+ "quote": {
+  "standard": "quote",
+  "annotators": [
+   "deepseek-v4-flash",
+   "glm-5.2",
+   "gpt-6.1-sol"
+  ],
+  "items": 30,
+  "per_annotator": {
+   "deepseek-v4-flash": {
+    "errors_found": 20,
+    "agreement_with_checker": 0.57,
+    "kappa_with_checker": 0.13
+   },
+   "glm-5.2": {
+    "errors_found": 21,
+    "agreement_with_checker": 0.67,
+    "kappa_with_checker": 0.33
+   },
+   "gpt-6.1-sol": {
+    "errors_found": 27,
+    "agreement_with_checker": 0.47,
+    "kappa_with_checker": -0.07
+   }
+  },
+  "pairwise_kappa": {
+   "deepseek-v4-flash / glm-5.2": 0.62,
+   "deepseek-v4-flash / gpt-6.1-sol": 0.36,
+   "glm-5.2 / gpt-6.1-sol": 0.41
+  },
+  "fleiss_kappa": 0.46,
+  "unanimous_items": 21,
+  "majority_vs_checker": {
+   "flagged_sampled": 15,
+   "flagged_confirmed": 13,
+   "flag_precision": 0.87,
+   "flag_precision_ci95": [
+    0.62,
+    0.96
+   ],
+   "verified_sampled": 15,
+   "verified_with_error": 10,
+   "miss_rate": 0.67,
+   "miss_rate_ci95": [
+    0.42,
+    0.85
+   ],
+   "kappa": 0.2,
+   "queue_estimate": {
+    "note": "sample rates weighted by the strata sizes of the queue",
+    "flagged": 53,
+    "verified": 88,
+    "items_with_error": 105,
+    "checker_recall": 0.44
+   }
+  },
+  "by_item": {
+   "1": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "2": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "overstatement",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "3": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "4": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "other",
+    "majority_error": false
+   },
+   "5": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "link_mismatch",
+    "majority_error": true
+   },
+   "6": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "link_mismatch",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "7": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "8": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "other",
+    "majority_error": false
+   },
+   "9": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "quantifier_drift",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "10": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "11": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "12": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "quantifier_drift",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "13": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "14": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "extrapolation",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "extrapolation",
+    "majority_error": true
+   },
+   "15": {
+    "checker": "verified",
+    "deepseek-v4-flash": "scope_loss",
+    "glm-5.2": "overstatement",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "16": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "extrapolation",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "extrapolation",
+    "majority_error": true
+   },
+   "17": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "link_mismatch",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "18": {
+    "checker": "verified",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "overstatement",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "19": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "attribution_error",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "20": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "21": {
+    "checker": "verified",
+    "deepseek-v4-flash": "scope_loss",
+    "glm-5.2": "scope_loss",
+    "gpt-6.1-sol": "scope_loss",
+    "majority_error": true
+   },
+   "22": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "23": {
+    "checker": "verified",
+    "deepseek-v4-flash": "scope_loss",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "24": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "link_mismatch",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "25": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "scope_loss",
+    "glm-5.2": "overstatement",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "26": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "other",
+    "majority_error": false
+   },
+   "27": {
+    "checker": "verified",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "28": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "attribution_error",
+    "majority_error": false
+   },
+   "29": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "other",
+    "majority_error": true
+   },
+   "30": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "extrapolation",
+    "gpt-6.1-sol": "causal_upgrade",
+    "majority_error": true
+   }
+  }
+ },
+ "passage": {
+  "standard": "passage",
+  "annotators": [
+   "deepseek-v4-flash",
+   "glm-5.2",
+   "gpt-6.1-sol"
+  ],
+  "items": 30,
+  "per_annotator": {
+   "deepseek-v4-flash": {
+    "errors_found": 11,
+    "agreement_with_checker": 0.47,
+    "kappa_with_checker": -0.07
+   },
+   "glm-5.2": {
+    "errors_found": 5,
+    "agreement_with_checker": 0.47,
+    "kappa_with_checker": -0.07
+   },
+   "gpt-6.1-sol": {
+    "errors_found": 5,
+    "agreement_with_checker": 0.4,
+    "kappa_with_checker": -0.2
+   }
+  },
+  "pairwise_kappa": {
+   "deepseek-v4-flash / glm-5.2": 0.51,
+   "deepseek-v4-flash / gpt-6.1-sol": 0.35,
+   "glm-5.2 / gpt-6.1-sol": 0.28
+  },
+  "fleiss_kappa": 0.38,
+  "unanimous_items": 20,
+  "majority_vs_checker": {
+   "flagged_sampled": 15,
+   "flagged_confirmed": 3,
+   "flag_precision": 0.2,
+   "flag_precision_ci95": [
+    0.07,
+    0.45
+   ],
+   "verified_sampled": 15,
+   "verified_with_error": 4,
+   "miss_rate": 0.27,
+   "miss_rate_ci95": [
+    0.11,
+    0.52
+   ],
+   "kappa": -0.07,
+   "queue_estimate": {
+    "note": "sample rates weighted by the strata sizes of the queue",
+    "flagged": 53,
+    "verified": 88,
+    "items_with_error": 34,
+    "checker_recall": 0.31
+   }
+  },
+  "by_item": {
+   "1": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "2": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "3": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "4": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "5": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "link_mismatch",
+    "majority_error": true
+   },
+   "6": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "link_mismatch",
+    "majority_error": true
+   },
+   "7": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "8": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "9": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "link_mismatch",
+    "gpt-6.1-sol": "ok",
+    "majority_error": true
+   },
+   "10": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "11": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "12": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "overstatement",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "13": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "14": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "15": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "16": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "17": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "link_mismatch",
+    "gpt-6.1-sol": "ok",
+    "majority_error": true
+   },
+   "18": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "19": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "20": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "21": {
+    "checker": "verified",
+    "deepseek-v4-flash": "scope_loss",
+    "glm-5.2": "overstatement",
+    "gpt-6.1-sol": "scope_loss",
+    "majority_error": true
+   },
+   "22": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "23": {
+    "checker": "verified",
+    "deepseek-v4-flash": "scope_loss",
+    "glm-5.2": "overstatement",
+    "gpt-6.1-sol": "extrapolation",
+    "majority_error": true
+   },
+   "24": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "link_mismatch",
+    "gpt-6.1-sol": "ok",
+    "majority_error": true
+   },
+   "25": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "26": {
+    "checker": "verified",
+    "deepseek-v4-flash": "link_mismatch",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "27": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "28": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "29": {
+    "checker": "flagged",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "ok",
+    "majority_error": false
+   },
+   "30": {
+    "checker": "verified",
+    "deepseek-v4-flash": "ok",
+    "glm-5.2": "ok",
+    "gpt-6.1-sol": "link_mismatch",
+    "majority_error": false
+   }
+  }
+ },
+ "quote_too_short": [
+  1,
+  2,
+  3,
+  10,
+  12,
+  14,
+  15,
+  16,
+  18,
+  19,
+  20,
+  22,
+  25,
+  27,
+  29,
+  30
+ ],
+ "error_under_both": [
+  5,
+  6,
+  9,
+  17,
+  21,
+  23,
+  24
+ ]
+}

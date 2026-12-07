@@ -1,0 +1,46 @@
+
+
+{
+  "results": [
+    {
+      "id": "s01",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "overstatement"
+        ],
+        "reason": "The claim drops the hedge 'suggesting' and asserts the conclusion as fact using 'so'."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the comparison target '50% horizons' and the entire conclusion about reliability on moderate length tasks."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim addresses model reliability and task length capacity, not the speed of task execution required by L1."
+      }
+    },
+    {
+      "id": "s20",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the conditional subject 'If future progress'."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim addresses general trend extrapolation for AI arrival, not the specific impact of research throughput on capability progress rates."
+      }
+    }
+  ]
+}

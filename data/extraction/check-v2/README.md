@@ -1,0 +1,10 @@
+# check-v2: the checker as three questions, measured against check-v1
+
+Written by `scripts/check_v2.py`; every figure is in `results.json`.
+
+- **Prompt.** `CHECK_TEMPLATE` in `scripts/check_v2.py`, hash in `FROZEN.json`. Three questions per claim, each with its own yes or no and a one-line reason: A, does the passage support the claim as written; B, is the quoted span alone enough; C, is the claim filed under a step and stance it bears on. Same error codes as check-v1; `link_mismatch` and `stance_flip` belong to question C.
+- **Development set.** The 30 items of `../REVIEW.md`. The prompt was written after reading the annotators' labels and notes on these items, run on them once, and not revised.
+- **Test set.** `test/REVIEW.md`: 30 other items, 15 verified and 15 flagged by check-v1, drawn from the 111 items left in the queue (seed in `test/sample.json`). Labelled blind by the same three annotators with the same prompts (`test/annotators/`, Codex prompts and replies in `test/sol/`).
+- **Checkers compared.** check-v1 on Haiku as stored in the queue (batches of 12 to 15); check-v1 and check-v2 on `haiku` and on `qwen3.5-397b`, in batches by source of at most 5 claims (`*/checks/`). The Haiku answers came from Claude Code subagents and were replayed (`checks/*/haiku/replay/`), as in the pipeline run; the Qwen answers came through the same API as the annotators. Each configuration ran once. One Haiku reply on the development set left out an item and was asked again with the same prompt. check-v1 on Haiku in small batches was run on the test set only.
+- **Result.** On the test set check-v2 does better than check-v1 on Qwen (kappa 0.60 against 0.28) and worse on Haiku (0.08 against 0.32). It is not adopted. The stored check-v1 flagged 3 of 7 majority errors on the development set and 8 of 9 on the test set. See `docs/pipeline.md`.
+- **Reading the scores.** "Error" for check-v2 is a "no" to A or C, compared with the annotators' majority under the passage standard. Question B is compared with their majority under the quote standard. The majority is two of three models, not ground truth, and with 30 items the intervals are wide.

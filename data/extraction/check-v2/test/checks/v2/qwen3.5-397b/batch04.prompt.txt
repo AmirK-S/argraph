@@ -1,0 +1,59 @@
+You check claims that another model extracted from a research source. For each claim you answer three separate questions. Answer each one on its own: a "no" to one question must not change your answer to another.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]].
+
+Question A, in context. Read the whole passage, the quote and the text around it. Does the source say, at that place, what the claim says, with the same strength, numbers, dates, conditions, population and speaker? The claim may paraphrase. It may use words that are in the passage but outside the quote, for example the sentence that continues a quote cut at a line break. Answer "no" only when the claim says more than the passage or something different from it: it widens what the passage says of named systems or a named setting to a general statement, drops a hedge or a condition, changes a number or a threshold, or gives the authors a view they report from others. Do not answer "no" because the quote is short; that is question B. Codes for a "no" (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+
+Question B, quote alone. Now read only the words inside [[ ]]. Would a careful reader of those words alone accept every part of the claim? Answer "no" when the claim needs words that are in the passage but outside the quote: a subject, a number, a condition, the end of a cut sentence. A "no" here with a "yes" to A means the claim is sound and the quote has to be extended.
+
+Question C, filing. Suppose the claim is true. Is it evidence about the assigned link itself, in the direction of the assigned stance ("mixed" accepts either direction)? Answer "no" when the claim is faithful but sits beside the link: it reports adoption or usage where the link is about speed, a property of researchers where the link is about faster tasks, a limit of a study's design or coverage with no stated effect on the link, or a remark about the document itself. Codes for a "no" (use only these):
+- link_mismatch: the quote does not bear on the assigned link at all
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+
+For every item return
+{"id": ..., "in_context": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence naming the exact words that differ"}, "quote_alone": {"answer": "yes" or "no", "reason": "one sentence naming the words the quote lacks"}, "filing": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence"}}
+A "yes" takes an empty error list; a "no" to A or C takes at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s06",
+  "claim": "Language models are already being used to accelerate AI research.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "Large language models are increasingly capable of complex programming tasks and are already",
+  "context": "t.c as 'agent' user Can score their own progress at any point .py Agent Environment Figure 1: RE-Bench is a collection of seven hand-crafted environments intended to test the AI R&D capabilities of current AI systems. Humans and AI agents are tested under the same conditions. For each task, the agent (either human or AI) is given a starting solution, access to a machine with 1-6 H100 GPUs, and a way to score their progress. 1 Introduction [[Large language models are increasingly capable of complex programming tasks and are already]] being used to accelerate AI research, from generating training data to serving as programming tools [1, 2, 3, 4, 5, 6]. As these capabilities grow, there is increasing concern about the potential for AI systems to fully automate frontier AI research and development (henceforth AI R&D) with minimal human involvement [7, 8, 9].2 Multiple AI developers and governments have identified the need for evaluations that can provide advance warning of thes"
+ },
+ {
+  "id": "s19",
+  "claim": "Generation tokens are very cheap relative to human labor, suggesting scaffolding and compute optimization could substantially improve agent performance beyond what is shown.",
+  "link": "L2",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "the cost of generation tokens is very cheap relative to human labor",
+  "context": "given time budget by using additional tokens (see Section 6 for more discussion, and Figure 11 for a version of this graph with labor cost on the x-axis). We then discuss ways in which this evaluation may over- or under-estimate the capabilities of AI agents relative to humans. For example, our environments are smaller in scope and have clearer objectives and shorter feedback loops compared to real-world research engineering. On the other hand, [[the cost of generation tokens is very cheap relative to human labor]] , suggesting that optimization of scaffolding and compute usage could substantially improve AI agent performance from what we show here. The remainder of this paper details our methodology, results and analysis. Section 2 provides background on AI R&D automation risk and current approaches to evaluation; Section 3 introduces our evaluation and the design principles behind it; Sections 4 and 5 presents our evaluation results with current frontier"
+ },
+ {
+  "id": "s26",
+  "claim": "AI agents submit new solutions over 10 times faster than human experts, though most agent solutions score close to zero.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "agents submit new solutions over 10 times faster than human experts",
+  "context": "t (Figure 2). However, humans display better returns to increasing time budgets, exceeding the best agent scores when given 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that most agent solutions score close to 0 (i.e. do not improve on the reference solution), but that [[agents submit new solutions over 10 times faster than human experts]] , and occasionally find very successful approaches. Notably, both o1-preview and Claude 3.5 Sonnet find distinct solutions to our kernel optimization problem that beat the efforts of all 9 human experts (see Figure 18). 2 By \"frontier AI R&D\" we mean the research programs and activities that go into designing and scaling the most advanced general-purpose models. 2 Figure 2: Best score@k results observed by total time budget across different a"
+ }
+]

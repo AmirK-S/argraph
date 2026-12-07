@@ -1,0 +1,35 @@
+[project]
+name = "argraph"
+version = "0.1.0"
+description = "Argument graphs in RDF with a restricted ASPIC+ semantics, grounded labels and provenance"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyshacl>=0.40.2",
+    "rdflib>=7.6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.25,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "python-argumentation>=2.0.2",
+]
+
+[project.scripts]
+argraph = "argraph.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Import from src directly: on macOS folders synced by iCloud the editable
+# install's .pth file can get the "hidden" flag, which Python 3.12+ skips.
+pythonpath = ["src"]
+# rdflib 7.6 calls its own deprecated Dataset APIs internally.
+filterwarnings = ["ignore::DeprecationWarning:rdflib.*"]
+# The default run skips the slow tests: the site build on the published graphs (preferred semantics),
+# the browser and py_arg parity checks. `pytest -m slow` runs only those; `pytest -m ""` runs everything.
+markers = ["slow: builds the published graphs or runs a parity check; deselected by default"]
+addopts = "-m 'not slow'"

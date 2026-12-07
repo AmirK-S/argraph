@@ -1,0 +1,28 @@
+
+
+{
+  "results": [
+    {
+      "id": "s02",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "Claim matches quote and incorporates context clarification regarding synthetic tasks."
+    },
+    {
+      "id": "s03",
+      "verdict": "not_entailed",
+      "errors": [
+        "scope_loss"
+      ],
+      "explanation": "Claim drops the condition 'fundamental' modifying reliability present in the quote."
+    },
+    {
+      "id": "s09",
+      "verdict": "not_entailed",
+      "errors": [
+        "overstatement"
+      ],
+      "explanation": "Claim drops the hedge 'may' before 'suggest' and 'results on' before benchmarks."
+    }
+  ]
+}

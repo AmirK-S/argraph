@@ -1,0 +1,28 @@
+
+
+{
+  "results": [
+    {
+      "id": "s06",
+      "verdict": "not_entailed",
+      "errors": [
+        "scope_loss"
+      ],
+      "explanation": "Claim drops the qualifier 'Large' from the quote's 'Large language models'."
+    },
+    {
+      "id": "s19",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "Claim matches the quote and its immediate continuation in the context without altering meaning or modality."
+    },
+    {
+      "id": "s26",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "Claim adds the finding 'though most agent solutions score close to zero' which is not present in the quote."
+    }
+  ]
+}

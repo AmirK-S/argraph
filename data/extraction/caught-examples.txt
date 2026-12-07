@@ -1,0 +1,4 @@
+# Three flagged items shown on the page under "Errors the pipeline caught", one per error type (docs/pipeline.md).
+2026-12-06-r1/whitfill-wu-2025/08
+2026-12-06-r1/epoch-how-fast-algorithms/07
+2026-12-06-r1/re-bench-2024/12

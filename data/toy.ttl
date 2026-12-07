@@ -1,0 +1,163 @@
+@prefix ag:      <https://amirks.eu/ns/argraph#> .
+@prefix ex:      <https://amirks.eu/data/toy/library#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Toy dataset: may a snoring reader be denied access to the library?
+# Built on the structure of Modgil & Prakken (2018), Example 3.10 (Snores,
+# Professor, d1 < d2, d1 < d3, d3 < d2, Snores <' Professor), extended with an
+# axiom, a linked premise pair, an undercutter that is itself undermined, an
+# underminer that loses on preference, a strict rule, a declined claim and a
+# pending merge proposal. The source documents in toy-sources/ are fictional.
+
+########## Agents and extraction activity ##########
+
+ex:curator a prov:Person ; rdfs:label "Curator (toy)" .
+ex:reviewer a prov:Person ; rdfs:label "Reviewer (toy)" .
+
+ex:extraction1 a ag:Extraction ;
+    ag:model "none: hand-written toy data" ;
+    ag:promptId "toy-extraction-v1" ;
+    ag:runId "toy-run-1" ;
+    prov:wasAssociatedWith ex:curator ;
+    prov:endedAtTime "2026-12-01T10:00:00Z"^^xsd:dateTime .
+
+########## Source documents ##########
+
+ex:incidentLog a ag:SourceDocument ; dcterms:title "Reading room incident log, 3 March" ;
+    ag:version "1" ; ag:sourceType ag:OfficialRecord ; ag:localCopy "toy-sources/incident-log.txt" ;
+    ag:sha256 "21d42e5532decb7e1a49d187d922aa113e6ef6c863ed1f0d1220de71ec5dbbd4" .
+ex:bookingRecord a ag:SourceDocument ; dcterms:title "Seat booking record" ;
+    ag:version "1" ; ag:sourceType ag:OfficialRecord ; ag:localCopy "toy-sources/booking-record.txt" ;
+    ag:sha256 "277ab3475ae8c01cfdf236073c3ea1618ef21d657752fdcf47c7a1355fbc8acf" .
+ex:witnessNote a ag:SourceDocument ; dcterms:title "Note from the reader at seat 14" ;
+    ag:version "1" ; ag:sourceType ag:Testimony ; ag:localCopy "toy-sources/witness-note.txt" ;
+    ag:sha256 "5f7677a1c94b86e9ae85fe57d6e0b567fdb17f8fb7aff97ed1da7d779fc1b84e" .
+ex:timetable a ag:SourceDocument ; dcterms:title "Reading room timetable" ;
+    ag:version "1" ; ag:sourceType ag:OfficialRecord ; ag:localCopy "toy-sources/timetable.txt" ;
+    ag:sha256 "1865c905ff1567baca697cb9c1467dd00f9a26daef2de921c8ce9e66ee5d9b1a" .
+ex:staffEmail a ag:SourceDocument ; dcterms:title "Email from the duty manager" ;
+    ag:version "1" ; ag:sourceType ag:Correspondence ; ag:localCopy "toy-sources/staff-email.txt" ;
+    ag:sha256 "a8a66c15b2236f3bebaae6084c4e4a2a70fb11cfa913f417a62d0e61d29bc35a" .
+ex:rulesDoc a ag:SourceDocument ; dcterms:title "Reading room rules" ;
+    ag:version "1" ; ag:sourceType ag:OfficialRecord ; ag:localCopy "toy-sources/rules.txt" ;
+    ag:sha256 "cb8ae8f25c8f7050ef907b6e50fa63d6289b9430940a2aca123cb2a0b183cad7" .
+
+########## Source-derived propositions ##########
+
+ex:snores a ag:Proposition ; ag:text "The reader in seat 12 was snoring." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:incidentLog ; ag:locator "line 2" ;
+                     ag:quote "The reader in seat 12 was snoring loudly." ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:warned a ag:Proposition ; ag:text "The reader was warned once by staff." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:incidentLog ; ag:locator "line 2" ;
+                     ag:quote "The staff member on duty warned the reader once." ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:professor a ag:Proposition ; ag:text "The reader in seat 12 is a professor." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:bookingRecord ; ag:locator "line 2" ;
+                     ag:quote "booked by a professor of history" ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:booked a ag:Proposition ; ag:text "Seat 12 was booked from 13:00 to 17:00 on 3 March." ; ag:kbRole ag:Axiom ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:bookingRecord ; ag:locator "line 2" ;
+                     ag:quote "Seat 12, 3 March, 13:00 to 17:00" ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:phoneNoise a ag:Proposition ; ag:text "The noise from seat 12 was a phone, not snoring." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:witnessNote ; ag:locator "line 2" ;
+                     ag:quote "the noise from seat 12 was a phone vibrating, not snoring" ] ;
+    ag:evidenceKind ag:WitnessReport ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:groupStudy a ag:Proposition ; ag:text "At 14:05 noise rules were suspended for group study." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:timetable ; ag:locator "line 2" ;
+                     ag:quote "Group study, noise rules suspended: 14:00 to 15:00 every weekday." ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:groupStudyCancelled a ag:Proposition ; ag:text "Group study was cancelled on 3 March." ; ag:kbRole ag:Axiom ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:timetable ; ag:locator "line 3" ;
+                     ag:quote "Notice: the group study period is cancelled on 3 March." ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Verified ; ag:curationStatus ag:Approved .
+
+ex:snoresAgain a ag:Proposition ; ag:text "Someone at seat 12 snored in the afternoon." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:staffEmail ; ag:locator "line 2" ;
+                     ag:quote "Someone at seat 12 was snoring this afternoon." ] ;
+    ag:evidenceKind ag:WitnessReport ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Unverified ; ag:curationStatus ag:Proposed .
+
+ex:readerLeft a ag:Proposition ; ag:text "The reader left at 14:30." ; ag:kbRole ag:OrdinaryPremise ;
+    ag:fromPassage [ a ag:Passage ; ag:inDocument ex:incidentLog ; ag:locator "line 3" ;
+                     ag:quote "The reader left at 14:30." ] ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    prov:wasGeneratedBy ex:extraction1 ; ag:extractionCheck ag:Failed ; ag:curationStatus ag:Declined .
+
+########## Curator-authored propositions (no source, attribution and rationale) ##########
+
+ex:misbehaves a ag:Proposition ; ag:text "The reader misbehaved." ;
+    prov:wasAttributedTo ex:curator ; ag:rationale "Intermediate conclusion of rule d1." .
+ex:accessDenied a ag:Proposition ; ag:text "The reader may be denied access." ;
+    prov:wasAttributedTo ex:curator ; ag:rationale "Conclusion of rule d2 (Rule 4 of the rules document)." .
+ex:accessKept a ag:Proposition ; ag:text "The reader keeps access to the reading room." ;
+    prov:wasAttributedTo ex:curator ; ag:rationale "Conclusion of rule d3 (Rule 7 of the rules document)." .
+ex:mustLeave a ag:Proposition ; ag:text "The reader must leave the reading room now." ;
+    prov:wasAttributedTo ex:curator ; ag:rationale "Definitional consequence of a denial of access." .
+
+########## Inferences ##########
+
+ex:ruleApplication a ag:Scheme ; rdfs:label "Application of a written rule: condition(s) and rule text" ; ag:arity 2 .
+
+ex:d1 a ag:DefeasibleInference ; rdfs:label "d1: snoring counts as misbehaving" ;
+    ag:premise ex:snores ; ag:conclusion ex:misbehaves ;
+    prov:wasAttributedTo ex:curator ; ag:rationale "Common reading of the noise rules." .
+
+ex:d2 a ag:DefeasibleInference ; rdfs:label "d2: a warned reader who misbehaves may be denied access" ;
+    ag:premise ex:misbehaves , ex:warned ; ag:conclusion ex:accessDenied ; ag:scheme ex:ruleApplication ;
+    prov:wasDerivedFrom [ a ag:Passage ; ag:inDocument ex:rulesDoc ; ag:locator "line 2" ;
+                          ag:quote "Rule 4. A reader who misbehaves and has been warned may be denied access." ] .
+
+ex:d3 a ag:DefeasibleInference ; rdfs:label "d3: a professor keeps access during the booking" ;
+    ag:premise ex:professor , ex:booked ; ag:conclusion ex:accessKept ; ag:scheme ex:ruleApplication ;
+    prov:wasDerivedFrom [ a ag:Passage ; ag:inDocument ex:rulesDoc ; ag:locator "line 3" ;
+                          ag:quote "Rule 7. Professors keep access to the reading room during their booking." ] .
+
+ex:s1 a ag:StrictInference ; rdfs:label "s1: denied access means having to leave" ;
+    ag:premise ex:accessDenied ; ag:conclusion ex:mustLeave ;
+    prov:wasAttributedTo ex:curator ; ag:rationale "Definition, not a generalisation." .
+
+########## Conflicts ##########
+
+ex:c1 a ag:Conflict ; ag:conflictKind ag:Contradiction ; ag:conflicting ex:accessKept ; ag:conflicted ex:accessDenied .
+ex:c2 a ag:Conflict ; ag:conflictKind ag:Contradiction ; ag:conflicting ex:phoneNoise ; ag:conflicted ex:snores .
+ex:c3 a ag:Conflict ; ag:conflictKind ag:Undercutter ; ag:conflicting ex:groupStudy ; ag:conflicted ex:d1 .
+ex:c4 a ag:Conflict ; ag:conflictKind ag:Contradiction ; ag:conflicting ex:groupStudyCancelled ; ag:conflicted ex:groupStudy .
+
+########## Preferences (as in Modgil & Prakken 2018, Example 3.10, plus one) ##########
+
+ex:pr1 a ag:Preference ; ag:preferred ex:d2 ; ag:dispreferred ex:d1 .
+ex:pr2 a ag:Preference ; ag:preferred ex:d3 ; ag:dispreferred ex:d1 .
+ex:pr3 a ag:Preference ; ag:preferred ex:d2 ; ag:dispreferred ex:d3 .
+ex:pr4 a ag:Preference ; ag:preferred ex:professor ; ag:dispreferred ex:snores .
+ex:pr5 a ag:Preference ; ag:preferred ex:snores ; ag:dispreferred ex:phoneNoise ;
+    ag:comment "Official log preferred over an unsigned note." .
+
+########## Curation ##########
+
+ex:merge1 a ag:MergeProposal ; ag:mergeCandidate ex:snores , ex:snoresAgain ;
+    prov:wasAttributedTo ex:curator ; ag:comment "Same event, two sources?" ; ag:curationStatus ag:Proposed .
+
+ex:review1 a ag:Review ; ag:reviews ex:snores , ex:warned , ex:professor , ex:booked , ex:phoneNoise ,
+        ex:groupStudy , ex:groupStudyCancelled ;
+    ag:decision ag:Approved ; prov:wasAssociatedWith ex:reviewer ; prov:endedAtTime "2026-12-02T09:00:00Z"^^xsd:dateTime .
+ex:review2 a ag:Review ; ag:reviews ex:readerLeft ; ag:decision ag:Declined ;
+    ag:comment "Quote not found in the incident log." ;
+    prov:wasAssociatedWith ex:reviewer ; prov:endedAtTime "2026-12-02T09:05:00Z"^^xsd:dateTime .

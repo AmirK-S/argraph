@@ -1,0 +1,59 @@
+
+
+{
+  "results": [
+    {
+      "id": "s06",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim accurately paraphrases the introduction's statement without dropping hedges or changing scope."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote cuts off at 'already', lacking the phrase 'being used to accelerate AI research'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim describes acceleration of research tasks, which directly supports the task speed-up link."
+      }
+    },
+    {
+      "id": "s19",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim is a faithful paraphrase of the full sentence regarding cost and performance optimization."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote contains only the cost premise, missing the conclusion about optimization improving performance."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim attributes performance improvement to cost and optimization, not to the translation of task speed-ups into throughput as defined in the link."
+      }
+    },
+    {
+      "id": "s26",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim combines the speed and score findings from the context accurately without distortion."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote contains the speed comparison but lacks the qualification about solution scores being close to zero."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim provides measured evidence of task speed-up, which is the subject of link L1."
+      }
+    }
+  ]
+}

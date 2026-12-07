@@ -1,0 +1,57 @@
+
+
+{
+  "results": [
+    {
+      "id": "s03",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the specific model type ('Frontier closed-weight'), the organization name ('Epoch'), and the condition about reference material."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s08",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject ('Epoch') and the specific task ('chart restyling step')."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s13",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "yes",
+        "reason": ""
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    }
+  ]
+}

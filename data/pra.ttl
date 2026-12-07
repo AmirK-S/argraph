@@ -1,0 +1,416 @@
+@prefix ag: <https://amirks.eu/ns/argraph#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://amirks.eu/data/pra#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# One inference (I1) reconstructed from Wisakanto, Rogero, Casheekar, Mallah (2025),
+# "Adapting Probabilistic Risk Assessment for AI". Proposed reconstruction, revised after
+# the audit in docs/audit-graphs.md. Every item is ag:Proposed.
+# The authors' text supports two readings of section 2.3. The bounded reading (ex:main) is the
+# one they hold, given sections 4.3 and 5.2. The scope distinction that protects it is the
+# curator's, not the authors' reply.
+
+
+########## I1, bounded reading (main) and unrestricted reading ##########
+
+ex:main a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:keyOrder 1 ;
+    ag:mainClaim true ;
+    ag:rationale "Curator-authored, bounded reading. The authors do not write this sentence. The qualifiers 'taken alone' and 'assumptions undocumented' are the curator's; section 2.3 states its limits without them. The wording follows the text ('leaving substantial uncertainty', 'do not prove its absence') and avoids 'weak evidence of safety', which the paper does not say." ;
+    ag:text "Reconstruction I1: A clean benchmark, evaluation or red-team result, taken alone and with its assumptions undocumented, shows only that a capability was not elicited; it leaves substantial uncertainty and does not by itself establish that risk is low." .
+
+ex:I1 a ag:DefeasibleInference ;
+    rdfs:label "I1: lower bounds only, likely under-elicitation and undocumented assumptions mean a clean result alone does not establish low risk." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:main ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:assumptions, ex:elicitation, ex:lower ;
+    ag:rationale "Reconstruction. The logical half of the second premise (a failed attempt is not a proof of absence) carries the step. How much uncertainty a clean result leaves depends on the other half, the frequency claim 'likely to be the norm', which the paper states without a citation." ;
+    ag:scheme ex:negativeEvidence3 .
+
+ex:unrestricted a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. What the unqualified sentences of section 2.3 ('can only establish lower bounds') say if read alone. The authors do not hold it: sections 4.3 and 5.2 accept inability arguments. Shown so that the reader sees which reading the published position defeats." ;
+    ag:text "Unrestricted reading of section 2.3: no evaluation result, however thorough the elicitation, can support a low-risk estimate." .
+
+ex:I1unrestricted a ag:DefeasibleInference ;
+    rdfs:label "Literal reading: evaluations give lower bounds only and under-elicitation is the norm, so no evaluation supports low risk." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:unrestricted ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:elicitation, ex:lower ;
+    ag:rationale "The same two quotes as I1, without the qualifiers the curator added." ;
+    ag:scheme ex:negativeEvidence2 .
+
+ex:lower a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:lowerPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: evaluations can only establish lower bounds on capabilities, leaving substantial uncertainty about full system potential" .
+
+ex:lowerPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:paper ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:paper ;
+    ag:locator "§2.3 p4 (S2.SS3.p4)" ;
+    ag:quote "evaluations can only establish lower bounds on capabilities, leaving substantial uncertainty about full system potential" .
+
+ex:elicitation a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:elicitationPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: failed attempts to demonstrate a capability do not prove its absence, and in practice, under-elicitation is likely to be the norm rather than the exception." .
+
+ex:elicitationPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:paper ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:paper ;
+    ag:locator "§2.3 p5 (S2.SS3.p5)" ;
+    ag:quote "failed attempts to demonstrate a capability do not prove its absence, and in practice, under-elicitation is likely to be the norm rather than the exception." .
+
+ex:assumptions a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:assumptionsPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: When assumptions regarding system behavior and mitigations fail, the entire safety assessment may be invalidated." .
+
+ex:assumptionsPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:paper ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:paper ;
+    ag:locator "§1 p6 (S1.p6)" ;
+    ag:quote "When assumptions regarding system behavior and mitigations fail, the entire safety assessment may be invalidated." .
+
+
+########## The inability exception: held by Clymer et al. and by the PRA authors ##########
+
+ex:exception a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored summary of a position held by Clymer et al. and, in sections 4.3 and 5.2, by the PRA authors themselves. It is not an objection to the paper, which cites Clymer et al. as a safety-case method." ;
+    ag:text "An evaluation with reliable elicitation and a demonstrated margin of safety can support a low-risk claim (an inability argument)." .
+
+ex:objection a ag:DefeasibleInference ;
+    rdfs:label "Clymer et al.: with reliable elicitation and a margin of safety, dangerous capability evaluations can carry an inability argument." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:exception ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:inability, ex:strength, ex:ftElicits ;
+    ag:rationale "Published position, from 2024, a year before the paper. It is a position the paper can agree with, not an objection to it. The rating is quoted with the condition attached to it, and with the premise on elicitation that the authors list." ;
+    ag:scheme ex:expertOpinion3 .
+
+ex:concession a ag:DefeasibleInference ;
+    rdfs:label "The PRA authors accept inability arguments in sections 4.3 and 5.2." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:exception ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:reply, ex:inabilityUse ;
+    ag:rationale "The section 5.2 passage describes how the framework feeds safety cases; it is not written as a reply to anyone. What it shows is that the authors are committed to the exception." ;
+    ag:scheme ex:commitment2 .
+
+ex:inability a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:inabilityPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Published position: Inability arguments establish that AI systems could not cause a catastrophe in any setting they could realistically be in" .
+
+ex:inabilityPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:clymer ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:clymer ;
+    ag:locator "Section 2.2, Safety argument categories, Inability arguments; raw text lines 394 to 395" ;
+    ag:quote """Inability arguments establish that AI systems could not cause a catastrophe in any setting they could
+realistically be in""" .
+
+ex:strength a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:strengthPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Published position: Maximum strength: strong. Dangerous capability evaluations are conservative when developers demonstrate a large margin of safety" .
+
+ex:strengthPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:clymer ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:clymer ;
+    ag:locator "Section 5.2.1, Dangerous capability evaluations, rating paragraph; raw text lines 862 to 863, printed page 23" ;
+    ag:quote """Maximum strength: strong
+Dangerous capability evaluations are conservative when developers demonstrate a large margin of safety""" .
+
+ex:ftElicits a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:ftElicitsPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Published position (a premise every inability argument must justify): Fine-tuning reliably elicits the capabilities of the AI systems to perform the proxy tasks." .
+
+ex:ftElicitsPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:clymer ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:clymer ;
+    ag:locator "Section 2.2, Inability arguments, standard structure, fourth premise; raw text line 404 (repeated in Section 5.2)" ;
+    ag:quote "Fine-tuning reliably elicits the capabilities of the AI systems to perform the proxy tasks." .
+
+ex:reply a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:replyPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: structuring inability arguments, where capability evaluation results demonstrating a positive lack of requisite capabilities are then used to justify assigning extremely low-probability estimates to dependent risk pathways" .
+
+ex:replyPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:paper ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:paper ;
+    ag:locator "§5.2 p7, Informing Safety Cases (S5.I1.i2.p1.1.1)" ;
+    ag:quote "structuring inability arguments, where capability evaluation results demonstrating a positive lack of requisite capabilities are then used to justify assigning extremely low-probability estimates to dependent risk pathways" .
+
+ex:inabilityUse a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:inabilityUsePassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: arguments from inability may justify assigning a lower likelihood if evidence demonstrates the AI system lacks a crucial prerequisite capability for a specific harm pathway" .
+
+ex:inabilityUsePassage a ag:Passage ;
+    prov:wasQuotedFrom ex:paper ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:paper ;
+    ag:locator "§4.3 p11 (S4.SS3.p11.1)" ;
+    ag:quote "arguments from inability may justify assigning a lower likelihood if evidence demonstrates the AI system lacks a crucial prerequisite capability for a specific harm pathway" .
+
+
+########## What the exception defeats, and what it does not ##########
+
+ex:literal a ag:Conflict ;
+    ag:title "Thorough evaluations defeat the unrestricted reading" ;
+    ag:settledBy "A statement from the authors on whether the limits in section 2.3 are meant to cover evaluations with documented, reliable elicitation." ;
+    ag:comment "CQ for negative evidence: can a search ever be thorough enough for a negative result to count? Clymer et al. and the authors' own sections 4.3 and 5.2 say it can." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:I1unrestricted ;
+    ag:conflicting ex:exception ;
+    ag:raisesQuestion ex:cqIgnorance1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:applies a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The application step, made explicit. It holds only if a clean result taken alone counts as an inability argument." ;
+    ag:text "The inability exception defeats I1 as reconstructed." .
+
+ex:application a ag:DefeasibleInference ;
+    rdfs:label "If evaluations can support low-risk claims, the step in I1 fails." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:applies ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:exception ;
+    ag:rationale "Made a separate step so that the scope distinction can cut the application without touching the exception, which both sources accept." ;
+    ag:scheme ex:exceptionalCase1 .
+
+ex:challenge a ag:Conflict ;
+    ag:title "Strong evaluations may support a low-risk claim" ;
+    ag:settledBy "Evidence of adequate elicitation and a demonstrated lack of the capabilities required by the risk pathways." ;
+    ag:comment "CQ for negative evidence: was the search thorough enough for the negative result to count? If it was, the step in I1 fails." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:I1 ;
+    ag:conflicting ex:applies ;
+    ag:raisesQuestion ex:cqIgnorance1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:scopeReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored scope distinction. The authors do not write it, and it is not their reply. It is built from the conditions Clymer et al. list and from the authors' acceptance of inability arguments. The paper does not say what turns a failed attempt into a demonstrated lack." ;
+    ag:text "A clean result taken alone is not an inability argument: that needs reliable elicitation and the other listed premises, documented, so the exception does not reach I1." .
+
+ex:counter a ag:DefeasibleInference ;
+    rdfs:label "Curator's scope distinction: an inability argument has premises that a clean result alone lacks." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:scopeReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:ftElicits, ex:reply ;
+    ag:rationale "Curator reasoning. Fair to the paper as a charitable reading, since two sections accept inability arguments; not something the paper states." ;
+    ag:scheme ex:classification2 .
+
+ex:answer a ag:Conflict ;
+    ag:title "Evidence of inability may leave the claim about selective tests intact" ;
+    ag:settledBy "Evidence that the low-risk estimate rests on a demonstrated lack of requisite capabilities, and whether it addresses selective tests alone." ;
+    ag:comment "CQ of classification: does a clean result taken alone meet the definition of an inability argument? The exception itself stays accepted." ;
+    rdfs:comment "Defeater, undercutting: the scope distinction does not deny the exception, it cuts its application to I1. Curator reasoning, encoded as an undercutter, so it succeeds by form; remove it and I1 loses its support." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:application ;
+    ag:conflicting ex:scopeReply ;
+    ag:raisesQuestion ex:cqException1 ;
+    ag:curationStatus ag:Proposed .
+
+
+########## Schemes (labels describe the pattern; the arity is checked, and each lists its critical questions) ##########
+
+ex:negativeEvidence3 a ag:Scheme ;
+    rdfs:label "argument from negative evidence, criticised (argument from ignorance and its critical questions)" ;
+    ag:criticalQuestion ex:cqIgnorance1, ex:cqIgnorance2 ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:negativeEvidence2 a ag:Scheme ;
+    rdfs:label "argument from negative evidence, criticised (argument from ignorance and its critical questions)" ;
+    ag:criticalQuestion ex:cqIgnorance1, ex:cqIgnorance2 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:expertOpinion3 a ag:Scheme ;
+    rdfs:label "argument from expert opinion" ;
+    ag:criticalQuestion ex:cqExpert1, ex:cqExpert2, ex:cqExpert3, ex:cqExpert4, ex:cqExpert5, ex:cqExpert6 ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:commitment2 a ag:Scheme ;
+    rdfs:label "argument from commitment" ;
+    ag:criticalQuestion ex:cqCommitment1, ex:cqCommitment2 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:exceptionalCase1 a ag:Scheme ;
+    rdfs:label "argument from an exceptional case" ;
+    ag:criticalQuestion ex:cqException1 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:classification2 a ag:Scheme ;
+    rdfs:label "argument from verbal classification" ;
+    ag:criticalQuestion ex:cqClass1, ex:cqClass2 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+
+########## Critical questions (one node each; a conflict points to the one it raises with ag:raisesQuestion) ##########
+
+ex:cqIgnorance1 a ag:CriticalQuestion ;
+    ag:question "How thorough was the search?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqIgnorance2 a ag:CriticalQuestion ;
+    ag:question "Who has the burden of showing that the search was thorough enough?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert1 a ag:CriticalQuestion ;
+    ag:question "Is the source a genuine expert?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert2 a ag:CriticalQuestion ;
+    ag:question "Is the source an expert in the field the assertion is in?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert3 a ag:CriticalQuestion ;
+    ag:question "What exactly did the source assert?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert4 a ag:CriticalQuestion ;
+    ag:question "Is the source personally reliable and unbiased?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert5 a ag:CriticalQuestion ;
+    ag:question "Is the assertion consistent with what other experts say?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert6 a ag:CriticalQuestion ;
+    ag:question "Is the assertion based on evidence, and is that evidence consistent with what is measured?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqCommitment1 a ag:CriticalQuestion ;
+    ag:question "Does the text really commit the authors to the claim?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqCommitment2 a ag:CriticalQuestion ;
+    ag:question "Is there another passage that takes it back?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqException1 a ag:CriticalQuestion ;
+    ag:question "Does the case at hand fall under the exception?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqClass1 a ag:CriticalQuestion ;
+    ag:question "Does the case have the defining properties?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqClass2 a ag:CriticalQuestion ;
+    ag:question "Is the definition the one the sources use?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+
+########## An observation for the authors, recorded on the least-supported premise ##########
+
+ex:elicitationObservation a ag:CuratorNote ;
+    prov:wasAttributedTo ex:curator ;
+    ag:about ex:elicitation ;
+    ag:noteKind ag:ObservationForAuthors ;
+    ag:title "How often is a capability under-elicited?" ;
+    ag:body "Of the three premises of I1, the frequency claim that under-elicitation is likely the norm is the only one stated without a citation, and it is the one that sections 4.3 and 5.2 lean against when evaluation results that demonstrate a lack of capability justify very low likelihoods. Both can hold given a criterion for when a negative result is a demonstrated lack and not a failed attempt; Clymer et al. make reliable elicitation a premise the developer must justify. Could the paper give a base rate, measured elicitation gaps (how often and by how much capabilities absent from pre-deployment evaluations were later drawn out by fine-tuning, scaffolding or users), and a stated threshold in the workbook for when an evaluation result may lower a likelihood band, such as documented elicitation effort and a margin of safety?" ;
+    ag:cites ex:elicitationPassage, ex:replyPassage, ex:inabilityUsePassage, ex:ftElicitsPassage ;
+    ag:curationStatus ag:Proposed .
+
+
+########## Sources, curator, extraction runs ##########
+
+ex:paper a ag:SourceDocument ;
+    dcterms:creator "Wisakanto et al." ;
+    dcterms:date "2025" ;
+    dcterms:source "https://arxiv.org/html/2504.18536v3" ;
+    dcterms:title "Adapting Probabilistic Risk Assessment for AI" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/pra-for-ai-v3.txt" ;
+    ag:sha256 "af5b4a0187ae5c89a37826f9a44115b8d168378bb1ba08c18d1be105bb30a69e" ;
+    ag:version "arXiv 2504.18536v3, 2025-07-02" .
+
+ex:clymer a ag:SourceDocument ;
+    dcterms:creator "Clymer et al." ;
+    dcterms:date "2024" ;
+    dcterms:source "https://arxiv.org/abs/2403.10462" ;
+    dcterms:title "Safety Cases: How to Justify the Safety of Advanced AI Systems" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/objections-fetched/clymer.txt" ;
+    ag:sha256 "26232a4b16971c45215d712d92ca2b940b14a9e6600fe39100faf6c160638516" ;
+    ag:version "Fetched raw header: arXiv 2403.10462v2, 2024-03-18" .
+
+ex:curator a prov:Person ;
+    rdfs:label "Argument analyst, proposed reconstruction" ;
+    ag:curationStatus ag:Proposed .
+
+ex:extraction a ag:Extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Codex, source-guided reconstruction" ;
+    ag:promptId "pra-reconstruction-v1" ;
+    ag:runId "2026-12-05-pra" .
+
+ex:auditExtraction a ag:Extraction ;
+    rdfs:comment "Quotes added during the audit of 6 December 2026. Each was located in the raw text by script and is written as the exact raw substring." ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Claude Fable 5.2, audit pass, quotes located by script" ;
+    ag:promptId "pra-audit-v1" ;
+    ag:runId "2026-12-06-pra-audit" .

@@ -1,0 +1,33 @@
+{
+ "source_id": "metr-survey-2026-05",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "metr-survey-2026-05.txt",
+ "raw_sha256": "d06c956e31bdcb1352c670cec7dd84a2fb8d866f7ddd56c820c0cbe8085c8bc1",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:41+00:00",
+  "ended": "2026-12-06T02:36:41+00:00",
+  "chunk": [
+   0,
+   1
+  ],
+  "chunk_chars": [
+   0,
+   29667
+  ],
+  "source_chars": 29667
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

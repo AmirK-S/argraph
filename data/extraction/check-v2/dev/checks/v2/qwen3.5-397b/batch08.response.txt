@@ -1,0 +1,28 @@
+
+
+{
+  "results": [
+    {
+      "id": "s16",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "overstatement",
+          "scope_loss"
+        ],
+        "reason": "'non-trivial' is strengthened to 'hard' and 'infrequency' is dropped from the dependency condition."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote does not contain the statement about 'takeoff pace' depending on discovery difficulty."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim addresses 'takeoff pace' (capability progress, L3) depending on discovery difficulty, not the translation of task speed-ups into research throughput (L2)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,802 @@
+[
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/00",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 0,
+  "claim": "In a Feb-Apr 2026 survey of 349 technical workers, participants self-reported a median 1.4-2x change in the value of their work due to AI tools.",
+  "quote": "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2558,
+   2651
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "date_drift",
+    "quantifier_drift"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim adds 'Feb-Apr 2026' and 'a survey of 349 technical workers', which appear neither in the quote nor in the shown context.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "t. We provide more detail on the distinction between value and speed gains in our previous research. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. [[Participants self-reported a median 1.4-2x change in the value in their work due to AI tools.]] The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is su",
+  "quote_in_source": "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/01",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 1,
+  "claim": "The median self-reported speed change from AI tools was 3x, which the authors expect to be higher than the value change.",
+  "quote": "The median self-reported speed change (which we expect to be higher than value change) is 3x.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2652,
+   2745
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim restates the quote's median speed change of 3x and the authors' expectation that it is higher than value change without alteration.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "earch. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. [[The median self-reported speed change (which we expect to be higher than value change) is 3x.]] Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of resp",
+  "quote_in_source": "The median self-reported speed change (which we expect to be higher than value change) is 3x.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/02",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 2,
+  "claim": "Respondents retrospectively estimated 1.3x value uplift in March 2025 and 2x in March 2026, and forecast 2.5x for March 2027.",
+  "quote": "respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2780,
+   2911
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'value uplift' is a paraphrase of the quote's 'value of work', with the same 1.3x, 2x and 2.5x figures and the same March 2025, March 2026 and March 2027 dates.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "rvey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, [[respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.]] Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of ga",
+  "quote_in_source": "respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/03",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 3,
+  "claim": "The authors caution that survey results are not necessarily grounded in reality.",
+  "quote": "Importantly, survey results are not necessarily grounded in reality.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3579,
+   3647
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'not necessarily grounded in reality' matches the quote's 'not necessarily grounded in reality', with the same hedge.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ere are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of gaps between perceived and actual AI-driven productivity. Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated. See detailed results here. [[Importantly, survey results are not necessarily grounded in reality.]] There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average. More broadly, public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments. However, it is difficul",
+  "quote_in_source": "Importantly, survey results are not necessarily grounded in reality.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/04",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 4,
+  "claim": "METR's earlier 2025 study found people overestimated AI's effect on their time spent on tasks by 40 percentage points on average, a reason to doubt self-reported gains.",
+  "quote": "our study in early 2025 found that people overestimated AI’s effect on their time spent on tasks by 40 percentage points on average.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3790,
+   3922
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's '40 percentage points' and 'early 2025' match the quote, and 'a reason to doubt self-reported gains' follows from the quote's finding that people overestimated their own AI effect.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "d past findings of gaps between perceived and actual AI-driven productivity. Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated. See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, [[our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average.]] More broadly, public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments. However, it is difficult to determine the extent to which surveys overestimate productivity gains relative to experimental data.2 Nevertheless, we think that surveys provide a useful source of information about the true impact of AI on productivity. Surveys complement other evidence on AI capabil",
+  "quote_in_source": "our study in early 2025 found that people overestimated AI’s effect on their time spent on tasks by 40 percentage points on average.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/05",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 5,
+  "claim": "Public survey estimates of productivity impacts have tended to be greater than those from field experiments or quasi-experiments.",
+  "quote": "public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "reported",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3938,
+   4073
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'Public survey estimates ... have tended to be greater' matches the quote's 'public estimates of productivity impacts from surveys have tended to be greater' word for word.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "hat especially high change in value estimates are overstated. See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average. More broadly, [[public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments.]] However, it is difficult to determine the extent to which surveys overestimate productivity gains relative to experimental data.2 Nevertheless, we think that surveys provide a useful source of information about the true impact of AI on productivity. Surveys complement other evidence on AI capabilities - benchmarks, RCTs, data from wide deployment - each with different blind spots (more detail here). Surveys are cheap, broad, and straightforward",
+  "quote_in_source": "public estimates of productivity impacts from surveys have tended to be greater than those from field experiments or quasi-experiments.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/06",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 6,
+  "claim": "METR staff gave the lowest value-change answers of any subgroup studied, possibly because they have in mind past findings of gaps between perceived and actual productivity.",
+  "quote": "METR staff give the lowest change in value answers of any subgroup we study.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3203,
+   3279
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "not_entailed",
+   "errors": [
+    "extrapolation"
+   ],
+   "unknown_codes": [],
+   "explanation": "The claim's 'possibly because they have in mind past findings of gaps' gives a causal explanation that the quote does not state; the quote reports only 'the lowest change in value answers of any subgroup we study'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. [[METR staff give the lowest change in value answers of any subgroup we study.]] We expect that this might be due to METR staff having in mind past findings of gaps between perceived and actual AI-driven productivity. Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated. See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questio",
+  "quote_in_source": "METR staff give the lowest change in value answers of any subgroup we study.",
+  "quote_flags": [],
+  "status": "flagged"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/07",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 7,
+  "claim": "Early qualitative review of public outputs suggests that especially high value-change estimates are plausibly overstated.",
+  "quote": "Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated.",
+  "locator": "Summary",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   3418,
+   3549
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'Early qualitative review' matches the quote's 'Early qualitative investigation', and 'plausibly suggests' keeps the source's hedge as 'plausibly suggests' in the quote.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "ons between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of gaps between perceived and actual AI-driven productivity. [[Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated.]] See detailed results here. Importantly, survey results are not necessarily grounded in reality. There are reasons to be skeptical of people's responses to counterfactual questions such as about AI's effect on productivity - for instance, our study in early 2025 found that people overestimated AI's effect on their time spent on tasks by 40 percentage points on average. More broadly, public estimates of productivity impacts from surveys have te",
+  "quote_in_source": "Early qualitative investigation of public outputs plausibly suggests that especially high change in value estimates are overstated.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/08",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 8,
+  "claim": "The authors expect speed-change reports to typically overstate value changes, so speed speed-ups may not translate one-for-one into value.",
+  "quote": "we expect that speed changes would typically overstate value changes.",
+  "locator": "Summary",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   2454,
+   2523
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'expect speed-change reports to typically overstate value changes' matches the quote's 'we expect that speed changes would typically overstate value changes', and its 'may not translate' is a hedged consequence.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "r data, which would have taken significantly longer without AI but isn't that important for their project. We provide more detail on the distinction between value and speed gains in our previous research. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and [[we expect that speed changes would typically overstate value changes.]] See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations b",
+  "quote_in_source": "we expect that speed changes would typically overstate value changes.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/09",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 9,
+  "claim": "The authors consider value as defined in the survey materially closer than speed to a multiplier on employee contribution to AI R&D progress.",
+  "quote": "We think value as defined in this survey is materially closer to what we care about – a multiplier on employee contribution to AI R&D progress.",
+  "locator": "Methodology",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   8468,
+   8611
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'materially closer than speed to a multiplier on employee contribution to AI R&D progress' matches the quote's 'materially closer to what we care about, a multiplier on employee contribution to AI R&D progress'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "borate on the distinction between value and speed gains in previous research. Speed measures may differ from value measures by, for example: Being inflated by individuals doing additional tasks which AI can do well or quickly but which would otherwise not have been worth prioritizing (substitution). Failing to capture ways in which AI makes higher-value tasks possible. Not accounting for decreasing or increasing returns to completing tasks. [[We think value as defined in this survey is materially closer to what we care about - a multiplier on employee contribution to AI R&D progress.]] Speed measures are likely biased upwards with respect to value measures; however, value is also more opaque and harder for respondents to think about.67 Another innovation is attempting to triangulate the truth using measures of internal consistency. We use multiple measures and check for consistency.8 However, these checks are not decisive, and, more fundamentally, even when reporting on the internal consistency of perceptions we have little m",
+  "quote_in_source": "We think value as defined in this survey is materially closer to what we care about – a multiplier on employee contribution to AI R&D progress.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/10",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 10,
+  "claim": "The authors say value gains are only a proxy for whether AI is causing additional AI progress overall, not just for individual researchers.",
+  "quote": "this still is only a proxy answer for the question we really care about, which is whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers",
+  "locator": "Footnotes",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   25847,
+   26035
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'only a proxy for whether AI is causing additional AI progress overall, not just for individual researchers' matches the quote's 'only a proxy answer ... whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "r (ii), which leads them to overestimate productivity improvements (after they substitute into higher-uplift, lower-value tasks). ↩︎ Hopefully our survey also gets people thinking more concretely about their work and uses measures that better track what we care about , but our work to validate this is limited, and in feedback people report survey fatigue, which pushes against this. ↩︎ Further, even if we did succeed in capturing value gains, [[this still is only a proxy answer for the question we really care about, which is whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers]] (e.g. incorporating change in organizational structure, and autonomous AI research contributions). ↩︎ There are other consistency analyses we could perform with existing survey materials, for example mapping plausible ranges of uplift given work time allocation and AI usage intensity by work time category. ↩︎ In particular, selection for people who start and finish surveys, perhaps because they have thought a lot about the topic in question,",
+  "quote_in_source": "this still is only a proxy answer for the question we really care about, which is whether AI capabilities are causing additional AI progress overall, not just for individual AI researchers",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/11",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 11,
+  "claim": "The authors say they do not know how to map respondent-level productivity data to how much faster AI capabilities progress as a result of AI.",
+  "quote": "The deeper problem is that we do not know how to map respondent-level data to the larger question we care about – how much faster AI capabilities progress is going as a result of AI capabilities.",
+  "locator": "Footnotes",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   26759,
+   26954
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'respondent-level productivity data' and 'how much faster AI capabilities progress as a result of AI' match the quote's 'respondent-level data' and 'how much faster AI capabilities progress is going as a result of AI capabilities'.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "age intensity by work time category. ↩︎ In particular, selection for people who start and finish surveys, perhaps because they have thought a lot about the topic in question, or have unusual views on AI usage. ↩︎ Note that it is not obvious which summary statistic is most appropriate. One justification for geometric mean as a summary statistic for our data might be that participants have multiplicative response errors, which seems plausible. [[The deeper problem is that we do not know how to map respondent-level data to the larger question we care about - how much faster AI capabilities progress is going as a result of AI capabilities.]] ↩︎ In fact, we are surprised that the gap between speed and value measures is not larger. We expected many cases where people were substituting into very different tasks (e.g. academics using AI web development capabilities to make small websites) which would provide small increases in value but naively suggest dramatic time savings (e.g. the website might have taken 30x as long, which would mean that if you later spent 4 hours of your working",
+  "quote_in_source": "The deeper problem is that we do not know how to map respondent-level data to the larger question we care about – how much faster AI capabilities progress is going as a result of AI capabilities.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/12",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 12,
+  "claim": "Because of a convenience sample with very low response rates, the survey results plausibly suffer from significant selection bias.",
+  "quote": "so our results plausibly suffer from significant selection bias.",
+  "locator": "Methodology",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "opinion",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   9468,
+   9532
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The quote's 'so our results plausibly suffer from significant selection bias' ties the bias to the convenience sample and low response rates just before it, and the claim keeps the 'plausibly' hedge.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "consistency of perceptions we have little means to test whether perceptions match reality. Participants come from a convenience sample. They were largely sourced from GitHub, academics via institutional or conference directories, METR, METR staff's professional networks, and X (formerly twitter). Response rates are typically low - approximately 2% for respondents we email, although very significantly higher among METR staff and their networks - [[so our results plausibly suffer from significant selection bias.]] 9 Approximately 70% of participants were paid to take the survey (per-hour or fixed payment); of participants who were paid, average pay is $200. Respondents averaged 12 years programming, 19 months using AI for programming, and 7 months using agentic AI coding tools. 48% are US-based. 50% regularly use Claude Code. Academics and PhD students represent 37% of the sample. Around half of respondents are based in the US and one-quarter in Europe.",
+  "quote_in_source": "so our results plausibly suffer from significant selection bias.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/13",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 13,
+  "claim": "Perceived value gains were higher among respondents who use AI more, have more experience with AI tools, or use Claude Code or Codex.",
+  "quote": "we find higher perceived value gains among respondents who use AI more, who have more experience using AI tools, or who use Claude Code or Codex.",
+  "locator": "Productivity gains by subgroups",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   13598,
+   13743
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's list of higher perceived value gains (AI use, experience with AI tools, Claude Code or Codex) matches the quote's list word for word in substance.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "n respondent retrospectively claims that their uplift was around 1.3x in March 2025; they expect 2.5x in 2027. We think that averages this high are plausible estimates of typical participant beliefs. The values for March 202512 and today13 are consistent with past self-reports in public research, and we find that participants are at least moderately self-consistent in their survey answers. Productivity gains by subgroups As would be expected, [[we find higher perceived value gains among respondents who use AI more, who have more experience using AI tools, or who use Claude Code or Codex.]] On the other hand, METR employees tend to report lower value gains. We think that there are many possible hypotheses which could explain this result, including but not limited to: METR staff are more familiar with METR's previous findings on gaps between perceived and actual AI-driven uplift, which causes them to downgrade their estimates closer to the 'true' value. METR staff overindex on METR's previous findings on gaps between perceived an",
+  "quote_in_source": "we find higher perceived value gains among respondents who use AI more, who have more experience using AI tools, or who use Claude Code or Codex.",
+  "quote_flags": [],
+  "status": "verified"
+ },
+ {
+  "id": "2026-12-06-r1/metr-survey-2026-05/14",
+  "run_id": "2026-12-06-r1",
+  "source_id": "metr-survey-2026-05",
+  "index": 14,
+  "claim": "The median participant claimed they would sacrifice 29% of their salary to keep AI tool access for one month, though the authors consider this evidence weak.",
+  "quote": "the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.",
+  "locator": "Willingness-to-accept analysis",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "format_problems": [],
+  "quote_found": true,
+  "span": [
+   19802,
+   19917
+  ],
+  "extraction": {
+   "prompt_id": "extract-v1",
+   "prompt_sha256": "8e884487e3a3ec5898fc38629c93164038ef6da27190ced7088cdde608df76db",
+   "model": "sonnet (Claude Code subagent)",
+   "backend": "replay",
+   "run_id": "2026-12-06-r1",
+   "started": "2026-12-06T02:36:41+00:00",
+   "ended": "2026-12-06T02:36:41+00:00",
+   "chunk": [
+    0,
+    1
+   ],
+   "chunk_chars": [
+    0,
+    29667
+   ],
+   "source_chars": 29667
+  },
+  "check": {
+   "verdict": "entailed",
+   "errors": [],
+   "unknown_codes": [],
+   "explanation": "The claim's 'claimed they would sacrifice 29% of their salary ... for one month' matches the quote, and its 'though the authors consider this evidence weak' adds a caveat rather than a stronger claim.",
+   "problems": [],
+   "prompt_id": "check-v1",
+   "prompt_sha256": "65e27aba66476e337814916d8c6afb469b6ace9a35cca0ae4318e011ffff7687",
+   "model": "haiku (Claude Code subagent)",
+   "backend": "replay"
+  },
+  "human_verdict": "",
+  "note": "",
+  "context": "d anticipated future value uplift compares with self-reported present value uplift in future. Appendix Exact phrasings of key questions Willingness-to-accept analysis If real in some sense, perceived changes in value of work due to AI on the order of 2x would appear to have major implications for revealed preferences. For instance, naively it seems like workers should be willing to make large sacrifices to retain access to AI tools. Indeed, [[the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.]] Although we interpret this finding as suggesting broad consistency between average answers among our survey participants, we consider the evidence to be weak. First, we have many uncertainties about data quality. Our salary estimates come from Claude Opus 4.6 making a best estimate of base pay given the participants' employer and location; we have done some validation of these numbers, but not nearly enough to feel confident about their accura",
+  "quote_in_source": "the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.",
+  "quote_flags": [],
+  "status": "verified"
+ }
+]

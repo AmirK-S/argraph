@@ -1,0 +1,44 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s01",
+  "claim": "Models' 80% time horizons are 4-6x shorter than their 50% horizons, so even models that sometimes succeed on difficult tasks cannot reliably perform tasks of moderate length.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "models’ 80% time horizons are 4-6x shorter",
+  "context": "ons Other Total GPT-4 1106 4 6 8 12 1 31 o1 6 7 16 2 1 32 Time horizons at 50% success rate vs 80% success rate To check whether our choice of 50% success rate affects the long-run trend, we also compute the time horizon at which AI agents succeed at tasks with 80% success rate, shown in Figure 17. The doubling time in 80% time horizon (204 days) is similar to the doubling time of 50% time horizon (207 days), within margin of error. However, [[models' 80% time horizons are 4-6x shorter]] , suggesting that even models that sometimes succeed on difficult and diverse tasks cannot reliably perform tasks of moderate length. Due to the limited dataset, we cannot confidently measure time horizons at very high success rates (e.g. 95%)- see Section E.3. 3.3 Qualitative analysis By examining transcripts from 31 randomly sampled unsuccessful GPT-4 1106 agent runs and 32 o1 runs, we observe that models seem to have improved greatly in term"
+ },
+ {
+  "id": "s20",
+  "claim": "If future progress follows the faster 2024-2025 trend, one-month-horizon AI would arrive sooner, with half the probability in 2027 and even late 2026.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "model",
+  "quote": "follows the 2024–2025 trend, 1-month AI would arrive sooner, with half the probability in 2027 and even late 2026.",
+  "context": "l distribution of baseline times. Note our confidence in the 2024-2025 only trend is low because there are only seven frontier models in this time span. Because our analysis puts low probability on the growth rate of time horizon on our tasks being much slower than one doubling every 8 months, the uncertainty in the extrapolated date of 1-month AI is fairly small (80% CI width about 2 years, central estimate mid-2029). If future progress instead [[follows the 2024-2025 trend, 1-month AI would arrive sooner, with half the probability in 2027 and even late 2026.]] It is possible that systematic biases and alternate methodologies have a greater impact on forecasts, and we discuss these in Appendix H. In addition, due to the inherent difficulty of predicting the future, real forecasts will have larger error than this naive extrapolation, which we discuss below. Task distribution limitations We note several differences between this task suite and realistic tasks in Appendix B.2: in short, realistic tasks ra"
+ }
+]

@@ -1,0 +1,21 @@
+
+
+{
+  "results": [
+    {
+      "id": "s05",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation",
+        "link_mismatch"
+      ],
+      "explanation": "The claim adds the word 'agentic' which is not in the quote, and the quote's subject of commit share does not address the link's requirement of task speed-up."
+    },
+    {
+      "id": "s17",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately reflects the quote's prediction and attribution within the context of the authors' beliefs."
+    }
+  ]
+}

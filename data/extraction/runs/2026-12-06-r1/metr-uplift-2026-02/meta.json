@@ -1,0 +1,33 @@
+{
+ "source_id": "metr-uplift-2026-02",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "metr-uplift-2026-02.txt",
+ "raw_sha256": "6d0d88ed863682802758eb4c659981c5eba1fb79dfc7fcd815fe60cb97ec2781",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "ff802c816187465b770d49016602ceeeb093778c7f8d21a31600cd8d06ab1e71",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:41+00:00",
+  "ended": "2026-12-06T02:36:41+00:00",
+  "chunk": [
+   0,
+   1
+  ],
+  "chunk_chars": [
+   0,
+   12458
+  ],
+  "source_chars": 12458
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "2b7338f54de249f528897b1a27e1546f1a9335ec9ffae06bfd2d8a6ddc6e7b28",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

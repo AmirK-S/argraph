@@ -1,0 +1,33 @@
+{
+ "source_id": "re-bench-2024",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "re-bench-2024.txt",
+ "raw_sha256": "0f1b5d7de48546afcdfc07810bffca9632c2eb73fca4b3c9e4e752a0a6a1b5ca",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "50b2959037dc628d6a228aa0749374bdb3039e3cb34fb81b286e7e4bd0bd5d84",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:40+00:00",
+  "ended": "2026-12-06T02:36:40+00:00",
+  "chunk": [
+   0,
+   4
+  ],
+  "chunk_chars": [
+   0,
+   38422
+  ],
+  "source_chars": 127085
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "797d88edde9efb4fd942dee25624446a45c8bb9bec0112c92b8da4b915911ebf",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

@@ -1,0 +1,77 @@
+You check claims that another model extracted from a research source. For each claim you answer three separate questions. Answer each one on its own: a "no" to one question must not change your answer to another.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]].
+
+Question A, in context. Read the whole passage, the quote and the text around it. Does the source say, at that place, what the claim says, with the same strength, numbers, dates, conditions, population and speaker? The claim may paraphrase. It may use words that are in the passage but outside the quote, for example the sentence that continues a quote cut at a line break. Answer "no" only when the claim says more than the passage or something different from it: it widens what the passage says of named systems or a named setting to a general statement, drops a hedge or a condition, changes a number or a threshold, or gives the authors a view they report from others. Do not answer "no" because the quote is short; that is question B. Codes for a "no" (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+
+Question B, quote alone. Now read only the words inside [[ ]]. Would a careful reader of those words alone accept every part of the claim? Answer "no" when the claim needs words that are in the passage but outside the quote: a subject, a number, a condition, the end of a cut sentence. A "no" here with a "yes" to A means the claim is sound and the quote has to be extended.
+
+Question C, filing. Suppose the claim is true. Is it evidence about the assigned link itself, in the direction of the assigned stance ("mixed" accepts either direction)? Answer "no" when the claim is faithful but sits beside the link: it reports adoption or usage where the link is about speed, a property of researchers where the link is about faster tasks, a limit of a study's design or coverage with no stated effect on the link, or a remark about the document itself. Codes for a "no" (use only these):
+- link_mismatch: the quote does not bear on the assigned link at all
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+
+For every item return
+{"id": ..., "in_context": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence naming the exact words that differ"}, "quote_alone": {"answer": "yes" or "no", "reason": "one sentence naming the words the quote lacks"}, "filing": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence"}}
+A "yes" takes an empty error list; a "no" to A or C takes at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s02",
+  "claim": "The authors note the environments are smaller in scope with clearer objectives and shorter feedback loops than real research engineering, so results may overestimate agent capability.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "For example, our environments are smaller in scope and have clearer",
+  "context": "being said, current AI agents are substantially cheaper than human experts per unit time, suggesting that there may be ways to greatly improve AI agent performance in a given time budget by using additional tokens (see Section 6 for more discussion, and Figure 11 for a version of this graph with labor cost on the x-axis). We then discuss ways in which this evaluation may over- or under-estimate the capabilities of AI agents relative to humans. [[For example, our environments are smaller in scope and have clearer]] objectives and shorter feedback loops compared to real-world research engineering. On the other hand, the cost of generation tokens is very cheap relative to human labor, suggesting that optimization of scaffolding and compute usage could substantially improve AI agent performance from what we show here. The remainder of this paper details our methodology, results and analysis. Section 2 provides background on AI R&D automation risk and current"
+ },
+ {
+  "id": "s09",
+  "claim": "The authors acknowledge that the limited number of environments and short time horizons leave significant gaps in coverage of AI R&D.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "number of environments and short time horizons inevitably leave some significant gaps, which we",
+  "context": "ill be maintainable and expandable over time, making design tradeoffs. • Challenging and novel math/theory work. • Creating effective metrics which can then be optimized for. • Environments that demand more generalization/transfer from solutions. • Environments with more overlapping or poorly defined constraints/goals. • Greater engineering complexity. Overall, we believe our suite covers a reasonable variety of AI R&D challenges-but the limited [[number of environments and short time horizons inevitably leave some significant gaps, which we]] hope to address in future iterations of this benchmark. 10 Source Unique Baseliners Total Runs Avg Score ML RS/RE hiring process Professional network Graduate student outreach 43 11 7 45 17 9 0.48 0.98 0.83 Total 61 71 0.64 Table 5: Summary statistics for our human expert baseline runs. 3.4 Comparison to human experts To facilitate direct comparison with human expert performance and ensure our evaluation achieves our second desi"
+ },
+ {
+  "id": "s21",
+  "claim": "Agents' observed progress is rapid at first but slows after the first few hours.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "We observe o1-preview and Claude 3.5 Sonnet making rapid progress initially, but slowing down after the first few hours",
+  "context": "the time waiting for computations to finish). We did not count pauses due to API rate limits or other API errors toward the agents' time usage. More details on agent and human evaluation procedures and API latency can be found in Appendix A. 4.1 Agent performance by time spent We evaluate how agent scores evolve over time, by averaging over log-linear interpolations of scores achieved by the agent across 3 to 5 8-hour attempts per environment. [[We observe o1-preview and Claude 3.5 Sonnet making rapid progress initially, but slowing down after the first few hours]] (see Figure 5), while human experts are slow to start but then make rapid progress. We also note that the AIDE scaffold seems to do better in this setting, continuing to make occasional progress after the Modular agent has stopped. 4.2 Agent performance by number of samples Instead of doing one long run, we also consider best-of-k evaluations with shorter time limits for individual attempts, spending the same total time budget. In these experi"
+ },
+ {
+  "id": "s22",
+  "claim": "Humans show better returns to increasing time budgets than agents, exceeding the best agent scores at 8 hours, which limits how far short-budget agent advantages extend.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "humans display better returns to increasing time budgets, exceeding the best agent scores when given",
+  "context": "completing these tasks under equivalent conditions to those used for agents • score@k results (best score obtained across sample of k runs, similar to pass@k [1]) from o1-preview and Claude 3.5 Sonnet in two different scaffolds across different time limits and number of samples. • Qualitative analysis of task characteristics and agent limitations. All of the AI agents we evaluated outperform humans with a 2-hour time budget (Figure 2). However, [[humans display better returns to increasing time budgets, exceeding the best agent scores when given]] 8 hours, and continuing to improve rapidly under longer total time budgets when evaluated through best-of-k (i.e., using the result from the most successful of k independent experts) with more samples. Qualitatively, we find that most agent solutions score close to 0 (i.e. do not improve on the reference solution), but that agents submit new solutions over 10 times faster than human experts, and occasionally find very successful approaches. Nota"
+ },
+ {
+  "id": "s25",
+  "claim": "The authors state that AI agents automating AI R&D could greatly increase skilled research labor and likely accelerate further progress, potentially causing a runaway feedback loop.",
+  "link": "L3",
+  "stance": "supports",
+  "kind": "opinion",
+  "quote": "research labor available to AI developers, which would likely accelerate further progress, potentially",
+  "context": "valuation frameworks around specific capability risks, particularly those involving potential misuse such as bioweapons development [17] and cyber attacks [18]. However, there 3 exists a distinct challenge in assessing risks downstream of AI systems' capacity for autonomous operation-particularly in the domain of AI research and development itself. The concern is that AI agents automating AI R&D could drastically increase the amount of skilled [[research labor available to AI developers, which would likely accelerate further progress, potentially]] leading to a runaway feedback loop of accelerating progress [19, 8, 9] The consequences of rapidly advancing the pace of scientific discoveries could be dramatic and enable many positive outcomes, but some risks from such acceleration that have been raised include: • Capability progress outpacing the development of safety measure[10]. • Model weight theft leading to proliferation of highly capable AI systems, amplifying other risks[11]. • AI age"
+ }
+]

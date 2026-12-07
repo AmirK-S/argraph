@@ -1,0 +1,82 @@
+
+
+{
+  "results": [
+    {
+      "id": "s15",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote lacks the phrase 'from AI tools' specifying the cause of the speed change."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "s18",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "extrapolation"
+        ],
+        "reason": "Claim includes survey date and sample size not found in the provided passage."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote lacks survey date, sample size, and specific population description."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "Claim reports value change, but the link is about task speed-up which the source distinguishes from value."
+      }
+    },
+    {
+      "id": "s23",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote says 'value of work' while claim specifies 'value uplift'."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "Claim reports value uplift, but the link is about task speed-up."
+      }
+    },
+    {
+      "id": "s24",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "Quote does not include the authors' assessment that the evidence is weak."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "Claim measures willingness to pay for access, not task speed-up."
+      }
+    }
+  ]
+}

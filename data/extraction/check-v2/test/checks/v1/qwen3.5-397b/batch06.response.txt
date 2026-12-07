@@ -1,0 +1,14 @@
+
+
+{
+  "results": [
+    {
+      "id": "s13",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds specific details 'five interviewed researchers' and '900-fold more cognitive labor' that are not present in the quote or surrounding context."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_a": {
+    "decision": "HEDGE",
+    "reason": "Replace the line with “Low-cost generation of candidate papers whose implementations and results require independent checking”: the quoted cost supports artifact production, not established usability. Keeping the original usability claim goes too far given the coding failures, manual-check warning, and reliance on self-review; the hedged claim alone does not establish higher usable research throughput."
+  },
+  "case_b": {
+    "decision": "HEDGE",
+    "reason": "The evidence supports capability on constrained tasks more directly than substantial time savings across frontier research, so keeping the original asserted overstates its scope while withdrawing step 1 entirely discards relevant evidence. The proposed hedge still overreaches: a doubling trend without an absolute task-duration baseline does not establish days-or-weeks capability by 2030, and higher scores under equal time budgets do not directly measure task speed-ups.",
+    "narrow_wording_overreaches": "yes",
+    "better_wording": "Current benchmark results suggest that by 2030 AI systems could perform some well-specified research-engineering tasks with clear instructions and fast automatic scoring; substantial speed-ups on longer, messier frontier research tasks remain uncertain."
+  }
+}

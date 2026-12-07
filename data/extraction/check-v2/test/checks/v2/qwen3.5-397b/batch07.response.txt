@@ -1,0 +1,93 @@
+
+
+{
+  "results": [
+    {
+      "id": "s14",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the text accurately with no differing words."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject matter (economic estimates, substitutability parameter) and context (intelligence explosion)."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim supports the feasibility of rapid capability progress (L3) by arguing against economic bottlenecks."
+      }
+    },
+    {
+      "id": "s21",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the text accurately with no differing words."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the conclusion about the number of experiments not being a fixed input during an intelligence explosion."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim directly supports L2 by linking algorithm efficiency to increased research throughput."
+      }
+    },
+    {
+      "id": "s22",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the text accurately with no differing words."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the conclusion about bottlenecks and the premise about algorithmic progress not slowing."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim supports L3 by removing a potential bottleneck to capability progress."
+      }
+    },
+    {
+      "id": "s25",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim matches the text accurately with no differing words."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the subject 'an intelligence explosion' which is in the preceding sentence."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim supports L3 by describing a rapid rate of capability gain consistent with the thesis."
+      }
+    },
+    {
+      "id": "s30",
+      "in_context": {
+        "answer": "no",
+        "errors": [
+          "overstatement"
+        ],
+        "reason": "The claim says 'The strongest objection' while the text says 'One of the strongest objections'."
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the context about it being an objection, the condition 'beyond some point', and the consequence 'impossible without more compute'."
+      },
+      "filing": {
+        "answer": "yes",
+        "errors": [],
+        "reason": "The claim weakens L2 by asserting a compute bottleneck limits the translation of speed-ups to throughput."
+      }
+    }
+  ]
+}

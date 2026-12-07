@@ -1,0 +1,59 @@
+You check claims that another model extracted from a research source. For each claim you answer three separate questions. Answer each one on its own: a "no" to one question must not change your answer to another.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]].
+
+Question A, in context. Read the whole passage, the quote and the text around it. Does the source say, at that place, what the claim says, with the same strength, numbers, dates, conditions, population and speaker? The claim may paraphrase. It may use words that are in the passage but outside the quote, for example the sentence that continues a quote cut at a line break. Answer "no" only when the claim says more than the passage or something different from it: it widens what the passage says of named systems or a named setting to a general statement, drops a hedge or a condition, changes a number or a threshold, or gives the authors a view they report from others. Do not answer "no" because the quote is short; that is question B. Codes for a "no" (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+
+Question B, quote alone. Now read only the words inside [[ ]]. Would a careful reader of those words alone accept every part of the claim? Answer "no" when the claim needs words that are in the passage but outside the quote: a subject, a number, a condition, the end of a cut sentence. A "no" here with a "yes" to A means the claim is sound and the quote has to be extended.
+
+Question C, filing. Suppose the claim is true. Is it evidence about the assigned link itself, in the direction of the assigned stance ("mixed" accepts either direction)? Answer "no" when the claim is faithful but sits beside the link: it reports adoption or usage where the link is about speed, a property of researchers where the link is about faster tasks, a limit of a study's design or coverage with no stated effect on the link, or a remark about the document itself. Codes for a "no" (use only these):
+- link_mismatch: the quote does not bear on the assigned link at all
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+
+For every item return
+{"id": ..., "in_context": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence naming the exact words that differ"}, "quote_alone": {"answer": "yes" or "no", "reason": "one sentence naming the words the quote lacks"}, "filing": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence"}}
+A "yes" takes an empty error list; a "no" to A or C takes at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s26",
+  "claim": "The authors expect agency training and eventual automation of AI R&D to be more likely to speed up the time horizon trend, while compute scaling could slow it, partly offset by algorithmic improvements.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "Agency training and eventual automation of AI R&D are more likely to speed up the trend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements);",
+  "context": "ize. It may be that benchmarks like HCAST and SWEBench Verified are insufficient for forecasting real-world AI capabilities, and accurate forecasting will require deliberate construction of more realistic benchmarks without these limitations. Future changes in time horizon trends The time horizon trend may significantly change in the future due to factors including agency training, compute scaling, and automation of AI research and development. [[Agency training and eventual automation of AI R&D are more likely to speed up the trend, whereas compute scaling could slow it (but be partially offset by algorithmic improvements);]] a future artificial general intelligence (AGI) could technically have an infinite time horizon. See Appendix E for details. 9 6 Discussion Summary In this paper, we proposed an intuitive, quantitative metric for AI capabilities: the task completion time horizon, which relates AI performance on tasks to the typical length of time human experts require to complete the tasks. We constructed a dataset of 66 shorter SWAA tasks, combined these wit"
+ },
+ {
+  "id": "s27",
+  "claim": "Current AI systems perform much lower on less structured, 'messier' tasks than on the cleaner tasks in the suite.",
+  "link": "L1",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "performance is much lower on less structured, “messier” tasks",
+  "context": "to find the time horizon at which each AI agent has a 50% chance of success, and plot this against the release date of the model. (Figure 17) and find a similar trend, though horizons are roughly 5x shorter. This progress appears to be driven by several key factors: improved logical reasoning, better tool use, and greater reliability and self-awareness in task execution (Section 3.3). We also note several limitations of current systems-notably, [[performance is much lower on less structured, \"messier\" tasks]] (Section F.2). Since our tasks do not perfectly represent the average segment of intellectual labor by researchers and software engineers, this raises the question of external validity (Section 4): whether the exponential trend holds on real-world tasks. We include three supplementary external validity experiments, which find little evidence of performance trends being slower on the somewhat more realistic tasks we tested, but do not rule out th"
+ },
+ {
+  "id": "s29",
+  "claim": "Transcript review of failed runs suggests models have improved greatly in tool use, adapt much better to mistakes, and do better at logical reasoning and code generation.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "models seem to have improved greatly in terms of tool use capabilities",
+  "context": ", models' 80% time horizons are 4-6x shorter, suggesting that even models that sometimes succeed on difficult and diverse tasks cannot reliably perform tasks of moderate length. Due to the limited dataset, we cannot confidently measure time horizons at very high success rates (e.g. 95%)- see Section E.3. 3.3 Qualitative analysis By examining transcripts from 31 randomly sampled unsuccessful GPT-4 1106 agent runs and 32 o1 runs, we observe that [[models seem to have improved greatly in terms of tool use capabilities]] , demonstrate a markedly greater ability to adapt to mistakes (as opposed to repeating unsuccessful actions), and perform much better at parts of tasks requiring logical reasoning or code generation. However, we noticed that AI agents still seem to struggle in intuitively \"messier\" environments- specifically, environments without clear feedback loops, or where the agent needs to proactively seek out relevant information. Table 3.3 shows the categ"
+ }
+]

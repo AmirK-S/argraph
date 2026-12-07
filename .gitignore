@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+
+# iCloud duplicates
+* [0-9]
+* [0-9].*
+
+# Extraction prompts embed the full source text
+data/extraction/runs/*/*/extract.prompt.txt

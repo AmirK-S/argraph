@@ -1,0 +1,33 @@
+{
+ "source_id": "metr-horizons-2025",
+ "run_id": "2026-12-06-r1",
+ "raw_file": "metr-horizons-2025.txt",
+ "raw_sha256": "182fc0fa2fe8a82b041603a1b8772517580f4d8ffe3f069246868f1d70df9b2e",
+ "extraction": {
+  "prompt_id": "extract-v1",
+  "prompt_sha256": "7b02eb9991b47679362aaf60d277e5996abaf3a5e318c93f0d6986cea3283a7c",
+  "model": "sonnet (Claude Code subagent)",
+  "backend": "replay",
+  "run_id": "2026-12-06-r1",
+  "started": "2026-12-06T02:36:40+00:00",
+  "ended": "2026-12-06T02:36:40+00:00",
+  "chunk": [
+   0,
+   4
+  ],
+  "chunk_chars": [
+   0,
+   38209
+  ],
+  "source_chars": 126919
+ },
+ "check": {
+  "prompt_id": "check-v1",
+  "prompt_sha256": "f02a011043f87b7f6b041f9edefb8a93e4bde9fab76ac3ff0ed40bcf5bfd04ff",
+  "model": "haiku (Claude Code subagent)",
+  "backend": "replay"
+ },
+ "parse_problems": [],
+ "extract_seconds": 0.0,
+ "extract_cost_usd": null
+}

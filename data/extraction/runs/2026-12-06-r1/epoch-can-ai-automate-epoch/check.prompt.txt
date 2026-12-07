@@ -1,0 +1,161 @@
+You are an adversarial checker. Another model extracted claims from a research source. Your job is to find every place where a claim says more than, or something different from, its quote. Be strict: a claim passes only if a careful reader of the quote would accept every part of the claim exactly as written, including its strength, numbers, dates, conditions and who is speaking.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]]. Judge the claim against the quote. Use the surrounding text only to resolve references (what "it" or "this" means, who is speaking) and to notice conditions that the claim drops.
+
+Error codes (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+- link_mismatch: the quote does not bear on the assigned link at all
+
+For every item return {"id": ..., "verdict": "entailed" or "not_entailed", "errors": [codes], "explanation": "one sentence naming the exact words that differ"}. "entailed" requires an empty error list; "not_entailed" requires at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "c00",
+  "claim": "Frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks but fail on the open-ended aspects that prevent full automation of Epoch's work.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "While frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks, they fail in the more open-ended aspects that prevent full automation.",
+  "context": "SOURCE_URL: https://epoch.ai/publications/can-ai-automate-epoch Can AI automate Epoch? | Epoch AI Report Oct. 8, 2026 Can AI automate Epoch? Epoch Automation Reports show models can't yet autonomously produce Epoch-quality work. Cite Benchmark page By Kelly Hong and Greg Burnham We gave six models real work tasks from Epoch, such as graphic generation and research design, to test how close they are to automating our work. [[While frontier models such as Claude Fable 5.1 and GPT-6 Astra perform reliably on well-defined tasks, they fail in the more open-ended aspects that prevent full automation.]] Epoch Automation Reports captures these shortcomings. We curate a diverse set of tasks directly from our work at Epoch, provide the models with the necessary context, use the highest available reasoning settings, and have them attempt the tasks without further intervention. We then manually grade the outputs against our own employee standards. These evaluations aim to capture gaps in typical benchmarks, which concentrate on easily verifiable t"
+ },
+ {
+  "id": "c01",
+  "claim": "Computer use by the evaluated models was far more capable than the authors expected.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "Computer use was also far more capable than we expected.",
+  "context": "picture and should be considered alongside the qualitative observations. Fable 5.1 and GPT-6 Astra are broadly tied in the lead Of the six models we evaluated, Fable 5.1 and GPT-6 Astra achieve the highest aggregate scores and lead on most individual task categories as well. Their lead comes mostly from reliability on the well-defined parts of our tasks, such as coding and computational analysis, where their outputs were consistently accurate. [[Computer use was also far more capable than we expected.]] Earlier this year, frontier closed-weight models failed at tasks such as porting an article to Substack. When we tried this again with newer models, they succeeded. We even removed a graphic design task from our suite since Fable 5.1 produced an Epoch-quality output. This design task was more straightforward than others: given a Matplotlib chart and our website repository of instructions and reusable chart components, evaluated models were asked"
+ },
+ {
+  "id": "c02",
+  "claim": "The authors removed a graphic design task from their suite because Fable 5.1 produced an Epoch-quality output on it.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "We even removed a graphic design task from our suite since Fable 5.1 produced an Epoch-quality output.",
+  "context": "es and lead on most individual task categories as well. Their lead comes mostly from reliability on the well-defined parts of our tasks, such as coding and computational analysis, where their outputs were consistently accurate. Computer use was also far more capable than we expected. Earlier this year, frontier closed-weight models failed at tasks such as porting an article to Substack. When we tried this again with newer models, they succeeded. [[We even removed a graphic design task from our suite since Fable 5.1 produced an Epoch-quality output.]] This design task was more straightforward than others: given a Matplotlib chart and our website repository of instructions and reusable chart components, evaluated models were asked to restyle the chart to match Epoch's house style. We now largely automate this step in our own work. Even so, these frontier closed-weight models fall short of fully automating our work due to gaps in the more open-ended parts. One common pattern was failing to pick"
+ },
+ {
+  "id": "c03",
+  "claim": "Epoch now largely automates the chart restyling step in its own work.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "reported",
+  "quote": "We now largely automate this step in our own work.",
+  "context": "iled at tasks such as porting an article to Substack. When we tried this again with newer models, they succeeded. We even removed a graphic design task from our suite since Fable 5.1 produced an Epoch-quality output. This design task was more straightforward than others: given a Matplotlib chart and our website repository of instructions and reusable chart components, evaluated models were asked to restyle the chart to match Epoch's house style. [[We now largely automate this step in our own work.]] Even so, these frontier closed-weight models fall short of fully automating our work due to gaps in the more open-ended parts. One common pattern was failing to pick up Epoch's standards, despite being given ample reference material. These models consistently missed implicit conventions that humans would pick up, such as our visual style or what our audience cares about. Their research judgment was also weak: they struggled to design informative"
+ },
+ {
+  "id": "c04",
+  "claim": "None of the frontier closed-weight models made factual errors in their data insights.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "None of the frontier closed-weight models made factual errors in their data insights.",
+  "context": "nsight Generation tasks, where models are asked to produce a data insight using arXiv data on physics papers. Kimi K3 based its entire insight on a data filtering error: Kimi K3 output on \"arXiv\" task Although AI mentions in physics papers have increased since ChatGPT, they have not increased as sharply as presented here. Kimi K3 computed these numbers across all arXiv papers, not just physics papers, and never checked whether its filter worked. [[None of the frontier closed-weight models made factual errors in their data insights.]] These factual inaccuracies show up in other task outputs as well, such as Kimi K3's wealth redistribution diagram where returns flow from people into capital assets: Kimi K3 output on \"Wealth Redistribution\" task The prompt describes people earning returns from capital assets, and the generated caption refers to \"assets that pay a return\", but the visual does not follow this described flow. Despite Kimi K3 repeatedly working on this part of the"
+ },
+ {
+  "id": "c05",
+  "claim": "Frontier closed-weight models consistently missed implicit conventions such as Epoch's visual style and audience interests despite ample reference material.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "These models consistently missed implicit conventions that humans would pick up, such as our visual style or what our audience cares about.",
+  "context": "otlib chart and our website repository of instructions and reusable chart components, evaluated models were asked to restyle the chart to match Epoch's house style. We now largely automate this step in our own work. Even so, these frontier closed-weight models fall short of fully automating our work due to gaps in the more open-ended parts. One common pattern was failing to pick up Epoch's standards, despite being given ample reference material. [[These models consistently missed implicit conventions that humans would pick up, such as our visual style or what our audience cares about.]] Their research judgment was also weak: they struggled to design informative experiments and often presented results from flawed setups as key findings. Open-weight models struggle where closed-weight models are reliable Open-weight models lag further behind. They struggle not only on the open-ended parts of tasks, but also on the well-defined parts that closed-weight models handle reliably. We can see this through one of our Data Insight Genera"
+ },
+ {
+  "id": "c06",
+  "claim": "The models' research judgment was weak: they struggled to design informative experiments and often presented results from flawed setups as key findings.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "Their research judgment was also weak: they struggled to design informative experiments and often presented results from flawed setups as key findings.",
+  "context": "tch Epoch's house style. We now largely automate this step in our own work. Even so, these frontier closed-weight models fall short of fully automating our work due to gaps in the more open-ended parts. One common pattern was failing to pick up Epoch's standards, despite being given ample reference material. These models consistently missed implicit conventions that humans would pick up, such as our visual style or what our audience cares about. [[Their research judgment was also weak: they struggled to design informative experiments and often presented results from flawed setups as key findings.]] Open-weight models struggle where closed-weight models are reliable Open-weight models lag further behind. They struggle not only on the open-ended parts of tasks, but also on the well-defined parts that closed-weight models handle reliably. We can see this through one of our Data Insight Generation tasks, where models are asked to produce a data insight using arXiv data on physics papers. Kimi K3 based its entire insight on a data filtering er"
+ },
+ {
+  "id": "c07",
+  "claim": "Models can identify promising research directions but lack the judgment to follow through successfully.",
+  "link": "L2",
+  "stance": "mixed",
+  "kind": "measured",
+  "quote": "Models can identify promising research directions, but lack judgment to successfully follow through.",
+  "context": "and GPT-6 Astra broadly lead, they still fall short of automating our work. Open-weight models lag further behind, struggling even on the well-defined tasks that frontier models handle reliably. Models struggle to pick up Epoch's standards, even with ample reference material. They miss implicit conventions such as our visual style and the kinds of topics our audience cares about, or produce more information-dense outputs than our typical work. [[Models can identify promising research directions, but lack judgment to successfully follow through.]] They struggle to design experiments that measure what they claim and treat flawed results as key findings. Although several tasks involve open-ended exploration with a large idea space, models often converge on similar ideas. Related Work Prior work has explored evaluating models on work automation, including GDPval, AutomationBench, and the Remote Labor Index (RLI). These benchmarks use realistic work tasks, but simplify them, limiting what c"
+ },
+ {
+  "id": "c08",
+  "claim": "Models sometimes recognize mistakes in their experiment setups but still treat the flawed results as key findings that drive the rest of the proposal.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "We find that models sometimes recognize these mistakes, but treat the flawed results as key findings that drive the rest of the proposal.",
+  "context": "osal is only valuable if its experiments can be carried out and actually measure what they claim to. Models present results driven by flaws in their own experiment setup as key findings Alongside designing vague experiments, models also make mistakes setting up the experiments that they do run. Such mistakes are common in research, so we do not penalize models for them. What matters is how they handle the flawed results in informing next steps. [[We find that models sometimes recognize these mistakes, but treat the flawed results as key findings that drive the rest of the proposal.]] For example, consider GPT-6 Astra's research proposal. It asks whether AI agents fail to improve because they don't collect useful evidence or use existing evidence. In the pilot experiment, it tested whether models could figure out the hidden rule behind a simple puzzle by trying a limited number of inputs and seeing their outputs. GPT-6 Astra compared how well they did when choosing their own inputs versus when given inputs designed to reveal"
+ },
+ {
+  "id": "c09",
+  "claim": "The authors conclude that AI cannot yet replace workers, at least not at Epoch.",
+  "link": "L2",
+  "stance": "weakens",
+  "kind": "opinion",
+  "quote": "We find that it cannot yet replace workers, at least not at Epoch.",
+  "context": "includes learning generalizable patterns from examples, designing good research experiments, and drawing meaningful conclusions from results. In studying AI capabilities at open-ended tasks drawn from Epoch, we have two goals. First, we aim to provide a fuller view of AI capabilities than current benchmarks, which typically focus on well-defined, easy-to-grade tasks. Second, we want to shed light on how close AI is to automating work end-to-end. [[We find that it cannot yet replace workers, at least not at Epoch.]] We plan to add results as new models are released, informing questions about AI adoption and automation over time. About the authors Kelly Hong Kelly Hong is a researcher at Epoch AI, where she focuses on evaluating AI capabilities in realistic settings. Before joining Epoch AI, she worked on evaluations and retrieval at Chroma, where she published Context Rot, a study of how model performance degrades as inputs grow longer. Greg Burnham Greg"
+ },
+ {
+  "id": "c10",
+  "claim": "On open-ended tasks, models often converge on similar ideas despite a large idea space, which may limit the diversity of research directions explored.",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "However, we find that models often converge on similar ideas.",
+  "context": "t pushes for more descriptive captions: Descriptions are thin paraphrases: UBS 'Everyone gets free public services' drops 'covering all basic needs, including food and housing'; UBC 'Everyone gets capital that earns a return' drops 'their own' Feedback from Fable 5.1 subagent Models converge on similar ideas, despite a large idea space On open-ended tasks with many possible directions, we may expect models to produce a diverse range of ideas. [[However, we find that models often converge on similar ideas.]] For example, when we tasked models with creating a Data Insight using Epoch's polling data, Fable 5.1, Gemini 3.8 Flash, and Grok 4.6 all converged on the same topic: Fable 5.1, Gemini 3.8 Flash, and Grok 4.6 on \"Polling\" task The idea space is somewhat more limited here, since models have to work within the polling dataset and avoid topics that have already been published. Yet there are still enough candidates that we did not expect three out o"
+ },
+ {
+  "id": "c11",
+  "claim": "The authors say existing benchmarks may overstate progress if a model has been optimized to score well on them.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "These existing benchmarks may also overstate progress if a model has been optimized to score well on them.",
+  "context": "tcomings. We curate a diverse set of tasks directly from our work at Epoch, provide the models with the necessary context, use the highest available reasoning settings, and have them attempt the tasks without further intervention. We then manually grade the outputs against our own employee standards. These evaluations aim to capture gaps in typical benchmarks, which concentrate on easily verifiable tasks that capture only a subset of real work. [[These existing benchmarks may also overstate progress if a model has been optimized to score well on them.]] By combining the systematic approach of benchmarks with the holistic impressions that come from testing models on real work, we expose capability gaps that existing benchmarks miss and inform broader questions about AI adoption. Key findings: Although Fable 5.1 and GPT-6 Astra broadly lead, they still fall short of automating our work. Open-weight models lag further behind, struggling even on the well-defined tasks that frontier models handle"
+ },
+ {
+  "id": "c12",
+  "claim": "The gap between model capability on realistic open-ended tasks and what benchmark scores suggest is larger than the benchmarks indicate.",
+  "link": "L3",
+  "stance": "weakens",
+  "kind": "measured",
+  "quote": "This capability gap is larger than existing benchmark scores suggest.",
+  "context": "tput on \"Wealth Redistribution\" task The prompt describes people earning returns from capital assets, and the generated caption refers to \"assets that pay a return\", but the visual does not follow this described flow. Despite Kimi K3 repeatedly working on this part of the diagram, its fixation on minor design details caused it to miss this larger communication error. In contrast, all frontier closed-weight model graphics were factually accurate. [[This capability gap is larger than existing benchmark scores suggest.]] For example, Kimi K3 scores 158 on the Epoch Capabilities Index (ECI), which combines results from many AI benchmarks into a single measure of general capability. This is roughly tied with closed-weight models like Grok 4.6, despite Kimi K3 struggling on basic tasks that Grok 4.6 handles more reliably. Realistic open-ended tasks like these may reveal weaknesses that existing benchmarks miss. Models fail to learn generalizable patterns from exam"
+ },
+ {
+  "id": "c13",
+  "claim": "The authors note the frontier is evolving rapidly but gaps remain in the open-ended parts of work.",
+  "link": "L3",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "The frontier is evolving rapidly, but we still see gaps in the more open-ended parts of work.",
+  "context": "s, such as GPT-6 Astra in Codex. Some observed differences may reflect the harness rather than the model itself. For instance, GPT-6 Astra in Codex with its built-in browser extension may help boost performance compared to Qwen 3.8 Max in Qwen Code with the Chrome DevTools MCP. We chose this setup to reflect how people actually use these models in their work, but we acknowledge it may introduce advantages for some models over others. Conclusion [[The frontier is evolving rapidly, but we still see gaps in the more open-ended parts of work.]] The best-performing closed-weight models are reliable on well-defined tasks, such as coding, data analysis, and computer use. However, they consistently fall short on the judgment that drives real work. This includes learning generalizable patterns from examples, designing good research experiments, and drawing meaningful conclusions from results. In studying AI capabilities at open-ended tasks drawn from Epoch, we have two goals. First, we aim"
+ },
+ {
+  "id": "c14",
+  "claim": "The authors caution that results come from a small, Epoch-specific task suite run once per model and should not be read as a general measure of what AI can or cannot do.",
+  "link": "L1",
+  "stance": "mixed",
+  "kind": "opinion",
+  "quote": "These results should not be read as a general measure of what AI can or cannot do across all work tasks.",
+  "context": "re they could generate any idea out of nine broad directions: Kimi K3 and Qwen 3.8 Max on \"Benchmarking (9 Questions)\" task Limitations We acknowledge the following limitations of this benchmark: Small sample size. We have a limited task suite, and we run each model only once per task. Given that manual grading is time-intensive, we prioritize in-depth qualitative analysis over more runs. Scores are therefore noisy and may shift with more runs. [[These results should not be read as a general measure of what AI can or cannot do across all work tasks.]] Subjective grading. Many of our evaluation criteria involve subjective judgment, so the numerical scores should not be treated as ground truth. Specific numbers could change with different rubric item definitions or different graders. We include these numbers to give a rough sense of how models compare and how close each task is to being fully automated. We believe that the qualitative findings are more informative than these exact numbers. Epoc"
+ }
+]

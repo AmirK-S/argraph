@@ -1,0 +1,34 @@
+
+
+{
+  "results": [
+    {
+      "id": "s07",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim accurately paraphrases the quote, resolving 'Currently' to 'As of the paper' based on the context."
+    },
+    {
+      "id": "s12",
+      "verdict": "not_entailed",
+      "errors": [
+        "scope_loss"
+      ],
+      "explanation": "The claim says 'without more compute' instead of the quote's specific condition 'without commensurate increases in computational power'."
+    },
+    {
+      "id": "s28",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": "The claim matches the quote and context exactly regarding the researcher, estimate, and scenario."
+    },
+    {
+      "id": "s30",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds the premise 'Because small-scale experiments are limited by coding time' which appears in the context but not in the quote itself."
+    }
+  ]
+}

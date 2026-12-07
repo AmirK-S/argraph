@@ -1,0 +1,44 @@
+
+
+{
+  "results": [
+    {
+      "id": "s04",
+      "verdict": "not_entailed",
+      "errors": [
+        "quantifier_drift"
+      ],
+      "explanation": "The claim changes 'frequently' to 'usually', which implies a higher frequency or majority not supported by the quote."
+    },
+    {
+      "id": "s08",
+      "verdict": "not_entailed",
+      "errors": [
+        "scope_loss"
+      ],
+      "explanation": "The claim drops the condition 'guided, as Davidson notes, by researcher taste and theoretical understanding' which limits when the signal is sufficient."
+    },
+    {
+      "id": "s10",
+      "verdict": "not_entailed",
+      "errors": [
+        "extrapolation"
+      ],
+      "explanation": "The claim adds a causal clause 'since compute-independent advances can be found and validated with less compute' that is not present in the quote."
+    },
+    {
+      "id": "s11",
+      "verdict": "entailed",
+      "errors": [],
+      "explanation": ""
+    },
+    {
+      "id": "s27",
+      "verdict": "not_entailed",
+      "errors": [
+        "overstatement"
+      ],
+      "explanation": "The claim changes 'might extrapolate' to 'can extrapolate', removing the hedge and asserting ability rather than possibility."
+    }
+  ]
+}

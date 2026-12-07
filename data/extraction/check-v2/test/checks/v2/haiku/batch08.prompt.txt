@@ -1,0 +1,68 @@
+You check claims that another model extracted from a research source. For each claim you answer three separate questions. Answer each one on its own: a "no" to one question must not change your answer to another.
+
+The claims feed an argument map about this thesis: "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." Its links:
+L1: Task speed-up. By 2030, AI systems substantially speed up tasks needed for frontier AI research.
+L2: Research throughput. By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput.
+L3: Capability gains. Higher research throughput at least doubles the rate of frontier AI capability progress relative to the 2020 to 2024 trend.
+
+Each item gives the claim, the link and stance the extractor assigned, the kind it assigned (measured, model, opinion, reported), the exact quote, and the surrounding source text with the quote marked [[like this]].
+
+Question A, in context. Read the whole passage, the quote and the text around it. Does the source say, at that place, what the claim says, with the same strength, numbers, dates, conditions, population and speaker? The claim may paraphrase. It may use words that are in the passage but outside the quote, for example the sentence that continues a quote cut at a line break. Answer "no" only when the claim says more than the passage or something different from it: it widens what the passage says of named systems or a named setting to a general statement, drops a hedge or a condition, changes a number or a threshold, or gives the authors a view they report from others. Do not answer "no" because the quote is short; that is question B. Codes for a "no" (use only these):
+- overstatement: the claim is stronger or more certain than the quote (hedge dropped, 'may' becomes 'will', 'suggests' becomes 'shows')
+- quantifier_drift: a quantifier or number changed ('some' becomes 'most', a figure, unit, rounding or direction differs)
+- scope_loss: a condition, population, setting, task type or budget that limits the quote is missing from the claim
+- date_drift: a date, period or time horizon is changed, added or dropped
+- causal_upgrade: an association, correlation or co-occurrence becomes a cause, or a cause is asserted that the quote does not state
+- speculation_as_result: an author's guess, forecast, hypothesis or model output is presented as a measured finding, or the reverse
+- attribution_error: a view the source reports from others (interviewees, cited work, critics) is presented as the authors' own, or the reverse
+- extrapolation: the claim adds an inference the quote does not make, typically a jump to the link itself (for example to 2030 or to AI research)
+
+Question B, quote alone. Now read only the words inside [[ ]]. Would a careful reader of those words alone accept every part of the claim? Answer "no" when the claim needs words that are in the passage but outside the quote: a subject, a number, a condition, the end of a cut sentence. A "no" here with a "yes" to A means the claim is sound and the quote has to be extended.
+
+Question C, filing. Suppose the claim is true. Is it evidence about the assigned link itself, in the direction of the assigned stance ("mixed" accepts either direction)? Answer "no" when the claim is faithful but sits beside the link: it reports adoption or usage where the link is about speed, a property of researchers where the link is about faster tasks, a limit of a study's design or coverage with no stated effect on the link, or a remark about the document itself. Codes for a "no" (use only these):
+- link_mismatch: the quote does not bear on the assigned link at all
+- stance_flip: the claim or its stance label points the opposite way from the quote with respect to the assigned link
+
+For every item return
+{"id": ..., "in_context": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence naming the exact words that differ"}, "quote_alone": {"answer": "yes" or "no", "reason": "one sentence naming the words the quote lacks"}, "filing": {"answer": "yes" or "no", "errors": [codes], "reason": "one sentence"}}
+A "yes" takes an empty error list; a "no" to A or C takes at least one code. Return only a JSON object {"results": [...]}, one result per item, in the same order.
+
+ITEMS:
+[
+ {
+  "id": "s15",
+  "claim": "The median self-reported speed change from AI tools was 3x, which the authors expect to be higher than the value change.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "The median self-reported speed change (which we expect to be higher than value change) is 3x.",
+  "context": "earch. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. [[The median self-reported speed change (which we expect to be higher than value change) is 3x.]] Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of resp"
+ },
+ {
+  "id": "s18",
+  "claim": "In a Feb-Apr 2026 survey of 349 technical workers, participants self-reported a median 1.4-2x change in the value of their work due to AI tools.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools.",
+  "context": "t. We provide more detail on the distinction between value and speed gains in our previous research. We think that the distinction between 'value' and 'speed' gains is important because value is closer to the idea that survey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. [[Participants self-reported a median 1.4-2x change in the value in their work due to AI tools.]] The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027. Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is su"
+ },
+ {
+  "id": "s23",
+  "claim": "Respondents retrospectively estimated 1.3x value uplift in March 2025 and 2x in March 2026, and forecast 2.5x for March 2027.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.",
+  "context": "rvey designers typically care about, whereas our sense is that it is common for respondents to think in terms of speed, and we expect that speed changes would typically overstate value changes. See methodological details here. Participants self-reported a median 1.4-2x change in the value in their work due to AI tools. The median self-reported speed change (which we expect to be higher than value change) is 3x. Using the same question wording, [[respondents retrospectively estimate 1.3x value of work in March 2025, estimate 2x in March 2026, and forecast 2.5x for March 2027.]] Responses are broadly internally consistent - correlations between different value change measures are moderate, only 3% of respondents showed anomalies in their answers that we feel is sufficient to remove them. There are tentative reasons to be skeptical of the magnitude of responses. METR staff give the lowest change in value answers of any subgroup we study. We expect that this might be due to METR staff having in mind past findings of ga"
+ },
+ {
+  "id": "s24",
+  "claim": "The median participant claimed they would sacrifice 29% of their salary to keep AI tool access for one month, though the authors consider this evidence weak.",
+  "link": "L1",
+  "stance": "supports",
+  "kind": "measured",
+  "quote": "the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.",
+  "context": "d anticipated future value uplift compares with self-reported present value uplift in future. Appendix Exact phrasings of key questions Willingness-to-accept analysis If real in some sense, perceived changes in value of work due to AI on the order of 2x would appear to have major implications for revealed preferences. For instance, naively it seems like workers should be willing to make large sacrifices to retain access to AI tools. Indeed, [[the median participant claims that they would sacrifice 29% of their salary to keep access to AI tools for 1 month.]] Although we interpret this finding as suggesting broad consistency between average answers among our survey participants, we consider the evidence to be weak. First, we have many uncertainties about data quality. Our salary estimates come from Claude Opus 4.6 making a best estimate of base pay given the participants' employer and location; we have done some validation of these numbers, but not nearly enough to feel confident about their accura"
+ }
+]

@@ -1,0 +1,44 @@
+
+
+{
+  "results": [
+    {
+      "id": "s06",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the survey details (8 researchers, Lifland and Kokotajlo) and the condition (moving from median-employee to top-employee quality researchers)."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim reports on human researcher quality effects on progress pace, whereas the link concerns AI task speed-ups translating to research throughput."
+      }
+    },
+    {
+      "id": "s24",
+      "in_context": {
+        "answer": "yes",
+        "errors": [],
+        "reason": ""
+      },
+      "quote_alone": {
+        "answer": "no",
+        "reason": "The quote lacks the statement that the note is 'rough' which is in the preceding sentence."
+      },
+      "filing": {
+        "answer": "no",
+        "errors": [
+          "link_mismatch"
+        ],
+        "reason": "The claim is a remark about the document's confidence level rather than evidence about the link regarding capability progress."
+      }
+    }
+  ]
+}

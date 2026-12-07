@@ -1,0 +1,1560 @@
+@prefix ag: <https://amirks.eu/ns/argraph#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://amirks.eu/data/thesis#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# Main claim in three links (L1 task speed-up, L2 research throughput, L3 capability gains).
+# Proposed reconstruction, revised after the audit in docs/audit-graphs.md. Every item is ag:Proposed.
+# Reading order: main claim, then L1, L2, L3, then schemes, curator decisions, sources.
+# Four notions are named in one-line rdfs:comment on real nodes:
+#   defeater, undercutting (ex:a2) and rebutting (ex:a8); burden of proof (ex:a3);
+#   inference to the best explanation (ex:compOrigin); underdetermination (ex:elasticityOpen).
+
+
+########## Main claim ##########
+
+ex:main a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:keyOrder 3 ;
+    ag:mainClaim true ;
+    ag:rationale "Curator-authored. The claim under test. Its date (2030) and its comparator (the 2020 to 2024 rate) come from the question, not from any source in the base." ;
+    ag:text "By 2030, AI systems doing AI research will at least double the rate of frontier AI capability progress, compared with the 2020 to 2024 trend." .
+
+
+########## L1. Task speed-up: from benchmark trends to real research tasks ##########
+
+ex:L1hedged a ag:Proposition ;
+    rdfs:comment "Curator decision: hedge. This wording replaces L1claim as what the curator asserts (recorded in ex:reviewHedgeL1, which reviews L1claim)." ;
+    prov:wasAttributedTo ex:curator ;
+    prov:wasRevisionOf ex:L1claim ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator decision, hedged form of L1claim. This is what the benchmark sources support: the trend is measured on well-specified tasks at a 50% success rate, the authors' own naive extrapolation puts a one-month horizon between mid-2028 and mid-2031, and the same sources report lower performance on messier and longer work. It is a conditional claim about what systems can do, not yet about how much faster research gets. The unhedged claim stays in the graph as the contested step. A first wording (\"days or weeks\", unconditional) was narrowed after three second-opinion models noted that it gave no baseline and no success rate." ;
+    ag:text "If the trend measured since 2019 continues, by 2030 AI systems complete, about half the time, benchmark-style software and research-engineering tasks (clear instructions, automatic scoring) that take human experts weeks." .
+
+ex:L1claim a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Hedged ;
+    ag:keyOrder 1 ;
+    ag:rationale "Curator-authored. Task-level link, distinct from project throughput. It needs the benchmark trend to carry over to real research work; no measured 2030 estimate is asserted." ;
+    ag:text "By 2030, AI systems substantially speed up tasks needed for frontier AI research." .
+
+ex:L1trend a ag:DefeasibleInference ;
+    rdfs:label "L1a: the benchmark trend measured since 2019, if it continues to 2030, reaches benchmark-style tasks that take experts weeks, at about 50% success." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:L1hedged ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p01, ex:p03 ;
+    ag:rationale "The first of two steps that L1 needs. It extrapolates a trend measured since 2019; the benchmark authors make the same extrapolation themselves (L1a, second line). No source in the base argues that the trend will stop, so the step is unattacked; that is a gap in the source base, not evidence that the trend continues." ;
+    ag:scheme ex:trendExtrapolation2 .
+
+ex:L1authors a ag:DefeasibleInference ;
+    rdfs:label "L1a, second line: the benchmark authors' own extrapolation puts month-long tasks between mid-2028 and mid-2031." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:L1hedged ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p01b, ex:p01c ;
+    ag:rationale "A separate line for the hedged step: the authors who measured the trend extrapolate it themselves, call the extrapolation naive, and make it conditional on the results generalising to real software tasks. Both quotes were already in the extraction queue, verified; they were added to the graph after three second-opinion models noted that the hedged wording had no baseline." ;
+    ag:scheme ex:expertOpinion2 .
+
+ex:L1 a ag:DefeasibleInference ;
+    rdfs:label "L1b: what systems can do on benchmark tasks becomes a real speed-up on the tasks of frontier research." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:L1claim ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:L1hedged ;
+    ag:rationale "The second step: a generalisation from a sample of tasks to research work at large, and from what systems can do to how much faster the work gets. The benchmark authors state the first as a condition, not as a finding; no benchmark source measures the second." ;
+    ag:scheme ex:example1 .
+
+ex:surveySupport a ag:DefeasibleInference ;
+    rdfs:label "An actual speed-up of developers' tasks, as a separate sign that the tasks of frontier research speed up." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:L1claim ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:surveySpeedup ;
+    ag:rationale "Curator reconstruction: a speed-up of developers' tasks may indicate a speed-up of research tasks, independently of benchmarks. It generalises from software work to frontier research by 2030." ;
+    ag:scheme ex:example1 .
+
+ex:p01 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:p01Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024" .
+
+ex:p01Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-horizons-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote "frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024" .
+
+ex:p01b a ag:Proposition ;
+    prov:wasGeneratedBy ex:pipelineRun1 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ModelResult ;
+    ag:fromPassage ex:p01bPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: if the results generalize to real-world software tasks, extrapolating the trend predicts that within 5 years AI systems will be capable of automating many software tasks that currently take humans a month" .
+
+ex:p01bPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-horizons-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote "predicts that within 5 years, AI systems will be capable of automating many software tasks that currently take humans a month." .
+
+ex:p01c a ag:Proposition ;
+    prov:wasGeneratedBy ex:pipelineRun1 ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ModelResult ;
+    ag:fromPassage ex:p01cPassage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: naively extrapolating the trend in horizon length implies that AI will reach a time horizon of more than one month (167 work hours) between mid-2028 and mid-2031" .
+
+ex:p01cPassage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-horizons-2025 ;
+    ag:locator "1 Introduction" ;
+    ag:quote """AI will reach a time horizon of >1 month (167
+work hours) between mid-2028 and mid-2031""" .
+
+ex:p03 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:p03Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: the best AI agents achieve a score 4× higher than human experts when both are given a total time budget of 2 hours per environment" .
+
+ex:p03Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:re-bench-2024 ;
+    ag:locator "Abstract" ;
+    ag:quote """the best AI agents achieve a score 4×
+higher than human experts when both are given a total time budget of 2 hours per
+environment""" .
+
+ex:p10 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:SelfReport ;
+    ag:fromPassage ex:p10Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Participants self-reported a median 1.4–2x change in the value in their work due to AI tools." .
+
+ex:p10Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "Participants self-reported a median 1.4–2x change in the value in their work due to AI tools." .
+
+
+########## L1, objection: benchmark tasks are not representative (undercuts L1b) ##########
+
+ex:a1 a ag:Conflict ;
+    ag:title "Benchmarks may not reflect real research work" ;
+    ag:settledBy "A field measurement of AI uplift on real frontier research tasks, with time budgets and task mix like a lab's." ;
+    ag:comment "CQ for a generalisation from a sample: are the benchmark tasks representative of the work the conclusion is about?" ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:L1 ;
+    ag:conflicting ex:transferObjection ;
+    ag:raisesQuestion ex:cqExample2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:transferObjection a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored summary of limits stated by the benchmark authors themselves, plus one field trial. It attacks the step from benchmark tasks to research tasks, not the benchmark measurements. It is worded as a claim about the tasks, not about the graph, so that a reply can contradict it." ;
+    ag:text "Benchmark tasks are not representative of real frontier research, which is messier, longer and less well specified; progress there may be slower than the benchmark trend." .
+
+ex:externalValidity a ag:DefeasibleInference ;
+    rdfs:label "The benchmark authors' own limits: lower performance on messier tasks, environments less like real research, and a slower trend on real engineering work not ruled out." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:transferObjection ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p02, ex:p05, ex:p26 ;
+    ag:rationale "All three premises are statements by the authors of the benchmarks used in L1a. The field trial is a different kind of evidence and stands alone (fieldTrial)." ;
+    ag:scheme ex:unrepresentativeSample3 .
+
+ex:longBudget a ag:DefeasibleInference ;
+    rdfs:label "With longer time budgets human experts still do better, and real research is long-horizon work." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:transferObjection ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p04 ;
+    ag:rationale "A snapshot from 2024. The time-horizon trend in L1a is the natural answer inside the benchmark world; outside it, the point adds to the doubt about representativeness." ;
+    ag:scheme ex:sign1 .
+
+ex:fieldTrial a ag:DefeasibleInference ;
+    rdfs:label "A randomized field trial on real work found a slowdown where benchmarks suggested a speed-up." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:transferObjection ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p06 ;
+    ag:rationale "The only randomized measurement in the base. It concerns experienced open-source developers with early-2025 tools, not AI research in 2030." ;
+    ag:scheme ex:evidenceToHypothesis1 .
+
+ex:p02 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:p02Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: performance is much lower on less structured, “messier” tasks" .
+
+ex:p02Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-horizons-2025 ;
+    ag:locator "Section 1, Introduction (refers to Section F.2)" ;
+    ag:quote "performance is much lower on less structured, “messier” tasks" .
+
+ex:p04 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:p04Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: humans currently display better returns to increasing time budgets, narrowly exceeding the top AI agent scores given an 8-hour budget" .
+
+ex:p04Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:re-bench-2024 ;
+    ag:locator "Abstract" ;
+    ag:quote """humans currently display better returns to increasing time
+budgets, narrowly exceeding the top AI agent scores given an 8-hour budget""" .
+
+ex:p05 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p05Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: These constraints make the evaluation environments less representative of real research, where unclear goals, poor instructions, slow feedback and impossible problems are common." .
+
+ex:p05Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:re-bench-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:re-bench-2024 ;
+    ag:locator "Section 6.3, Other Limitations" ;
+    ag:quote """These constraints make the evaluation environments less representative of
+real research, where unclear goals, poor instructions, slow feedback and impossible problems are
+common.""" .
+
+ex:p06 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:RandomisedTrial ;
+    ag:fromPassage ex:p06Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: we find that allowing AI actually increases completion time by 19%—AI tooling slowed developers down" .
+
+ex:p06Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-rct-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote """we find that allowing AI actually
+increases completion time by 19%—AI tooling slowed developers down""" .
+
+ex:p26 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:p26Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: [three supplementary external validity experiments] do not rule out the possibility that trends are meaningfully slower on the distribution of tasks required to automate software engineer jobs" .
+
+ex:p26Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-horizons-2025 ;
+    ag:locator "Section 1, Introduction" ;
+    ag:quote """do not rule out the possibility that trends are meaningfully slower on the distribution
+of tasks required to automate software engineer jobs""" .
+
+
+########## L1, replies ##########
+
+ex:a2 a ag:Conflict ;
+    ag:title "Early-2025 evidence may say little about 2030" ;
+    ag:settledBy "A repeat of the 2025 developer trial with current tools and research engineers rather than open-source maintainers." ;
+    ag:comment "CQ for evidence from a study: does the early-2025 trial bear on later tools and on research settings? Its own authors list what it does not show." ;
+    rdfs:comment "Defeater, undercutting (Pollock): this reply does not claim that AI speeds developers up; it removes the trial's bearing on 2030. Compare ex:a8, a rebutting defeater." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:fieldTrial ;
+    ag:conflicting ex:futureReply ;
+    ag:raisesQuestion ex:cqEvidence2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:futureReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. Built from the trial authors' own list of what the trial does not show and from their 2026 follow-up. It answers the argument from the trial and nothing else, so it undercuts that argument only; it is not the contradictory of the whole objection." ;
+    ag:text "The early-2025 trial does not show what later tools do, or what happens in research settings; later data point to more speed-up but are too weak to size it." .
+
+ex:laterTools a ag:DefeasibleInference ;
+    rdfs:label "The trial's authors limit its scope, and their later data point the other way, weakly." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:futureReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p07, ex:p08, ex:p09 ;
+    ag:rationale "The third premise is the hedge the authors attach to the second in the same paragraph; the two are kept together." ;
+    ag:scheme ex:studyScope3 .
+
+ex:p07 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p07Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We do not claim that our developers or repositories represent a majority or plurality of software development work" .
+
+ex:p07Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-rct-2025 ;
+    ag:locator "Appendix B, Table 2" ;
+    ag:quote """We do not claim that our developers or repositories represent a majority or plurality of software
+development work""" .
+
+ex:p08 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:p08Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Based on conversations with study participants, we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025." .
+
+ex:p08Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-uplift-2026-02 ;
+    ag:locator "Main text, paragraph 3" ;
+    ag:quote "Based on conversations with study participants, we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025." .
+
+ex:p09 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p09Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: our data is only very weak evidence for the size of this increase" .
+
+ex:p09Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-uplift-2026-02 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-uplift-2026-02 ;
+    ag:locator "Main text, paragraph 3" ;
+    ag:quote "our data is only very weak evidence for the size of this increase" .
+
+ex:a8 a ag:Conflict ;
+    ag:title "The trend may hold on more realistic tasks" ;
+    ag:settledBy "Time-horizon measurements on tasks sampled from real research work, repeated over several model generations." ;
+    ag:comment "CQ for the objection: is there direct evidence on more realistic tasks, and does it show a slower trend?" ;
+    rdfs:comment "Defeater, rebutting (Pollock): the reply asserts the opposite of the objection (representative enough, against not representative). One sentence of the source gives both sides, so neither is preferred and both stay undecided." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:transferObjection ;
+    ag:conflicting ex:carryOver ;
+    ag:raisesQuestion ex:cqSample1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:carryOver a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The strongest reply in the source base to the external-validity objection. It rests on three supplementary experiments whose authors say, in the same sentence, that they do not settle the question." ;
+    ag:text "Benchmark tasks are representative enough: on more realistic tasks the measured trend is not slower." .
+
+ex:validityExperiments a ag:DefeasibleInference ;
+    rdfs:label "Three supplementary experiments found little sign of a slower trend on somewhat more realistic tasks." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:carryOver ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p27 ;
+    ag:rationale "Absence of evidence of a slower trend on the tasks tested. The premise is the first half of the sentence whose second half is a premise of the objection (p26)." ;
+    ag:scheme ex:evidenceToHypothesis1 .
+
+ex:p27 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:BenchmarkResult ;
+    ag:fromPassage ex:p27Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: [three supplementary external validity experiments] find little evidence of performance trends being slower on the somewhat more realistic tasks we tested" .
+
+ex:p27Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-horizons-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-horizons-2025 ;
+    ag:locator "Section 1, Introduction (same sentence as the quote on trends not ruled out)" ;
+    ag:quote """find little evidence of performance trends being slower on the somewhat more realistic tasks
+we tested""" .
+
+
+########## L1, self-reports against measurement: the worked preference case ##########
+# Until 6 December 2026 this judgment was an undercutter of the step from self-reports to speed-up,
+# which succeeds by form. It is now a rebuttal that succeeds because of two source-based preferences
+# (one between the inferences, one between the quoted premises: under weakest-link both are needed).
+# Both encodings give the same status to every proposition they share, under weakest-link and
+# last-link (tests/test_preference_case.py). Explained in docs/modelling-notes.md.
+
+ex:surveySign a ag:DefeasibleInference ;
+    rdfs:label "Self-reports of gains from AI tools are a sign of an actual speed-up of developers' tasks." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:surveySpeedup ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p10 ;
+    ag:rationale "Curator reconstruction: reported gains may indicate actual speed-up. The quoted figure is a change in the value of work, not in speed." ;
+    ag:scheme ex:sign1 .
+
+ex:surveySpeedup a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. What the self-reports show if they are a reliable sign." ;
+    ag:text "Developers using AI tools are actually sped up on their tasks." .
+
+ex:trialMeasurement a ag:DefeasibleInference ;
+    rdfs:label "A randomised trial measured developers 19% slower with AI tools than without." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:measuredNoSpeedup ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p06 ;
+    ag:rationale "The only randomised measurement in the base, read as a direct answer to the question the self-reports answer." ;
+    ag:scheme ex:evidenceToHypothesis1 .
+
+ex:measuredNoSpeedup a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The trial's result, stated as the contradictory of the self-reported speed-up. The trial is from early 2025 and the survey from 2026; reading them as answers to one question is the curator's choice, the same one the earlier undercutter made." ;
+    ag:text "Developers using AI tools are not sped up on their tasks: measured in a randomised trial, they were slower." .
+
+ex:a7 a ag:Conflict ;
+    ag:title "Self-reported speed-ups may not match measured ones" ;
+    ag:settledBy "Studies that measure task time directly alongside self-reports." ;
+    ag:comment "CQ for an argument from sign: how reliable is the sign? A randomised measurement and self-reports answer the same question in opposite directions; two preferences, each with its source-based reason, settle it for the measurement." ;
+    rdfs:comment "Worked preference case: a rebutting defeater that succeeds because of preferences, not by form. Removing either preference under weakest-link leaves the dispute undecided." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:surveySpeedup ;
+    ag:conflicting ex:measuredNoSpeedup ;
+    ag:raisesQuestion ex:cqSign1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:prefTrialRule a ag:Preference ;
+    ag:title "A randomised measurement outranks a self-report (the inferences)" ;
+    ag:settledBy "A randomised measurement of task time alongside self-reports, in the same population and year as the survey." ;
+    ag:comment "Which is the more reliable answer to the same question: the trial's measurement or the survey's self-reports?" ;
+    ag:preferred ex:trialMeasurement ;
+    ag:dispreferred ex:surveySign ;
+    ag:groundedIn ex:p11, ex:p28 ;
+    ag:rationale "Source-based reason. The survey's own authors write that survey results are not necessarily grounded in reality, and in the trial the same developers estimated a 20% speed-up while the measurement found them 19% slower. Where the two answer the same question, the measurement is preferred." ;
+    ag:curationStatus ag:Proposed .
+
+ex:prefTrialPremise a ag:Preference ;
+    ag:title "A randomised measurement outranks a self-report (the quoted premises)" ;
+    ag:settledBy "A randomised measurement of task time alongside self-reports, in the same population and year as the survey." ;
+    ag:comment "Is the measured slowdown a more reliable premise than the self-reported gain?" ;
+    ag:preferred ex:p06 ;
+    ag:dispreferred ex:p10 ;
+    ag:groundedIn ex:p11, ex:p28 ;
+    ag:rationale "The same reason, stated on the premises. Under weakest-link an argument is weaker only if both its premises and its inferences are weaker, so the inference preference alone would change nothing." ;
+    ag:curationStatus ag:Proposed .
+
+ex:p11 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p11Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Importantly, survey results are not necessarily grounded in reality." .
+
+ex:p11Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-survey-2026-05 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-survey-2026-05 ;
+    ag:locator "Summary" ;
+    ag:quote "Importantly, survey results are not necessarily grounded in reality." .
+
+ex:p28 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:SelfReport ;
+    ag:fromPassage ex:p28Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: developers estimate that allowing AI reduced completion time by 20%" .
+
+ex:p28Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:metr-rct-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:metr-rct-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote """developers estimate that allowing AI
+reduced completion time by 20%""" .
+
+
+########## L2. Research throughput: from faster tasks to usable research output ##########
+
+ex:L2claim a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:keyOrder 2 ;
+    ag:rationale "Curator-authored. Project-level link. No source in the base measures it." ;
+    ag:text "By 2030, task speed-ups translate into substantially higher usable frontier AI research throughput." .
+
+ex:L2 a ag:DefeasibleInference ;
+    rdfs:label "L2: faster research tasks give more usable research output." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:L2claim ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:L1claim ;
+    ag:rationale "A causal generalisation with no measured support in the base. The cost of generated papers is not jointly needed with the premise, so it is a separate line of support (cheapPapers)." ;
+    ag:scheme ex:causeToEffect1 .
+
+ex:cheapPapers a ag:DefeasibleInference ;
+    rdfs:label "Cheap end-to-end paper generation, as an example of usable research output." ;
+    rdfs:comment "Curator decision: this line of support is withdrawn (recorded in ex:reviewWithdrawCheapPapers)." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:L2claim ;
+    ag:curationStatus ag:Withdrawn ;
+    ag:premise ex:p13 ;
+    ag:rationale "A separate, convergent line of support for L2claim. A cost per generated paper does not show that the paper is usable: the system's authors ask for manual checks, quality was scored by the system's own automated reviewer, and an independent test found that 42% of experiments failed." ;
+    ag:scheme ex:example1 .
+
+ex:p13 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    ag:fromPassage ex:p13Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Each idea is implemented and developed into a full paper at a meager cost of less than $15 per paper" .
+
+ex:p13Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:sakana-aiscientist-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:sakana-aiscientist-2024 ;
+    ag:locator "Abstract" ;
+    ag:quote """Each idea is implemented
+and developed into a full paper at a meager cost of less than $15 per paper""" .
+
+ex:a9 a ag:Conflict ;
+    ag:title "Cheap generated papers may not be usable research" ;
+    ag:settledBy "Independent review of machine-generated papers: the share whose results replicate and pass human review." ;
+    ag:comment "CQ for an argument from example: is the example what it is claimed to be, here usable research and not only output?" ;
+    rdfs:comment "Source-based preference: an independent evaluation outranks a system's own automated reviewer." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:cheapPapers ;
+    ag:conflicting ex:outputUnusable ;
+    ag:raisesQuestion ex:cqExample1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:outputUnusable a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. An independent evaluation is preferred to the system's own automated reviewer; the system's authors also say results must be checked by hand." ;
+    ag:text "Cheaply generated papers are not usable research output without human checking: many experiments fail or mislead." .
+
+ex:outputCheck a ag:DefeasibleInference ;
+    rdfs:label "An independent test and the system's own authors both say the generated results need checking." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:outputUnusable ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p14, ex:p29 ;
+    ag:rationale "Evidence about the quality of generated output, not about compute." ;
+    ag:scheme ex:evidenceToHypothesis2 .
+
+ex:p14 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Experiment ;
+    ag:fromPassage ex:p14Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: five out of twelve proposed experiments (42%) failed due to coding errors" .
+
+ex:p14Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:beel-sakana-critique-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:beel-sakana-critique-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote """five out of twelve proposed
+experiments (42%) failed due to coding errors""" .
+
+ex:p29 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p29Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: As-is, one should manually check the implementation before trusting the reported results." .
+
+ex:p29Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:sakana-aiscientist-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:sakana-aiscientist-2024 ;
+    ag:locator "Section 8, Common Failure Modes" ;
+    ag:quote """As-is, one should manually check
+the implementation before trusting the reported results.""" .
+
+
+########## L2, objection and reply: does experiment compute bind? ##########
+
+ex:a3 a ag:Conflict ;
+    ag:title "Compute and validation bottlenecks may cap research output" ;
+    ag:settledBy "Data on how research output scales with experiment compute per researcher inside AI labs." ;
+    ag:comment "CQ for cause to effect: is there an intervening factor, here experiment compute, that stops faster tasks from becoming more usable research output?" ;
+    rdfs:comment "Burden of proof: L2 is the proponent's step, so the proponent must show that task speed-ups get past the experiment-compute bottleneck; the objector only has to keep that question open. Undecided here therefore reads as not shown, not as even odds." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:L2 ;
+    ag:conflicting ex:bottleneck ;
+    ag:raisesQuestion ex:cqCause2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:bottleneck a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. Worded as a claim about research, not about the graph, so that the reply contradicts it. The sources say a bottleneck is likely and the translation to project level unclear; none says the link fails." ;
+    ag:text "Experiment compute binds: extra research labour does not turn into proportionally more usable research output." .
+
+ex:computeConcern a ag:DefeasibleInference ;
+    rdfs:label "Interviewed researchers expect an experiment-compute bottleneck, past large advances needed frontier compute, and the translation to project level is unclear." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:bottleneck ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p12, ex:p30, ex:p32 ;
+    ag:rationale "The second premise comes from the same interviews as the 2 to 20 times figure in L3. The third comes from a guest post; the same post adds that meaningful progress can occur with fixed hardware." ;
+    ag:scheme ex:expertOpinion3 .
+
+ex:p12 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertJudgement ;
+    ag:fromPassage ex:p12Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: it is unclear how this would translate into faster progress at the project level" .
+
+ex:p12Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-interviews-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-interviews-2024 ;
+    ag:locator "Conclusion and next steps" ;
+    ag:quote """it is unclear how this would translate
+into faster progress at the project level""" .
+
+ex:p30 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertForecast ;
+    ag:fromPassage ex:p30Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Compute for experiments will likely be a bottleneck." .
+
+ex:p30Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:forethought-interviews-2025 ;
+    ag:locator "Executive Summary" ;
+    ag:quote "Compute for experiments will likely be a bottleneck." .
+
+ex:p32 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p32Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Hardware and algorithms are complements: frontier compute doesn’t just enable larger models, it unlocks new algorithmic paradigms." .
+
+ex:p32Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-how-fast-algorithms ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-how-fast-algorithms ;
+    ag:locator "What This Means for AI Progress" ;
+    ag:quote "Hardware and algorithms are complements: frontier compute doesn’t just enable larger models, it unlocks new algorithmic paradigms." .
+
+ex:a4 a ag:Conflict ;
+    ag:title "Better ideas may substitute for compute" ;
+    ag:settledBy "Cases where AI-driven algorithmic gains came without extra experiment compute." ;
+    ag:comment "CQ for the objection: can research labour substitute for experiment compute? No preference is set: the only estimate of that substitution fits both answers (ex:specOpen)." ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:bottleneck ;
+    ag:conflicting ex:computeReply ;
+    ag:raisesQuestion ex:cqExpert5 ;
+    ag:curationStatus ag:Proposed .
+
+ex:computeReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. A theoretical reply by an advocate, in a note its author calls rough, plus the same interviewed researchers who also expect a compute bottleneck." ;
+    ag:text "Experiment compute does not bind until late: research labour can substitute for it and get more out of the same compute." .
+
+ex:substitution a ag:DefeasibleInference ;
+    rdfs:label "Davidson argues compute bottlenecks bite only late; interviewed researchers think labour can get more out of limited compute." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:computeReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p20, ex:p31 ;
+    ag:rationale "Critical question of expert opinion that applies: is the source unbiased? The first premise is by an author of the thesis it defends; the second is the fair counterpart of the bottleneck quote from the same interviews." ;
+    ag:scheme ex:expertOpinion2 .
+
+ex:p20 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertForecast ;
+    ag:fromPassage ex:p20Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: there’s a good chance that compute bottlenecks don’t slow down a software intelligence explosion until its late stages" .
+
+ex:p20Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:davidson-compute-bottlenecks ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:davidson-compute-bottlenecks ;
+    ag:locator "Abstract" ;
+    ag:quote "there’s a good chance that compute bottlenecks don’t slow down a software intelligence explosion until its late stages" .
+
+ex:p31 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertForecast ;
+    ag:fromPassage ex:p31Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: AI cognitive labor could probably extract significantly more research insights out of limited compute." .
+
+ex:p31Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:forethought-interviews-2025 ;
+    ag:locator "Executive Summary" ;
+    ag:quote "AI cognitive labor could probably extract significantly more research insights out of limited compute." .
+
+ex:specOpen a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The paper supports neither side. It is the reason no preference is set between the bottleneck objection and its reply." ;
+    ag:text "The one empirical estimate of whether compute and research labour substitute fits both answers: substitutes under one specification, complements under the other, and the data cannot choose." .
+
+ex:elasticityOpen a ag:DefeasibleInference ;
+    rdfs:label "One dataset, two specifications, opposite answers; the authors cannot say which is right." ;
+    rdfs:comment "Underdetermination: the same four-firm dataset gives substitutes under one specification and complements under the other, and its authors cannot choose; the same evidence fits both readings of L2." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:specOpen ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p21, ex:p22 ;
+    ag:rationale "Attacks nothing: it records why the conflict between the bottleneck objection and its reply has no source-based preference." ;
+    ag:scheme ex:conflictingEstimates2 .
+
+ex:p21 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ModelResult ;
+    ag:fromPassage ex:p21Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: These results imply that the feasibility of a software-only intelligence explosion is highly sensitive to the structure of the AI research production function." .
+
+ex:p21Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:whitfill-wu-2025 ;
+    ag:locator "Section 5, Conclusion" ;
+    ag:quote """These results imply that the feasibility of a software-only intelligence explosion is
+highly sensitive to the structure of the AI research production function.""" .
+
+ex:p22 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p22Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: It is not obvious which specification is correct, the underlying data has reliability problems, and the data is from only four firms across a limited number of years." .
+
+ex:p22Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:whitfill-wu-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:whitfill-wu-2025 ;
+    ag:locator "end of empirical section, before Section 5 Conclusion" ;
+    ag:quote """It is not obvious which specification is correct, the underlying data has
+reliability problems, and the data is from only four firms across a limited number of
+years.""" .
+
+
+########## L3. Capability gains: from research output to a doubled rate of progress by 2030 ##########
+
+ex:L3 a ag:DefeasibleInference ;
+    rdfs:label "L3: more research output, set against the measured pace of algorithmic progress and forecasts of a 2 to 20 times faster pace, gives at least a doubling by 2030." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:main ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:L2claim, ex:p15, ex:p23, ex:p33 ;
+    ag:rationale "The expert figures are the only numbers in the base that reach the threshold. The fourth premise is the only dated forecast in the base, and its date is a stipulation (see the objection on conditional forecasts)." ;
+    ag:scheme ex:expertOpinion4 .
+
+ex:p15 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    ag:fromPassage ex:p15Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: the compute required to reach a set performance threshold has halved approximately every 8 months, with a 95% confidence interval of around 5 to 14 months" .
+
+ex:p15Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-algprog-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-algprog-2024 ;
+    ag:locator "Abstract" ;
+    ag:quote """the compute required to reach a set performance
+threshold has halved approximately every 8 months, with a 95% confidence interval of around 5 to 14
+months""" .
+
+ex:p23 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertForecast ;
+    ag:fromPassage ex:p23Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario." .
+
+ex:p23Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:forethought-interviews-2025 ;
+    ag:locator "Executive Summary" ;
+    ag:quote "The overall pace of AI progress might be between 2 and 20 times faster in the discussed scenario." .
+
+ex:p33 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ExpertForecast ;
+    ag:fromPassage ex:p33Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: Our median forecast for the time from the superhuman coder milestone (achieved in Mar 2027) to artificial superintelligence is ~1 year, with wide error margins." .
+
+ex:p33Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:ai2027 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:ai2027 ;
+    ag:locator "Overview figure caption" ;
+    ag:quote "Our median forecast for the time from the superhuman coder milestone (achieved in Mar 2027) to artificial superintelligence is ~1 year, with wide error margins." .
+
+
+########## L3, objection: the forecasts are conditional and undated (undercuts L3, unanswered) ##########
+
+ex:a10 a ag:Conflict ;
+    ag:title "The forecasts assume full automation, with no date" ;
+    ag:settledBy "A dated forecast of when AI research is fully automated, or a direct measurement of how fast a lab's capability progress is today." ;
+    ag:watch "Anthropic's R&D Automation Index (Anthropic): the share of the lab's AI research work rated at each automation level, up to fully autonomous. First published on 3 December 2026 with July 2026 data, when no measured part of the work was fully autonomous. No fixed schedule; Anthropic says it will keep releasing it. One lab measuring itself, with its own model as judge." ;
+    ag:watchUrl "https://www.anthropic.com/institute/measuring-pace-of-ai-development"^^xsd:anyURI ;
+    ag:comment "CQ for expert opinion: what exactly did the experts assert? A pace 2 to 20 times faster if AI research is fully automated, not a pace for 2030." ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:L3 ;
+    ag:conflicting ex:scenarioGap ;
+    ag:raisesQuestion ex:cqExpert3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:scenarioGap a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. The lower end of the expert range, 2 times, is itself for the full scenario. No reply was found in the base." ;
+    ag:text "The forecasts used in L3 are conditional on AI research being fully automated (a 900-fold increase in research labour, or a superhuman coder stipulated for March 2027); the chain delivers only higher throughput, and no source in the base says when full automation arrives." .
+
+ex:conditionalForecast a ag:DefeasibleInference ;
+    rdfs:label "Both forecasts state their condition: full automation of AI research, or a superhuman coder at a stipulated date." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:scenarioGap ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p35, ex:p34 ;
+    ag:rationale "Both premises are the forecast authors describing their own set-up." ;
+    ag:scheme ex:expertScope2 .
+
+ex:p35 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p35Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: We interviewed five AI researchers from leading AI companies about a scenario where AI systems fully automate AI capabilities research." .
+
+ex:p35Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:forethought-interviews-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:forethought-interviews-2025 ;
+    ag:locator "Executive Summary" ;
+    ag:quote "We interviewed five AI researchers from leading AI companies about a scenario where AI systems fully automate AI capabilities research." .
+
+ex:p34 a ag:Proposition ;
+    prov:wasGeneratedBy ex:auditExtraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p34Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: In this forecast we condition on SC being achieved in March 2027, which is the date it’s achieved in our scenario." .
+
+ex:p34Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:ai2027 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:ai2027 ;
+    ag:locator "Summary" ;
+    ag:quote "In this forecast we condition on SC being achieved in March 2027, which is the date it’s achieved in our scenario." .
+
+
+########## L3, objection and reply: what explains past progress? ##########
+
+ex:a5 a ag:Conflict ;
+    ag:title "Returns to research may diminish at scale" ;
+    ag:settledBy "Estimates of returns to software research specific to frontier AI, rather than economy-wide figures." ;
+    ag:comment "CQ for expert opinion, backup evidence: is the forecast consistent with what is measured about where past gains came from?" ;
+    ag:conflictKind ag:Undercutter ;
+    ag:conflicted ex:L3 ;
+    ag:conflicting ex:scaleObjection ;
+    ag:raisesQuestion ex:cqExpert6 ;
+    ag:curationStatus ag:Proposed .
+
+ex:scaleObjection a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. Two arguments: an explanation of measured gains by compute scale, and an analogy with falling research productivity elsewhere. Their sources aim at a software-only acceleration, a stronger thesis than the main claim, which lets compute keep growing. That mismatch is why the measured side is not preferred here." ;
+    ag:text "Past capability gains came mostly with growing compute and get harder to find, so more research output does not by itself double the rate of progress." .
+
+ex:compOrigin a ag:DefeasibleInference ;
+    rdfs:label "Measured gains are best explained by compute scale: compute contributed more than algorithms, ablations tie algorithmic gains to scale, and the growth model's authors call their own case far from a proof." ;
+    rdfs:comment "Inference to the best explanation: Gundlach et al. explain the measured 2012 to 2023 efficiency gains by compute scale; the rival explanation, high returns to research effort, is ex:aiReturns." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:scaleObjection ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p16, ex:p17, ex:p19 ;
+    ag:rationale "An author disclaimer is not by itself a reason against what the authors claim. In context this one introduces the hardware explanation, so it sits with the two measured premises." ;
+    ag:scheme ex:abductive3 .
+
+ex:scaleConcern a ag:DefeasibleInference ;
+    rdfs:label "Ideas get harder to find in other fields, and gains on AI research benchmarks may not be broad capability gains." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:scaleObjection ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p24, ex:p25 ;
+    ag:rationale "The weaker argument: evidence from outside AI, and a modelling distinction that states a possibility, not a finding." ;
+    ag:scheme ex:analogy2 .
+
+ex:p16 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    ag:fromPassage ex:p16Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: the increase in compute made an even larger contribution to overall performance improvements over this time period" .
+
+ex:p16Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:epoch-algprog-2024 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:epoch-algprog-2024 ;
+    ag:locator "Abstract" ;
+    ag:quote """the increase in compute made an even larger contribution to overall performance improvements over
+this time period""" .
+
+ex:p17 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Experiment ;
+    ag:fromPassage ex:p17Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: an algorithm’s efficiency gains are tied to compute scale" .
+
+ex:p17Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:gundlach-origin-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:gundlach-origin-2025 ;
+    ag:locator "Abstract" ;
+    ag:quote "an algorithm’s efficiency gains are tied to compute scale" .
+
+ex:p19 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p19Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: While the discussion so far does hint towards the plausibility of an SIE, it’s far from a proof, and it might turn out to be wrong in important ways." .
+
+ex:p19Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:davidson-eth-sie-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:davidson-eth-sie-2025 ;
+    ag:locator "Section: returns to software R&D" ;
+    ag:quote """While the discussion so far does hint towards the plausibility of an SIE, it’s far from a proof, and it
+might turn out to be wrong in important ways.""" .
+
+ex:p24 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:ObservationalMeasurement ;
+    ag:fromPassage ex:p24Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: ideas — and in particular the exponential growth they imply — are getting harder and harder to find" .
+
+ex:p24Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:bloom-ideas-2020 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:bloom-ideas-2020 ;
+    ag:locator "Abstract" ;
+    ag:quote """ideas — and in particular the exponential growth
+they imply — are getting harder and harder to find""" .
+
+ex:p25 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p25Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: we distinguish between “narrow” and “broad” AI capabilities, capturing the possibility that AI systems improve narrowly at optimizing AI R&D benchmarks without improving at broader economically valuable tasks" .
+
+ex:p25Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:economics-recursive-self-improvement ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:economics-recursive-self-improvement ;
+    ag:locator "Abstract" ;
+    ag:quote """we
+distinguish between “narrow” and “broad” AI capabilities, capturing the possibility that AI systems improve narrowly at optimizing AI R&D benchmarks
+without improving at broader economically valuable tasks""" .
+
+ex:a6 a ag:Conflict ;
+    ag:title "AI software returns may differ from the wider economy" ;
+    ag:settledBy "The same estimate as above; the reply and the objection hinge on one number." ;
+    ag:comment "CQ for an abductive argument: which explanation of past software progress is better, returns to research effort or growing compute?" ;
+    ag:conflictKind ag:Contradiction ;
+    ag:conflicted ex:scaleObjection ;
+    ag:conflicting ex:returnsReply ;
+    ag:raisesQuestion ex:cqAbduction2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:returnsReply a ag:Proposition ;
+    prov:wasAttributedTo ex:curator ;
+    ag:curationStatus ag:Proposed ;
+    ag:rationale "Curator-authored. Rests on a growth model calibrated by its authors, who say it is far from a proof. It does not give a date or a threshold." ;
+    ag:text "Returns to AI software research are high enough that more research output does speed up progress, unlike the pattern in the wider economy." .
+
+ex:aiReturns a ag:DefeasibleInference ;
+    rdfs:label "AI software has improved faster than research effort has grown, which high returns to research would explain." ;
+    prov:wasAttributedTo ex:curator ;
+    ag:conclusion ex:returnsReply ;
+    ag:curationStatus ag:Proposed ;
+    ag:premise ex:p18 ;
+    ag:rationale "The rival explanation to compOrigin: it credits research effort for the progress that compOrigin credits to compute." ;
+    ag:scheme ex:abductive1 .
+
+ex:p18 a ag:Proposition ;
+    prov:wasGeneratedBy ex:extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:extractionCheck ag:Verified ;
+    ag:evidenceKind ag:Analysis ;
+    ag:fromPassage ex:p18Passage ;
+    ag:kbRole ag:OrdinaryPremise ;
+    ag:text "Author statement: AI software is improving at a rate that likely outpaces the growth rate of research effort needed to achieve these software improvements" .
+
+ex:p18Passage a ag:Passage ;
+    prov:wasQuotedFrom ex:davidson-eth-sie-2025 ;
+    ag:curationStatus ag:Proposed ;
+    ag:inDocument ex:davidson-eth-sie-2025 ;
+    ag:locator "Summary" ;
+    ag:quote """AI software is improving at a rate that likely
+outpaces the growth rate of research effort needed to achieve these software improvements""" .
+
+
+########## Schemes (labels describe the pattern; the arity is checked, and each lists its critical questions) ##########
+
+ex:trendExtrapolation2 a ag:Scheme ;
+    rdfs:label "extrapolation of a measured trend (inductive, not a Walton scheme)" ;
+    ag:criticalQuestion ex:cqTrend1, ex:cqTrend2, ex:cqTrend3 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:example1 a ag:Scheme ;
+    rdfs:label "argument from example (generalisation from a sample)" ;
+    ag:criticalQuestion ex:cqExample1, ex:cqExample2, ex:cqExample3 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:sign1 a ag:Scheme ;
+    rdfs:label "argument from sign" ;
+    ag:criticalQuestion ex:cqSign1, ex:cqSign2 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:unrepresentativeSample3 a ag:Scheme ;
+    rdfs:label "objection from an unrepresentative sample (a critical question of argument from example)" ;
+    ag:criticalQuestion ex:cqSample1, ex:cqSample2 ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:evidenceToHypothesis1 a ag:Scheme ;
+    rdfs:label "argument from evidence to a hypothesis" ;
+    ag:criticalQuestion ex:cqEvidence1, ex:cqEvidence2, ex:cqEvidence3 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:evidenceToHypothesis2 a ag:Scheme ;
+    rdfs:label "argument from evidence to a hypothesis" ;
+    ag:criticalQuestion ex:cqEvidence1, ex:cqEvidence2, ex:cqEvidence3 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:studyScope3 a ag:Scheme ;
+    rdfs:label "limit of scope stated by a study's own authors (an undercutting pattern, not a Walton scheme)" ;
+    ag:criticalQuestion ex:cqScope1 ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:causeToEffect1 a ag:Scheme ;
+    rdfs:label "argument from cause to effect" ;
+    ag:criticalQuestion ex:cqCause1, ex:cqCause2 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:expertOpinion2 a ag:Scheme ;
+    rdfs:label "argument from expert opinion" ;
+    ag:criticalQuestion ex:cqExpert1, ex:cqExpert2, ex:cqExpert3, ex:cqExpert4, ex:cqExpert5, ex:cqExpert6 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:expertOpinion3 a ag:Scheme ;
+    rdfs:label "argument from expert opinion" ;
+    ag:criticalQuestion ex:cqExpert1, ex:cqExpert2, ex:cqExpert3, ex:cqExpert4, ex:cqExpert5, ex:cqExpert6 ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:expertOpinion4 a ag:Scheme ;
+    rdfs:label "argument from expert opinion" ;
+    ag:criticalQuestion ex:cqExpert1, ex:cqExpert2, ex:cqExpert3, ex:cqExpert4, ex:cqExpert5, ex:cqExpert6 ;
+    ag:arity 4 ;
+    ag:curationStatus ag:Proposed .
+
+ex:expertScope2 a ag:Scheme ;
+    rdfs:label "scope of an expert's assertion (a critical question of argument from expert opinion)" ;
+    ag:criticalQuestion ex:cqExpertScope1 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:conflictingEstimates2 a ag:Scheme ;
+    rdfs:label "conflicting estimates from one dataset (underdetermination, not a Walton scheme)" ;
+    ag:criticalQuestion ex:cqEstimates1 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+ex:abductive1 a ag:Scheme ;
+    rdfs:label "abductive argument (inference to the best explanation)" ;
+    ag:criticalQuestion ex:cqAbduction1, ex:cqAbduction2, ex:cqAbduction3 ;
+    ag:arity 1 ;
+    ag:curationStatus ag:Proposed .
+
+ex:abductive3 a ag:Scheme ;
+    rdfs:label "abductive argument (inference to the best explanation)" ;
+    ag:criticalQuestion ex:cqAbduction1, ex:cqAbduction2, ex:cqAbduction3 ;
+    ag:arity 3 ;
+    ag:curationStatus ag:Proposed .
+
+ex:analogy2 a ag:Scheme ;
+    rdfs:label "argument from analogy" ;
+    ag:criticalQuestion ex:cqAnalogy1, ex:cqAnalogy2 ;
+    ag:arity 2 ;
+    ag:curationStatus ag:Proposed .
+
+
+########## Critical questions (one node each; a conflict points to the one it raises with ag:raisesQuestion) ##########
+
+ex:cqTrend1 a ag:CriticalQuestion ;
+    ag:question "Is the trend measured over a long enough period?" ;
+    ag:questionOrigin "curator (trend extrapolation is not a published scheme)" .
+
+ex:cqTrend2 a ag:CriticalQuestion ;
+    ag:question "Is there a reason for the trend to continue?" ;
+    ag:questionOrigin "curator (trend extrapolation is not a published scheme)" .
+
+ex:cqTrend3 a ag:CriticalQuestion ;
+    ag:question "Is the quantity extrapolated the one the conclusion is about?" ;
+    ag:questionOrigin "curator (trend extrapolation is not a published scheme)" .
+
+ex:cqExample1 a ag:CriticalQuestion ;
+    ag:question "Is the example what it is claimed to be?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExample2 a ag:CriticalQuestion ;
+    ag:question "Is the example typical of the cases the conclusion covers?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExample3 a ag:CriticalQuestion ;
+    ag:question "Were there special circumstances in the example that stop it generalising?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqSign1 a ag:CriticalQuestion ;
+    ag:question "How reliable is the sign as an indicator of what it is taken to show?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqSign2 a ag:CriticalQuestion ;
+    ag:question "Is there another explanation of the sign?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqSample1 a ag:CriticalQuestion ;
+    ag:question "Is there direct evidence on the wider population that the sample's results do or do not hold there?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqSample2 a ag:CriticalQuestion ;
+    ag:question "Does the evidence of a difference admit a rival reading?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqEvidence1 a ag:CriticalQuestion ;
+    ag:question "Is the evidence reliable?" ;
+    ag:questionOrigin "curator, adapted from Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqEvidence2 a ag:CriticalQuestion ;
+    ag:question "Does the study's setting match the hypothesis?" ;
+    ag:questionOrigin "curator, adapted from Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqEvidence3 a ag:CriticalQuestion ;
+    ag:question "Is there other evidence, or another explanation, that points the other way?" ;
+    ag:questionOrigin "curator, adapted from Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqScope1 a ag:CriticalQuestion ;
+    ag:question "Do the limits the study states bear on the case at hand?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqCause1 a ag:CriticalQuestion ;
+    ag:question "How strong is the causal generalisation?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqCause2 a ag:CriticalQuestion ;
+    ag:question "Is there an intervening factor that blocks the effect?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert1 a ag:CriticalQuestion ;
+    ag:question "Is the source a genuine expert?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert2 a ag:CriticalQuestion ;
+    ag:question "Is the source an expert in the field the assertion is in?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert3 a ag:CriticalQuestion ;
+    ag:question "What exactly did the source assert?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert4 a ag:CriticalQuestion ;
+    ag:question "Is the source personally reliable and unbiased?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert5 a ag:CriticalQuestion ;
+    ag:question "Is the assertion consistent with what other experts say?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpert6 a ag:CriticalQuestion ;
+    ag:question "Is the assertion based on evidence, and is that evidence consistent with what is measured?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqExpertScope1 a ag:CriticalQuestion ;
+    ag:question "Do the experts give a dated or unconditional estimate anywhere?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqEstimates1 a ag:CriticalQuestion ;
+    ag:question "Can other data choose between the estimates?" ;
+    ag:questionOrigin "curator (objection pattern, not a published scheme)" .
+
+ex:cqAbduction1 a ag:CriticalQuestion ;
+    ag:question "How well does the explanation fit the data?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqAbduction2 a ag:CriticalQuestion ;
+    ag:question "Is there a rival explanation that fits as well?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqAbduction3 a ag:CriticalQuestion ;
+    ag:question "How thorough was the search for rival explanations?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqAnalogy1 a ag:CriticalQuestion ;
+    ag:question "Are the cases alike in the respect that matters?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+ex:cqAnalogy2 a ag:CriticalQuestion ;
+    ag:question "Is there a relevant difference between the cases?" ;
+    ag:questionOrigin "Walton, Reed and Macagno (2008), Argumentation Schemes" .
+
+########## Curator decisions (recommendations; nothing is enacted until a human reviewer signs) ##########
+
+ex:reviewWithdrawCheapPapers a ag:Review ;
+    ag:reviews ex:cheapPapers ;
+    ag:decision ag:Withdrawn ;
+    prov:wasAssociatedWith ex:curator ;
+    prov:endedAtTime "2026-12-06T12:00:00Z"^^xsd:dateTime ;
+    ag:rationale "The cost of a generated paper is not evidence of usable research output. The source's authors say results must be checked by hand, an independent test found 42% of experiments failed, and quality was scored by the system's own reviewer. Withdrawing the line leaves the solved verdicts unchanged. Second opinion (data/reviews/2026-12-06-curator-decisions): two models from other families were asked blind and both preferred hedging to \"low-cost generation of candidate papers that need checking\". That narrower statement is the premise itself, which stays in the graph; both also say it does not establish usable throughput, so as support for step 2 the line is withdrawn." ;
+    ag:curationStatus ag:Approved .
+
+ex:reviewHedgeL1 a ag:Review ;
+    ag:reviews ex:L1claim ;
+    ag:decision ag:Hedged ;
+    prov:wasAssociatedWith ex:curator ;
+    prov:endedAtTime "2026-12-06T12:00:00Z"^^xsd:dateTime ;
+    ag:rationale "The benchmark sources support the narrower wording, about what systems can do on well-specified tasks, and themselves doubt the unhedged one. I assert the narrower claim in place of the original. The original stays in the graph as the contested step that L2 needs. Second opinion (data/reviews/2026-12-06-curator-decisions): two models from other families agreed on hedging and both said my first narrower wording overreached, with no baseline and no success rate. The wording now carries the condition and the 50% success rate, and the authors' own extrapolation is a second line of support (L1authors)." ;
+    ag:curationStatus ag:Approved .
+
+
+# Sign-off by the author on the two curator decisions above. A sign-off is a review of the review record:
+# R6 asks that anything approved has a review with that decision, a reviewer and a time.
+ex:signoffWithdrawCheapPapers a ag:Review ;
+    ag:reviews ex:reviewWithdrawCheapPapers ;
+    ag:decision ag:Approved ;
+    prov:wasAssociatedWith ex:amir ;
+    prov:endedAtTime "2026-12-07T11:00:00Z"^^xsd:dateTime ;
+    rdfs:comment "Sign-off. I read the withdrawal and its reason, and I stand by it." .
+
+ex:signoffHedgeL1 a ag:Review ;
+    ag:reviews ex:reviewHedgeL1 ;
+    ag:decision ag:Approved ;
+    prov:wasAssociatedWith ex:amir ;
+    prov:endedAtTime "2026-12-07T11:00:00Z"^^xsd:dateTime ;
+    rdfs:comment "Sign-off. I read the narrower wording and the reason for it, and I assert it." .
+
+ex:amir a prov:Person ;
+    rdfs:label "Amir Kellou-Sidhoum" .
+
+
+########## Sources, curator, extraction runs ##########
+
+ex:metr-horizons-2025 a ag:SourceDocument ;
+    dcterms:creator "METR" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://arxiv.org/abs/2503.14499" ;
+    dcterms:title "Measuring AI Ability to Complete Long Tasks" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/metr-horizons-2025.txt" ;
+    ag:sha256 "182fc0fa2fe8a82b041603a1b8772517580f4d8ffe3f069246868f1d70df9b2e" ;
+    ag:version "2025-03 (arXiv:2503.14499 first posted; fetched version v4, 2026-07-10)" .
+
+ex:re-bench-2024 a ag:SourceDocument ;
+    dcterms:creator "Wijk et al." ;
+    dcterms:date "2024" ;
+    dcterms:source "https://arxiv.org/abs/2411.15114" ;
+    dcterms:title "RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/re-bench-2024.txt" ;
+    ag:sha256 "0f1b5d7de48546afcdfc07810bffca9632c2eb73fca4b3c9e4e752a0a6a1b5ca" ;
+    ag:version "2024-11 (arXiv:2411.15114 first posted; fetched version v2, 2025-05-27)" .
+
+ex:metr-rct-2025 a ag:SourceDocument ;
+    dcterms:creator "METR" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://arxiv.org/abs/2507.09089" ;
+    dcterms:title "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/metr-rct-2025.txt" ;
+    ag:sha256 "375c7909acbcf3dd97246affaa34e7ed6dc5161537a210c578c981ed322d0614" ;
+    ag:version "2025-07 (arXiv:2507.09089 v2, 2025-07-25)" .
+
+ex:metr-uplift-2026-02 a ag:SourceDocument ;
+    dcterms:creator "METR" ;
+    dcterms:date "2026" ;
+    dcterms:source "https://metr.org/blog/2026-02-24-uplift-update/" ;
+    dcterms:title "We are Changing our Developer Productivity Experiment Design" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/metr-uplift-2026-02.txt" ;
+    ag:sha256 "6d0d88ed863682802758eb4c659981c5eba1fb79dfc7fcd815fe60cb97ec2781" ;
+    ag:version "2026-02-24" .
+
+ex:metr-survey-2026-05 a ag:SourceDocument ;
+    dcterms:creator "METR" ;
+    dcterms:date "2026" ;
+    dcterms:source "https://metr.org/blog/2026-05-11-ai-usage-survey/" ;
+    dcterms:title "Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/metr-survey-2026-05.txt" ;
+    ag:sha256 "d06c956e31bdcb1352c670cec7dd84a2fb8d866f7ddd56c820c0cbe8085c8bc1" ;
+    ag:version "2026-05-11" .
+
+ex:epoch-interviews-2024 a ag:SourceDocument ;
+    dcterms:creator "Owen" ;
+    dcterms:date "2024" ;
+    dcterms:source "https://epoch.ai/files/Interviewing_AI_researchers_on_automation_of_AI_R_D.pdf" ;
+    dcterms:title "Automation of AI R&D: Researcher Perspectives" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/epoch-interviews-2024.txt" ;
+    ag:sha256 "45f76e5bfb1e683ee58d9b036c486015428ddffbcaf50019c22ef820c4e923c9" ;
+    ag:version "2024-08-27" .
+
+ex:sakana-aiscientist-2024 a ag:SourceDocument ;
+    dcterms:creator "Lu et al." ;
+    dcterms:date "2024" ;
+    dcterms:source "https://arxiv.org/abs/2408.06292" ;
+    dcterms:title "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/sakana-aiscientist-2024.txt" ;
+    ag:sha256 "d37fbb672ac39a0f0352875ba354bb7cd7a0267987fd9ed2decb78678e577e94" ;
+    ag:version "2024-08 (arXiv:2408.06292; fetched v3, 2024-09-01)" .
+
+ex:beel-sakana-critique-2025 a ag:SourceDocument ;
+    dcterms:creator "Beel et al." ;
+    dcterms:date "2025" ;
+    dcterms:source "https://arxiv.org/abs/2502.14297" ;
+    dcterms:title "Evaluating Sakana's AI Scientist: Bold Claims, Mixed Results, and a Promising Future?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/beel-sakana-critique-2025.txt" ;
+    ag:sha256 "caab36f275c1e7cdee35985c1a165870ed7056e1012b2b7f89d3154aecfbbffa" ;
+    ag:version "2025-02 (arXiv:2502.14297; fetched v3, 2025-10-15)" .
+
+ex:epoch-algprog-2024 a ag:SourceDocument ;
+    dcterms:creator "Ho et al." ;
+    dcterms:date "2024" ;
+    dcterms:source "https://arxiv.org/abs/2403.05812" ;
+    dcterms:title "Algorithmic progress in language models" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/epoch-algprog-2024.txt" ;
+    ag:sha256 "1db5b54636f8bf0dbe000c8db55a0de411d07dda7dcfb42177d1f7bdb36ef894" ;
+    ag:version "2024-03-09 (arXiv:2403.05812 v1)" .
+
+ex:gundlach-origin-2025 a ag:SourceDocument ;
+    dcterms:creator "Gundlach et al." ;
+    dcterms:date "2025" ;
+    dcterms:source "https://arxiv.org/abs/2511.21622" ;
+    dcterms:title "On the Origin of Algorithmic Progress in AI: Evidence from Language Model Pre-Training" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/gundlach-origin-2025.txt" ;
+    ag:sha256 "a2301ec78da8ce51e713bb4c4319056e3b0b7f69e8621cda1065932ce32f0fa9" ;
+    ag:version "2025-11 (arXiv:2511.21622; fetched v2, 2026-11-10)" .
+
+ex:epoch-how-fast-algorithms a ag:SourceDocument ;
+    dcterms:creator "Josephson" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://epoch.ai/gradient-updates/how-fast-can-algorithms-advance-capabilities" ;
+    dcterms:title "How fast can algorithms advance capabilities?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/epoch-how-fast-algorithms.txt" ;
+    ag:sha256 "c7a2b2e5cf10b4fbbb85734461b007b7b7f89b8bb1184f4bd6a468a189ed71c2" ;
+    ag:version "2025-05-16 (guest post, Epoch AI Gradient Updates)" .
+
+ex:davidson-eth-sie-2025 a ag:SourceDocument ;
+    dcterms:creator "Eth and Davidson" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion" ;
+    dcterms:title "Will AI R&D Automation cause a Software Intelligence Explosion?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/davidson-eth-sie-2025.txt" ;
+    ag:sha256 "e3feb5cc69057ffd14aa41b1a56ac210dfe3ca9e747711525ff211db9f34bdb9" ;
+    ag:version "2025-03" .
+
+ex:davidson-compute-bottlenecks a ag:SourceDocument ;
+    dcterms:creator "Davidson" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://www.forethought.org/research/will-compute-bottlenecks-prevent-a-software-intelligence-explosion" ;
+    dcterms:title "Will Compute Bottlenecks Prevent a Software Intelligence Explosion?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/davidson-compute-bottlenecks.txt" ;
+    ag:sha256 "1785369ae6635b2d1644104ae217c596f082239aa5eb6533bb084e4739563f7b" ;
+    ag:version "2025-04-04 (last update 2025-05-18)" .
+
+ex:whitfill-wu-2025 a ag:SourceDocument ;
+    dcterms:creator "Whitfill and Wu" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://arxiv.org/abs/2507.23181" ;
+    dcterms:title "Will Compute Bottlenecks Prevent an Intelligence Explosion?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/whitfill-wu-2025.txt" ;
+    ag:sha256 "e6c3fd69be50f8a486a0ee18ac7637bbd2c8c6e206713cda0f69c806fccc8438" ;
+    ag:version "2025-07 (arXiv:2507.23181; fetched v2, 2025-08-16)" .
+
+ex:forethought-interviews-2025 a ag:SourceDocument ;
+    dcterms:creator "Leibowich, Jurkovic and Davidson" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://www.forethought.org/research/could-advanced-ai-accelerate-the-pace-of-ai-progress-interviews-with-ai" ;
+    dcterms:title "Could Advanced AI Accelerate the Pace of AI Progress? Interviews with AI Researchers" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/forethought-interviews-2025.txt" ;
+    ag:sha256 "88813d724a828f7f01693e13ccfa363b432d55f71102b3d963c906be4c9211fb" ;
+    ag:version "2025-03-01 (interviews held March 2024)" .
+
+ex:ai2027 a ag:SourceDocument ;
+    dcterms:creator "Kokotajlo and Lifland" ;
+    dcterms:date "2025" ;
+    dcterms:source "https://ai-2027.com/research/takeoff-forecast" ;
+    dcterms:title "AI 2027: Takeoff Forecast" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/ai2027.txt" ;
+    ag:sha256 "71c3df97c1e34d6d79865bf0e98c2836ada6aec9b1fa72ff66d2c51059ad4fc3" ;
+    ag:version "2025-04 (page carries Dec 2025 update note)" .
+
+ex:bloom-ideas-2020 a ag:SourceDocument ;
+    dcterms:creator "Bloom et al." ;
+    dcterms:date "2020" ;
+    dcterms:source "https://www.nber.org/papers/w23782" ;
+    dcterms:title "Are Ideas Getting Harder to Find?" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/bloom-ideas-2020.txt" ;
+    ag:sha256 "dda6b5d88b70ab5caa96e10b3362383f5971949c7146ada88a9cd4027f01a3a7" ;
+    ag:version "2017-09 (NBER Working Paper 23782; journal version American Economic Review 2020 not fetched)" .
+
+ex:economics-recursive-self-improvement a ag:SourceDocument ;
+    dcterms:creator "Cunningham et al." ;
+    dcterms:date "2026" ;
+    dcterms:source "https://arxiv.org/abs/2609.15802" ;
+    dcterms:title "The Economics of Recursive Self-Improvement" ;
+    ag:curationStatus ag:Proposed ;
+    ag:localCopy "../../sources-raw/economics-recursive-self-improvement.txt" ;
+    ag:sha256 "895c15d2fc3eaf91374a16217b37d42650024b92cf45c6b5e38afd3dec1ed01a" ;
+    ag:version "2026-09-14 (arXiv:2609.15802 v1)" .
+
+ex:curator a prov:Person ;
+    rdfs:label "Argument analyst, proposed reconstruction" ;
+    ag:curationStatus ag:Proposed .
+
+ex:extraction a ag:Extraction ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Codex, source-guided reconstruction" ;
+    ag:promptId "thesis-reconstruction-v1" ;
+    ag:runId "2026-12-05-thesis" .
+
+ex:pipelineRun1 a ag:Extraction ;
+    rdfs:comment "Items promoted from the extraction queue (data/extraction/queue.jsonl, items metr-horizons-2025/01 and /10), both verified by the checker." ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Claude Sonnet extractor, Claude Haiku checker" ;
+    ag:promptId "extract-v1" ;
+    ag:runId "2026-12-06-r1" .
+
+ex:auditExtraction a ag:Extraction ;
+    rdfs:comment "Quotes added during the audit of 6 December 2026. Each was located in the raw text by script and is written as the exact raw substring." ;
+    ag:curationStatus ag:Proposed ;
+    ag:model "Claude Fable 5.2, audit pass, quotes located by script" ;
+    ag:promptId "thesis-audit-v1" ;
+    ag:runId "2026-12-06-thesis-audit" .
